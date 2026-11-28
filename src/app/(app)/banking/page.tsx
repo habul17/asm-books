@@ -2,12 +2,13 @@ import { PlusIcon, ScanLineIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { MoneyEntryList, MoneyEntryListSkeleton } from "@/components/banking/money-entry-list";
 import { OpeningBalancesForm } from "@/components/business/business-forms";
 import { ListToolbar } from "@/components/forms/list-toolbar";
 import { OwnerGate } from "@/components/layout/owner-gate";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { InfoTip } from "@/components/ui/info-tip";
 import { SectionTip } from "@/components/layout/section-tips";
@@ -32,7 +33,7 @@ async function Balances() {
     <>
       <dl className="grid gap-3 sm:grid-cols-3">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-xl border px-4 py-3">
+          <div key={c.label} className="glass rounded-3xl px-4 py-3">
             <dt className="text-sm text-muted-foreground">{c.label}</dt>
             <dd className={`text-2xl font-semibold tabular-nums ${c.value < 0 ? "text-destructive" : ""}`}>
               {formatMoney(c.value)}
@@ -75,15 +76,15 @@ export default function BankingPage({ searchParams }: PageProps<"/banking">) {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold max-md:sr-only">
+        <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
           Banking{" "}
           <SectionTip href="/banking" />
         </h1>
-        <div className="flex gap-2">
-          <Link href="/banking/statement" className={buttonVariants({ size: "sm", variant: "outline" })}>
+        <div className="flex flex-wrap gap-2 max-md:w-full max-md:*:grow">
+          <Link href="/banking/statement" className={cn(buttonVariants({ size: "sm", variant: "outline" }), "rounded-full")}>
             <ScanLineIcon /> Check bank statement
           </Link>
-          <Link href="/banking/new" className={buttonVariants({ size: "sm" })}>
+          <Link href="/banking/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
             <PlusIcon /> New entry
           </Link>
         </div>
@@ -92,7 +93,7 @@ export default function BankingPage({ searchParams }: PageProps<"/banking">) {
         <Suspense fallback={<Skeleton className="h-24 rounded-xl" />}>
           <Balances />
         </Suspense>
-        <Suspense fallback={<div className="h-(--control-h) rounded-lg bg-muted" />}>
+        <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
           <ListToolbar
             path="/banking"
             label="Search entries"
@@ -111,7 +112,7 @@ export default function BankingPage({ searchParams }: PageProps<"/banking">) {
               Set them once.
             </InfoTip>
           </h2>
-          <div className="rounded-2xl border bg-card p-4 sm:p-6">
+          <div className="glass rounded-3xl p-4 sm:p-6">
             <Suspense fallback={<Skeleton className="h-24" />}>
               <Opening />
             </Suspense>

@@ -6,7 +6,7 @@ import { cn } from "cn";
 
 import { formatDateTime, OwnerOnly } from "@/components/users/user-bits";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SectionTip } from "@/components/layout/section-tips";
 import { ROLE_LABELS } from "@/lib/auth/user-validation";
@@ -20,17 +20,17 @@ async function Users() {
   return (
     <>
       <div className="flex justify-end">
-        <Link href="/users/new" className={buttonVariants({ size: "sm" })}>
+        <Link href="/users/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>
           <PlusIcon /> Add user
         </Link>
       </div>
-      <ul className="flex flex-col divide-y rounded-xl border">
+      <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
         {data.items.map((u) => (
           <li key={u.id}>
             <Link
               href={`/users/${u.id}`}
               className={cn(
-                "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-muted/60",
+                "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
                 !u.active && "opacity-60",
               )}
             >
@@ -57,7 +57,7 @@ async function Users() {
 export default function UsersPage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="text-xl font-semibold max-md:sr-only">
+      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
         Users <SectionTip href="/users" />
       </h1>
       <Suspense fallback={<Skeleton className="h-48 rounded-xl" />}>

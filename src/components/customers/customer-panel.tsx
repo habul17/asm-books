@@ -230,7 +230,7 @@ export async function CustomerPanel({ id, backHref, editHref }: { id: number; ba
         {c.notes ? (
           <p className={cn(GROUP, "px-4 py-3 text-sm break-words whitespace-pre-line")}>{c.notes}</p>
         ) : (
-          <p className="rounded-2xl border border-dashed border-foreground/15 p-4 text-sm text-muted-foreground">
+          <p className="rounded-3xl border border-dashed border-foreground/15 p-4 text-sm text-muted-foreground">
             No notes yet.{" "}
             <Link href={editHref} scroll={false} className="font-medium text-tint hover:underline">
               Add a note
@@ -274,7 +274,7 @@ const ROW = "flex items-center justify-between gap-3 px-4 py-3 transition-colors
 
 function Empty({ children }: { children: string }) {
   return (
-    <p className="rounded-2xl border border-dashed border-foreground/15 p-4 text-sm text-muted-foreground">{children}</p>
+    <p className="rounded-3xl border border-dashed border-foreground/15 p-4 text-sm text-muted-foreground">{children}</p>
   );
 }
 

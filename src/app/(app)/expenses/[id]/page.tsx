@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { deleteExpenseAction } from "@/app/(app)/expenses/actions";
 import { DocumentAttachments } from "@/components/documents/document-attachments";
@@ -11,7 +12,7 @@ import { ExpenseVoucher } from "@/components/expenses/expense-voucher";
 import { DeleteButton } from "@/components/forms/delete-button";
 import { PrintButton } from "@/components/invoices/invoice-actions";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getExpense } from "@/server/expenses";
 import { getBusiness } from "@/server/settings";
@@ -29,7 +30,7 @@ async function Expense({ params }: { params: PageProps<"/expenses/[id]">["params
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 print:hidden max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           <span className="font-mono">{expense.number}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
@@ -39,7 +40,7 @@ async function Expense({ params }: { params: PageProps<"/expenses/[id]">["params
             <PencilIcon /> Edit
           </Link>
         )}
-        <Link href="/expenses/new" className={buttonVariants({ size: "sm" })}>
+        <Link href="/expenses/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
           <PlusIcon /> Another expense
         </Link>
       </div>

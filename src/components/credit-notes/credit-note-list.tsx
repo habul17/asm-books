@@ -31,7 +31,7 @@ export async function CreditNoteList({
         </p>
       )}
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {filters.query ? `No credit notes match “${filters.query}”.` : "No returns yet."}
         </p>
       ) : (
@@ -48,7 +48,7 @@ export async function CreditNoteList({
               <Link
                 href={`/credit-notes/${note.id}`}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 hover:bg-muted/60",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 hover:bg-foreground/[0.04]",
                   "px-4 py-3",
                   note.status === "cancelled" && "opacity-60",
                 )}

@@ -24,7 +24,7 @@ export async function NewReturnForm({ invoiceId }: { invoiceId: number }) {
         · {invoice.customerName} · {formatDate(invoice.date)}
       </p>
       {invoice.status === "cancelled" ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           This invoice is cancelled, so nothing on it can be returned.
         </p>
       ) : (

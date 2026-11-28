@@ -22,12 +22,12 @@ async function Body() {
       {items.length === 0 ? (
         <EmptyReport>You do not owe any vendor right now.</EmptyReport>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {items.map((v) => (
             <li key={v.id}>
               <Link
                 href={`/vendors/${v.id}`}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 hover:bg-muted/60"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 hover:bg-foreground/[0.04]"
               >
                 <span className="truncate font-medium">{v.name}</span>
                 <span className={`text-right font-medium tabular-nums ${v.balance < 0 ? "text-emerald-600 dark:text-emerald-400" : ""}`}>

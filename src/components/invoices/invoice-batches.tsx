@@ -12,7 +12,7 @@ export function InvoiceBatches({ inv }: { inv: InvoiceDetail }) {
   const byLine = Map.groupBy(inv.batches, (b) => b.lineNo);
   const label = inv.nonGst ? "Markup price" : "Price list rate";
   return (
-    <section className="flex flex-col gap-3 rounded-xl border p-4 print:hidden">
+    <section className="flex flex-col gap-3 glass rounded-3xl p-4 print:hidden">
       <h2 className="flex items-center gap-2 text-sm font-semibold">
         <PackageIcon className="size-4" /> Where the pieces came from
         <span className="font-normal text-muted-foreground">· only you see this, it is not printed</span>

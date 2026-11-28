@@ -8,7 +8,7 @@ import { repriceItems, saveInvoice, scanOrderAction } from "@/app/(app)/invoices
 import { saveSalesDoc } from "@/app/(app)/sales/actions";
 import { PartPhoto } from "@/components/catalogue/part-photo";
 import { ScanBox, ScanWarnings } from "@/components/forms/scan-box";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -766,7 +766,7 @@ export function InvoiceEditor({
             </p>
           )}
           {lines.length === 0 ? (
-            <p className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-3xl border border-dashed border-foreground/15 p-6 text-center text-sm text-muted-foreground">
               Search above to add parts to this {noun}.
             </p>
           ) : (
@@ -920,8 +920,9 @@ export function InvoiceEditor({
         </Card>
       </div>
 
-      <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur">
-        <Button type="button" onClick={save} disabled={saving || lines.length === 0}>
+      {/* Save first, then Cancel, the total on the right; floats above the phone's tab bar. */}
+      <div className="save-bar sticky z-10 glass glass-bar flex flex-wrap items-center gap-x-2 gap-y-1 rounded-3xl px-3 py-2">
+        <Button type="button" onClick={save} disabled={saving || lines.length === 0} className={PRIMARY_PILL}>
           {saving ? "Saving…" : initial.id ? "Save changes" : `Save ${noun}`}
         </Button>
         <Link
@@ -938,7 +939,7 @@ export function InvoiceEditor({
         >
           Cancel
         </Link>
-        <span aria-live="polite" className="text-sm text-destructive">
+        <span aria-live="polite" className="order-last basis-full text-sm text-destructive empty:hidden">
           {error}
         </span>
         <span className="ml-auto text-sm text-muted-foreground tabular-nums">

@@ -26,7 +26,7 @@ async function Editor({ params, searchParams }: Props) {
   const query = await searchParams;
   return (
     <>
-      <h1 className="text-xl font-semibold">New {SALES_DOC_KIND[kind].noun}</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">New {SALES_DOC_KIND[kind].noun}</h1>
       <NewSalesDocEditor kind={kind} customerId={positive(query.customer)} fromId={positive(query.from)} />
     </>
   );

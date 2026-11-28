@@ -101,7 +101,7 @@ async function PriceListsScreen({ searchParams }: { searchParams: Promise<Params
 function ScreenSkeleton() {
   return (
     <div className="grid items-start gap-4 md:grid-cols-[18rem_minmax(0,1fr)]">
-      <div className="flex flex-col gap-2 rounded-xl border p-4">
+      <div className="flex flex-col gap-2 glass rounded-3xl p-4">
         {Array.from({ length: 8 }, (_, i) => (
           <Skeleton key={i} className="h-9" />
         ))}
@@ -114,7 +114,7 @@ function ScreenSkeleton() {
 export default function PriceListsPage({ searchParams }: PageProps<"/price-lists">) {
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-xl font-semibold max-md:sr-only">Price lists</h1>
+      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Price lists</h1>
       <Suspense fallback={<ScreenSkeleton />}>
         <PriceListsScreen searchParams={searchParams} />
       </Suspense>

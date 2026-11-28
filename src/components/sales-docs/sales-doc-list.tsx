@@ -22,17 +22,17 @@ export async function SalesDocList({ kind, filters }: { kind: SalesDocKind; filt
         {count === items.length ? `${count} ${noun}${count === 1 ? "" : "s"}` : `Showing ${items.length} of ${count}`}
       </p>
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {filters.query ? `Nothing matches “${filters.query}”.` : `No ${plural.toLowerCase()} yet. Create your first one.`}
         </p>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {items.map((d) => (
             <li key={d.id}>
               <Link
                 href={salesDocHref(kind, d.id)}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-muted/60",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
                   d.status === "cancelled" && "opacity-60",
                 )}
               >

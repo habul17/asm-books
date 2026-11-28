@@ -52,7 +52,7 @@ export function PriceCheckBar({ summary, onOpen }: { summary: PriceSummary; onOp
     <button
       type="button"
       onClick={onOpen}
-      className="flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring/50"
+      className="flex w-full items-center gap-2 glass rounded-3xl px-3 py-2 text-left text-sm outline-none hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       <span className="font-medium">Price check</span>
       <span className="flex min-w-0 flex-1 flex-wrap gap-x-2 text-muted-foreground">
@@ -162,7 +162,7 @@ export function PriceCheckDialog({
           </Dialog.Description>
 
           {changed === 0 && same.length > 0 && (
-            <p className="flex items-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium">
+            <p className="flex items-center gap-2 glass rounded-3xl px-3 py-2.5 text-sm font-medium">
               <CheckIcon className="size-4 shrink-0" aria-hidden /> No price changes
             </p>
           )}

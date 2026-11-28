@@ -17,7 +17,7 @@ export function ModuleList({ title, rows }: { title?: string | null; rows: ListR
   return (
     <section className="flex flex-col gap-2">
       {title && <h2 className="px-1 text-sm font-semibold text-muted-foreground">{title}</h2>}
-      <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
+      <ul className="divide-y divide-foreground/[0.07] overflow-hidden glass rounded-3xl">
         {rows.map((row) => {
           const body = (
             <>
@@ -40,7 +40,7 @@ export function ModuleList({ title, rows }: { title?: string | null; rows: ListR
                   {body}
                 </div>
               ) : (
-                <Link href={row.href} className="flex items-center gap-3 px-4 py-3.5 font-medium hover:bg-muted/60">
+                <Link href={row.href} className="flex items-center gap-3 px-4 py-3.5 font-medium hover:bg-foreground/[0.04]">
                   {body}
                 </Link>
               )}

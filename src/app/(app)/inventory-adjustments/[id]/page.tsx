@@ -9,7 +9,7 @@ import { deleteAdjustmentAction } from "@/app/(app)/inventory-adjustments/action
 import { CancelAdjustmentForm } from "@/components/adjustments/cancel-adjustment-form";
 import { DeleteButton } from "@/components/forms/delete-button";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate, formatMoney, formatQty } from "@/lib/format";
 import { getAdjustment } from "@/server/adjustments";
@@ -33,7 +33,7 @@ async function Adjustment({ params }: { params: PageProps<"/inventory-adjustment
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           <span className="font-mono">{adj.number}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
@@ -45,12 +45,12 @@ async function Adjustment({ params }: { params: PageProps<"/inventory-adjustment
             <PencilIcon /> Edit
           </Link>
         )}
-        <Link href="/inventory-adjustments/new" className={buttonVariants({ size: "sm" })}>
+        <Link href="/inventory-adjustments/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
           <PlusIcon /> Another adjustment
         </Link>
       </div>
 
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-xl border px-4 py-3 text-sm">
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 glass rounded-3xl px-4 py-3 text-sm">
         <dt className="text-muted-foreground">Reason</dt>
         <dd className="font-medium">{adj.reason}</dd>
         <dt className="text-muted-foreground">Date</dt>
@@ -79,7 +79,7 @@ async function Adjustment({ params }: { params: PageProps<"/inventory-adjustment
         <h2 className="text-sm font-semibold text-muted-foreground">
           {adj.lines.length} item{adj.lines.length === 1 ? "" : "s"}
         </h2>
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {adj.lines.map((l) => (
             <li key={l.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 px-4 py-3">
               <span className="truncate font-medium">{l.description}</span>

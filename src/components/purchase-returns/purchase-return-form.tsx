@@ -9,7 +9,7 @@ import { savePurchaseReturn, scanPurchaseReturnAction } from "@/app/(app)/purcha
 import { ScanBox, ScanWarnings } from "@/components/forms/scan-box";
 import { Field } from "@/components/forms/save-form";
 import { ItemPicker } from "@/components/invoices/item-picker";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
@@ -197,7 +197,7 @@ export function PurchaseReturnForm({
           </InfoTip>
         </h2>
         {lines.length > 0 && (
-          <ul className="flex flex-col divide-y rounded-xl border">
+          <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
             {lines.map((l, i) => (
               <li key={l.key} className="flex flex-col gap-2 px-4 py-3">
                 <div className="flex items-start gap-2">
@@ -273,8 +273,15 @@ export function PurchaseReturnForm({
         <Textarea id="pr-notes" maxLength={2000} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
       </Field>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
-        <div className="mr-auto text-sm">
+      {/* Save first, then Cancel, the total on the right; floats above the phone's tab bar. */}
+      <div className="save-bar sticky z-10 glass glass-bar flex flex-wrap items-center gap-x-2 gap-y-1 rounded-3xl px-3 py-2">
+        <Button type="submit" className={PRIMARY_PILL} disabled={saving}>
+          {saving ? "Saving…" : "Save return"}
+        </Button>
+        <Link href="/purchase-returns" className={buttonVariants({ variant: "ghost" })}>
+          Cancel
+        </Link>
+        <div className="min-w-32 flex-1 text-right text-sm">
           <span className="text-muted-foreground">Return total </span>
           <span className="text-lg font-semibold tabular-nums">{formatMoney(totals.grandTotal)}</span>
           {lines.length > 0 && (
@@ -285,12 +292,6 @@ export function PurchaseReturnForm({
             </span>
           )}
         </div>
-        <Link href="/purchase-returns" className={buttonVariants({ variant: "ghost" })}>
-          Cancel
-        </Link>
-        <Button type="submit" disabled={saving}>
-          {saving ? "Saving…" : "Save return"}
-        </Button>
         {error && (
           <p role="alert" className="basis-full text-sm text-destructive">
             {error}

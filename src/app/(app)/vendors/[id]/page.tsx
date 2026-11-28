@@ -35,7 +35,7 @@ async function Vendor({ params }: { params: PageProps<"/vendors/[id]">["params"]
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           {v.name}
           {!v.active && <Badge variant="outline">inactive</Badge>}
         </h1>
@@ -54,7 +54,7 @@ async function Vendor({ params }: { params: PageProps<"/vendors/[id]">["params"]
         )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border bg-card p-4">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 glass rounded-3xl p-4">
         <div className="flex flex-col">
           <span className="text-xs text-muted-foreground">Balance</span>
           <VendorBalance amount={v.balance} className="text-lg font-semibold" />

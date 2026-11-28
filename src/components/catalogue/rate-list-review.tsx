@@ -167,7 +167,7 @@ export function RateListReview({ scanReady, today }: { scanReady: boolean; today
               </div>
             );
             return (
-              <section key={status} aria-label={title} className="rounded-xl border p-4">
+              <section key={status} aria-label={title} className="glass rounded-3xl p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h2 className="font-medium">
                     {title} ({rows.length})

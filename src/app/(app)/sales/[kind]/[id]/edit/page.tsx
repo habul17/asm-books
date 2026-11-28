@@ -20,7 +20,7 @@ async function Editor({ params }: Props) {
   if (!kind || !Number.isSafeInteger(id) || id <= 0) notFound();
   return (
     <>
-      <h1 className="text-xl font-semibold">Edit {SALES_DOC_KIND[kind].noun}</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Edit {SALES_DOC_KIND[kind].noun}</h1>
       <EditSalesDocEditor kind={kind} id={id} />
     </>
   );

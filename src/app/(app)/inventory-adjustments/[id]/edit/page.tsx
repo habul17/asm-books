@@ -45,7 +45,7 @@ async function Form({ params }: { params: PageProps<"/inventory-adjustments/[id]
 export default function EditAdjustmentPage({ params }: PageProps<"/inventory-adjustments/[id]/edit">) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="text-xl font-semibold">Edit adjustment</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Edit adjustment</h1>
       <FreshOnShow>
         <Suspense fallback={<Skeleton className="h-80" />}>
           <Form params={params} />

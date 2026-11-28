@@ -26,7 +26,7 @@ async function Document({ params }: { params: PageProps<"/documents/[id]">["para
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 max-md:*:grow">
-        <h1 className="mr-auto min-w-0 truncate text-xl font-semibold">{doc.title}</h1>
+        <h1 className="mr-auto min-w-0 truncate text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">{doc.title}</h1>
         <a href={file} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
           <ExternalLinkIcon /> Open
         </a>
@@ -106,12 +106,12 @@ async function Document({ params }: { params: PageProps<"/documents/[id]">["para
           href={file}
           target="_blank"
           rel="noreferrer"
-          className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground hover:bg-muted/60"
+          className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground hover:bg-foreground/[0.04]"
         >
           This is a PDF. Press here to open it.
         </a>
       ) : (
-        <a href={file} target="_blank" rel="noreferrer" className="overflow-hidden rounded-xl border bg-muted/30">
+        <a href={file} target="_blank" rel="noreferrer" className="overflow-hidden glass rounded-3xl">
           {/* A private file served by this app; the image optimiser must not cache it. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={file} alt={doc.title} className="mx-auto max-h-[70vh] w-auto max-w-full" />

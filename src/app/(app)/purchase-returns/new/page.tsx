@@ -24,7 +24,7 @@ export default function NewPurchaseReturnPage({ searchParams }: PageProps<"/purc
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <div>
-        <h1 className="text-xl font-semibold">
+        <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           New purchase return{" "}
           <InfoTip label="About purchase returns">
             For damaged or wrong parts going back to the vendor. You get a debit note to send with them.

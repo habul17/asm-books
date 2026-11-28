@@ -38,7 +38,7 @@ async function Bill({ params }: { params: PageProps<"/bills/[id]">["params"] }) 
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           Bill <span className="font-mono">{b.billNo}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
@@ -52,7 +52,7 @@ async function Bill({ params }: { params: PageProps<"/bills/[id]">["params"] }) 
         </Link>
       </div>
 
-      <div className="grid gap-4 rounded-xl border bg-card p-4 sm:grid-cols-2">
+      <div className="grid gap-4 glass rounded-3xl p-4 sm:grid-cols-2">
         <div className="flex flex-col gap-0.5">
           <span className="text-xs text-muted-foreground">Vendor</span>
           <Link href={`/vendors/${b.vendorId}`} className="font-medium hover:underline">
@@ -99,7 +99,7 @@ async function Bill({ params }: { params: PageProps<"/bills/[id]">["params"] }) 
         </dl>
       </div>
 
-      <ul className="flex flex-col divide-y rounded-xl border">
+      <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
         {b.lines.map((l) => (
           <li key={l.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 px-4 py-3">
             <span className="truncate font-medium">{l.description}</span>

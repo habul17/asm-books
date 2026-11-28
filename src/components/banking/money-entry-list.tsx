@@ -18,13 +18,13 @@ export async function MoneyEntryList({ filters }: { filters: MoneyEntryFilters }
         {count === items.length ? `${count} entr${count === 1 ? "y" : "ies"}` : `Showing ${items.length} of ${count}`}
       </p>
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {filters.query
             ? `No entries match “${filters.query}”.`
             : "Nothing entered yet. Add the owner's own money, loans, GST paid and cash put in the bank here."}
         </p>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {items.map((e) => {
             const info = MONEY_KIND_INFO[e.kind];
             const cancelled = e.status === "cancelled";
@@ -33,7 +33,7 @@ export async function MoneyEntryList({ filters }: { filters: MoneyEntryFilters }
                 <Link
                   href={`/banking/${e.id}`}
                   className={cn(
-                    "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-muted/60",
+                    "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
                     cancelled && "opacity-60",
                   )}
                 >

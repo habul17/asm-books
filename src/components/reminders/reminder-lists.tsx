@@ -26,7 +26,7 @@ export function LatePayerList({
   businessName: string;
 }) {
   return (
-    <ul className="flex flex-col divide-y overflow-hidden rounded-2xl border bg-card">
+    <ul className="flex flex-col divide-y divide-foreground/[0.07] overflow-hidden glass rounded-3xl">
       {payers.map((p) => {
         const whatsapp = whatsappLink(
           p.mobile,
@@ -105,12 +105,12 @@ export interface LowStockRow {
 /** Parts to reorder, each linking to its Items page. */
 export function LowStockRows({ items }: { items: LowStockRow[] }) {
   return (
-    <ul className="flex flex-col divide-y overflow-hidden rounded-2xl border bg-card">
+    <ul className="flex flex-col divide-y divide-foreground/[0.07] overflow-hidden glass rounded-3xl">
       {items.map((p) => (
         <li key={p.id}>
           <Link
             href={`/catalogue?id=${p.id}`}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 hover:bg-muted/60"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 hover:bg-foreground/[0.04]"
           >
             <span className="truncate font-medium">{p.description}</span>
             <span

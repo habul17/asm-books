@@ -12,14 +12,14 @@ const addedOn = (at: Date) => at.toLocaleDateString("en-CA", { timeZone: "Asia/K
 
 export function DocumentRows({ items }: { items: DocumentListItem[] }) {
   return (
-    <ul className="flex flex-col divide-y rounded-xl border">
+    <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
       {items.map((d) => {
         const Icon = d.mimeType === "application/pdf" ? FileTextIcon : ImageIcon;
         return (
           <li key={d.id}>
             <Link
               href={`/documents/${d.id}`}
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-muted/60"
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]"
             >
               <Icon className="row-span-2 size-5 text-muted-foreground" aria-hidden />
               <span className="flex min-w-0 items-center gap-1.5 font-medium">
@@ -54,7 +54,7 @@ export async function DocumentList({ filters }: { filters: DocumentFilters }) {
         {count === items.length ? `${count} document${count === 1 ? "" : "s"}` : `Showing ${items.length} of ${count}`}
       </p>
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {filters.query || filters.folder !== "all"
             ? "No documents match."
             : "No documents yet. Upload a photo or PDF of a bill, a receipt or any shop paper."}

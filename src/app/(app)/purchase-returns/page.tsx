@@ -2,10 +2,11 @@ import { PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { ListToolbar } from "@/components/forms/list-toolbar";
 import { PurchaseReturnList, PurchaseReturnListSkeleton } from "@/components/purchase-returns/purchase-return-list";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { SectionTip } from "@/components/layout/section-tips";
 import type { PurchaseReturnStatusFilter } from "@/server/purchase-returns";
 
@@ -33,16 +34,16 @@ export default function PurchaseReturnsPage({ searchParams }: PageProps<"/purcha
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="max-md:sr-only">
-          <h1 className="text-xl font-semibold">
+          <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
             Purchase returns{" "}
             <SectionTip href="/purchase-returns" />
           </h1>
         </div>
-        <Link href="/purchase-returns/new" className={buttonVariants({ size: "sm" })}>
+        <Link href="/purchase-returns/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>
           <PlusIcon /> New return
         </Link>
       </div>
-      <Suspense fallback={<div className="h-(--control-h) rounded-lg bg-muted" />}>
+      <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <ListToolbar
           path="/purchase-returns"
           label="Search purchase returns"

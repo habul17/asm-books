@@ -26,7 +26,7 @@ async function Upload() {
   await connection();
   const [canHide, storage] = await Promise.all([viewerIsOwner(), documentStorage()]);
   return (
-    <section className="flex flex-col gap-2 rounded-xl border border-dashed p-4">
+    <section className="flex flex-col gap-2 rounded-3xl border border-dashed border-foreground/15 p-4">
       <DocumentUpload options canHide={canHide} />
       <p className="flex items-center gap-1 text-xs text-muted-foreground">
         Using {formatBytes(storage.used)} of {formatBytes(storage.limit)}
@@ -41,11 +41,11 @@ async function Upload() {
 export default function DocumentsPage({ searchParams }: PageProps<"/documents">) {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
-      <h1 className="text-xl font-semibold max-md:sr-only">Documents</h1>
+      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Documents</h1>
       <Suspense fallback={<Skeleton className="h-24 rounded-xl" />}>
         <Upload />
       </Suspense>
-      <Suspense fallback={<div className="h-(--control-h) rounded-lg bg-muted" />}>
+      <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <ListToolbar
           path="/documents"
           label="Search documents"

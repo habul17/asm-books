@@ -7,7 +7,7 @@ import { cn } from "cn";
 import { saveCreditNote, scanCreditNoteAction } from "@/app/(app)/credit-notes/actions";
 import { ScanBox, ScanWarnings } from "@/components/forms/scan-box";
 import { Field } from "@/components/forms/save-form";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { RETURN_REASONS } from "@/lib/credit-notes/validation";
@@ -69,7 +69,7 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
 
   if (nothingLeft) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+      <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
         Everything on this invoice has already been returned.
       </p>
     );
@@ -104,7 +104,7 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
             Return everything
           </Button>
         </div>
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {invoice.lines.map((l) => {
             const back = parseQty(qty[l.id] ?? "");
             const bad = back < 0 || back > l.left;
@@ -216,8 +216,15 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
         <Textarea id="cn-notes" maxLength={2000} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
       </Field>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
-        <div className="mr-auto text-sm">
+      {/* Save first, then Cancel, the total on the right; floats above the phone's tab bar. */}
+      <div className="save-bar sticky z-10 glass glass-bar flex flex-wrap items-center gap-x-2 gap-y-1 rounded-3xl px-3 py-2">
+        <Button type="submit" className={PRIMARY_PILL} disabled={saving || chosen.length === 0}>
+          {saving ? "Saving…" : "Save credit note"}
+        </Button>
+        <Link href={`/invoices/${invoice.id}`} className={buttonVariants({ variant: "ghost" })}>
+          Cancel
+        </Link>
+        <div className="min-w-32 flex-1 text-right text-sm">
           <span className="text-muted-foreground">Credit note total </span>
           <span className="text-lg font-semibold tabular-nums">{formatMoney(totals.grandTotal)}</span>
           {chosen.length > 0 && (
@@ -227,12 +234,6 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
             </span>
           )}
         </div>
-        <Link href={`/invoices/${invoice.id}`} className={buttonVariants({ variant: "ghost" })}>
-          Cancel
-        </Link>
-        <Button type="submit" disabled={saving || chosen.length === 0}>
-          {saving ? "Saving…" : "Save credit note"}
-        </Button>
         {error && (
           <p role="alert" className="basis-full text-sm text-destructive">
             {error}

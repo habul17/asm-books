@@ -156,7 +156,7 @@ export function ScanBox<T>({
   const speakable = !!say && recordable;
 
   return (
-    <section className="flex flex-col gap-2 rounded-xl border border-dashed p-4">
+    <section className="flex flex-col gap-2 rounded-3xl border border-dashed border-foreground/15 p-4">
       <div className="flex flex-wrap items-center gap-3">
         {listening ? (
           <>
@@ -232,7 +232,7 @@ export function ScanBox<T>({
 export function ScanWarnings({ warnings }: { warnings: string[] }) {
   if (!warnings.length) return null;
   return (
-    <div role="status" className="rounded-xl border p-3 text-sm">
+    <div role="status" className="glass rounded-3xl p-3 text-sm">
       <p className="font-medium">Please check before saving:</p>
       <ul className="mt-1 list-disc pl-5 text-muted-foreground">
         {warnings.map((w, i) => (

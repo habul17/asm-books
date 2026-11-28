@@ -19,7 +19,7 @@ async function User({ params }: { params: PageProps<"/users/[id]">["params"] }) 
   const locked = user.lockedUntil && user.lockedUntil > new Date();
   return (
     <>
-      <div className="flex flex-col gap-1 rounded-xl border bg-card p-4 text-sm">
+      <div className="flex flex-col gap-1 glass rounded-3xl p-4 text-sm">
         <p className="flex flex-wrap items-center gap-2 text-base font-semibold">
           {user.name}
           <Badge variant={user.role === "owner" ? "default" : "secondary"}>{ROLE_LABELS[user.role]}</Badge>

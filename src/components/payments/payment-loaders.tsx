@@ -32,7 +32,7 @@ export async function EditPaymentForm({ id }: { id: number }) {
   if (!payment || payment.status === "cancelled") notFound();
   if (!payment.canChange) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+      <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
         {staffEditLimit("payments")}
       </p>
     );

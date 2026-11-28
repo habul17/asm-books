@@ -45,7 +45,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/reports/sales"
         {days.length === 0 ? (
           <EmptyReport>No sales in this period.</EmptyReport>
         ) : (
-          <div className="overflow-x-auto rounded-xl border">
+          <div className="overflow-x-auto glass rounded-3xl">
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
                 <tr>

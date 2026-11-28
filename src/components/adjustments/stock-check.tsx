@@ -150,7 +150,7 @@ export function StockCheck({ parts }: { parts: StockListItem[] }) {
         </p>
       )}
 
-      <section aria-label="Stock" className="divide-y rounded-xl border">
+      <section aria-label="Stock" className="divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
         <div className="grid grid-cols-[minmax(0,1fr)_4.5rem_6rem] items-center gap-3 px-3 py-2 text-xs text-muted-foreground sm:grid-cols-[minmax(0,1fr)_5rem_7rem_4rem]">
           <span>Part</span>
           <span className="text-right">In app</span>
@@ -203,7 +203,7 @@ export function StockCheck({ parts }: { parts: StockListItem[] }) {
       </section>
 
       {/* On phones the menu floats at the bottom, so the bar sits just above it. */}
-      <div className="sticky bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+4.25rem)] z-10 rounded-xl border bg-background/95 px-3 py-2 shadow-sm backdrop-blur md:bottom-3">
+      <div className="save-bar sticky z-10 rounded-3xl px-3 py-2 glass glass-bar">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm" aria-live="polite">
             {bad.length ? (

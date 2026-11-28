@@ -20,7 +20,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/reports/expens
       {items.length === 0 ? (
         <EmptyReport>No expenses in this period.</EmptyReport>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {items.map((e) => {
             const pct = total > 0 ? (e.amount / total) * 100 : 0;
             return (

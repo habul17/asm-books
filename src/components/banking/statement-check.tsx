@@ -134,7 +134,7 @@ export function StatementCheck({ scanReady }: { scanReady: boolean }) {
             ))}
           </div>
 
-          <section aria-label="Statement lines" className="divide-y rounded-xl border">
+          <section aria-label="Statement lines" className="divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
             {result && shown.length === 0 && (
               <p className="p-6 text-center text-sm text-muted-foreground">Every line on the statement is in the app.</p>
             )}

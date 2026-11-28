@@ -16,7 +16,7 @@ async function Form({ params }: { params: PageProps<"/payments/[id]/edit">["para
 export default function EditPaymentPage({ params }: PageProps<"/payments/[id]/edit">) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="text-xl font-semibold">Edit payment</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Edit payment</h1>
       <FreshOnShow>
         <Suspense fallback={<PaymentFormSkeleton />}>
           <Form params={params} />

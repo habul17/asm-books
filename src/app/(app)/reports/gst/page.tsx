@@ -24,7 +24,7 @@ function TaxTable({ rows }: { rows: TaxRow[] }) {
   // Most shops sell within their state; hide IGST when it is all zero so the table fits a phone.
   const igst = rows.some((r) => r.igst !== 0);
   return (
-    <div className="overflow-x-auto rounded-xl border">
+    <div className="overflow-x-auto glass rounded-3xl">
       <table className="w-full text-sm">
         <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
           <tr>
@@ -81,7 +81,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/reports/gst">[
           { label: "Output − input", ...g.payable, strong: true },
         ]}
       />
-      <p className="rounded-xl border px-4 py-3 text-sm">
+      <p className="glass rounded-3xl px-4 py-3 text-sm">
         {payable >= 0 ? "GST to pay (before other credits): " : "Extra input credit: "}
         <span className="font-semibold tabular-nums">{formatMoney(Math.abs(payable))}</span>
         <span className="block text-xs text-muted-foreground">
@@ -93,7 +93,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/reports/gst">[
         {g.byRate.length === 0 && g.nonGst.count === 0 ? (
           <EmptyReport>No sales in this period.</EmptyReport>
         ) : (
-          <div className="overflow-x-auto rounded-xl border">
+          <div className="overflow-x-auto glass rounded-3xl">
             <table className="w-full text-sm">
               <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
                 <tr>

@@ -18,7 +18,7 @@ export function ListToolbar({
   label,
   statusLabels,
   filterLabel = "Status",
-  chips = false,
+  chips = true,
 }: {
   path: string;
   placeholder: string;

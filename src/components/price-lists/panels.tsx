@@ -31,7 +31,7 @@ function BackLink() {
 
 export function NotFoundPanel({ what }: { what: string }) {
   return (
-    <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+    <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
       This {what} could not be found.{" "}
       <Link href={priceListsHref()} className="underline underline-offset-4">
         Back to price lists
@@ -42,7 +42,7 @@ export function NotFoundPanel({ what }: { what: string }) {
 
 export function IntroPanel() {
   return (
-    <div className="hidden flex-col gap-3 rounded-xl border border-dashed p-8 text-sm text-muted-foreground md:flex">
+    <div className="hidden flex-col gap-3 rounded-3xl border border-dashed border-foreground/15 p-8 text-sm text-muted-foreground md:flex">
       <p>Choose a folder or price list on the left, or make a new one.</p>
       <p>
         Each price list works out a selling price:{" "}
@@ -260,7 +260,7 @@ async function PricesTable({
 
 export function PanelSkeleton() {
   return (
-    <div className="flex flex-col gap-4 rounded-xl border p-6">
+    <div className="flex flex-col gap-4 glass rounded-3xl p-6">
       <Skeleton className="h-6 w-1/2" />
       <div className="grid grid-cols-2 gap-4">
         {Array.from({ length: 6 }, (_, i) => (

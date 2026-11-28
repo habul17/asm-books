@@ -18,7 +18,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/payments/new">
 export default function NewPaymentPage({ searchParams }: PageProps<"/payments/new">) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="text-xl font-semibold">Receive payment</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Receive payment</h1>
       <Suspense fallback={<PaymentFormSkeleton />}>
         <Form searchParams={searchParams} />
       </Suspense>

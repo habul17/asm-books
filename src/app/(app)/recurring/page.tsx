@@ -18,7 +18,7 @@ async function List() {
   const { today, items } = await listRecurring();
   if (items.length === 0) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+      <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
         Nothing repeats yet. Open an invoice you bill again and again, and press <strong>Repeat</strong>.
       </p>
     );
@@ -82,7 +82,7 @@ async function List() {
 export default function RecurringPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <h1 className="text-xl font-semibold max-md:sr-only">
+      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
         Recurring Invoices{" "}
         <SectionTip href="/recurring" />
       </h1>

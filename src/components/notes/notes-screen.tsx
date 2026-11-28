@@ -151,7 +151,7 @@ function FolderRow({
   return (
     <li
       className={cn(
-        "group relative flex items-center rounded-lg hover:bg-muted/60",
+        "group relative flex items-center rounded-lg hover:bg-foreground/[0.04]",
         // The phone's Folders screen has no folder open yet, so nothing is marked.
         active && (phoneHome ? "md:bg-muted" : "bg-muted"),
       )}
@@ -705,7 +705,7 @@ function NotePane({
   );
 
   const noticeBar = (notice || deleted) && (
-    <div className="mx-4 mt-3 flex items-center gap-2 rounded-xl border px-3 py-2 text-sm md:mx-8">
+    <div className="mx-4 mt-3 flex items-center gap-2 glass rounded-3xl px-3 py-2 text-sm md:mx-8">
       <span className="flex-1">{notice ?? `This note is in Recently Deleted. Recover it to make changes.`}</span>
       {notice ? (
         <button type="button" aria-label="Dismiss" onClick={() => setNotice(undefined)} className="text-muted-foreground">

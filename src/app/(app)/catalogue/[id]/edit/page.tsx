@@ -19,7 +19,7 @@ async function Form({ params }: { params: PageProps<"/catalogue/[id]/edit">["par
   const back = `/catalogue?q=${encodeURIComponent(product.partNo)}&id=${product.id}`;
   if (!product.canEdit) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+      <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
         Only the owner can change a part. Please ask the owner.
       </p>
     );
@@ -36,7 +36,7 @@ async function Form({ params }: { params: PageProps<"/catalogue/[id]/edit">["par
 export default function EditProductPage({ params }: PageProps<"/catalogue/[id]/edit">) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="text-xl font-semibold">Edit part</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Edit part</h1>
       <FreshOnShow>
         <Suspense fallback={<Skeleton className="h-[560px]" />}>
           <Form params={params} />

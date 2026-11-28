@@ -34,7 +34,7 @@ async function Body() {
               See all
             </Link>
           </div>
-          <ul className="flex flex-col divide-y rounded-2xl border">
+          <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl">
             {recurring.map((r) => (
               <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
                 <span className="mr-auto flex min-w-0 flex-col">
@@ -69,7 +69,7 @@ async function Body() {
             )}
           </div>
           {late.length === 0 ? (
-            <p className="rounded-2xl border border-dashed p-6 text-center text-sm text-muted-foreground">
+            <p className="rounded-3xl border border-dashed border-foreground/15 p-6 text-center text-sm text-muted-foreground">
               No bill has been unpaid for {plural(days, "day")} or more.
             </p>
           ) : (
@@ -93,7 +93,7 @@ async function Body() {
           )}
         </div>
         {stock.items.length === 0 ? (
-          <p className="rounded-2xl border border-dashed p-6 text-center text-sm text-muted-foreground">
+          <p className="rounded-3xl border border-dashed border-foreground/15 p-6 text-center text-sm text-muted-foreground">
             Nothing to reorder right now.
           </p>
         ) : (
@@ -121,7 +121,7 @@ export default function RemindersPage() {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-6">
       <div className="flex flex-col gap-1 max-md:sr-only">
-        <h1 className="text-xl font-semibold">
+        <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           Reminders <SectionTip href="/reminders" />
         </h1>
       </div>
@@ -131,7 +131,7 @@ export default function RemindersPage() {
       <OwnerOnlyBlock>
         <section id="reminder-settings" className="flex scroll-mt-20 flex-col gap-2">
           <h2 className="px-1 text-sm font-semibold text-muted-foreground">Reminder settings</h2>
-          <div className="rounded-2xl border bg-card p-4 sm:p-6">
+          <div className="glass rounded-3xl p-4 sm:p-6">
             <Suspense fallback={<Skeleton className="h-24" />}>
               <ReminderSettings />
             </Suspense>

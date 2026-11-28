@@ -26,7 +26,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/recurring/new"
     return (
       <>
         {back}
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {invoice.status !== "final"
             ? "A cancelled invoice cannot be repeated."
             : "A walk-in invoice cannot be repeated. Save the customer first, then bill them."}
@@ -37,7 +37,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/recurring/new"
   return (
     <>
       {back}
-      <p className="rounded-xl border bg-muted/40 px-4 py-3 text-sm">
+      <p className="glass rounded-3xl px-4 py-3 text-sm">
         Repeats invoice <span className="font-mono">{invoice.number}</span> of {formatDate(invoice.date)} for{" "}
         <strong>{invoice.customerName}</strong>: the same items and rates, {formatMoney(invoice.grandTotal)}. You check
         each new invoice before it is saved.
@@ -50,7 +50,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/recurring/new"
 export default function NewRecurringPage({ searchParams }: PageProps<"/recurring/new">) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="text-xl font-semibold">Repeat an invoice</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Repeat an invoice</h1>
       <Suspense fallback={<Skeleton className="h-72" />}>
         <Form searchParams={searchParams} />
       </Suspense>

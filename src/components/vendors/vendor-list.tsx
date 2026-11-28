@@ -17,16 +17,16 @@ export async function VendorList({ filters }: { filters: VendorFilters }) {
           : `Showing ${items.length} of ${total} — type more to narrow down`}
       </p>
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {filters.query ? `No vendors match “${filters.query}”.` : "No vendors yet. Add the suppliers you buy from."}
         </p>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {items.map((v) => (
             <li key={v.id}>
               <Link
                 href={`/vendors/${v.id}`}
-                className={cn("flex items-start justify-between gap-3 px-4 py-3 hover:bg-muted/60", !v.active && "opacity-60")}
+                className={cn("flex items-start justify-between gap-3 px-4 py-3 hover:bg-foreground/[0.04]", !v.active && "opacity-60")}
               >
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="flex flex-wrap items-center gap-1.5 font-medium">

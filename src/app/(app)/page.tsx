@@ -33,7 +33,7 @@ const PAIR = "grid grid-cols-1 gap-x-6 gap-y-8 sm:gap-y-10 lg:grid-cols-2";
 
 const DAY = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
 
-/** Today's date above the title, e.g. "Thursday, 26 November". */
+/** Today's date under the title, e.g. "Thursday, 26 November". */
 async function DateLine() {
   await connection();
   return <>{DAY.format(new Date())}</>;
@@ -412,12 +412,12 @@ export default function HomePage() {
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 sm:gap-10">
       <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-4">
         <div className="flex flex-col gap-0.5 px-1">
-          <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          <h1 className="text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Home</h1>
+          <p className="text-sm text-muted-foreground">
             <Suspense fallback={<span className="invisible">Today</span>}>
               <DateLine />
             </Suspense>
           </p>
-          <h1 className="text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Home</h1>
         </div>
         <div className="flex flex-wrap gap-2 max-md:w-full max-md:*:grow">
           <Link

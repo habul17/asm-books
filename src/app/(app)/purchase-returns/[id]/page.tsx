@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { deletePurchaseReturnAction } from "@/app/(app)/purchase-returns/actions";
 import { DeleteButton } from "@/components/forms/delete-button";
@@ -11,7 +12,7 @@ import { InvoiceDocument } from "@/components/invoices/invoice-document";
 import { OwnerOnlyBlock } from "@/components/layout/owner-gate";
 import { CancelPurchaseReturnForm } from "@/components/purchase-returns/cancel-purchase-return-form";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { DocumentAttachments } from "@/components/documents/document-attachments";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatMoney } from "@/lib/format";
@@ -30,12 +31,12 @@ async function PurchaseReturn({ params }: { params: PageProps<"/purchase-returns
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 print:hidden max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           <span className="font-mono">{pr.number}</span>
           {!final && <Badge variant="destructive">{pr.deletedAt ? "deleted" : "cancelled"}</Badge>}
         </h1>
         <PrintButton />
-        <Link href="/purchase-returns/new" className={buttonVariants({ size: "sm" })}>
+        <Link href="/purchase-returns/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
           <PlusIcon /> Another return
         </Link>
       </div>

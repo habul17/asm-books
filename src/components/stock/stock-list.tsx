@@ -46,7 +46,7 @@ export function StockList({ items, owner }: { items: StockRow[]; owner: boolean 
   return (
     <div className="flex flex-col gap-3">
       {owner && (
-        <div className="flex flex-col gap-0.5 rounded-2xl border bg-card px-4 py-3">
+        <div className="flex flex-col gap-0.5 glass rounded-3xl px-4 py-3">
           <p className="text-sm text-muted-foreground">Total cost of {show === "all" ? "all parts" : "this stock"}</p>
           <p className="text-2xl font-semibold tabular-nums">{formatMoney(totalValue)}</p>
           <p className="text-xs text-muted-foreground">
@@ -109,16 +109,16 @@ export function StockList({ items, owner }: { items: StockRow[]; owner: boolean 
       )}
 
       {rows.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {query ? `No parts match “${query}”.` : "No parts here."}
         </p>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+        <ul className="divide-y divide-foreground/[0.07] overflow-hidden glass rounded-3xl">
           {shown.map((r) => (
             <li key={r.id}>
               <Link
                 href={`/catalogue?id=${r.id}`}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 text-sm transition-colors hover:bg-muted/60"
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 text-sm transition-colors hover:bg-foreground/[0.04]"
               >
                 <PartPhoto photo={r.photo} />
                 <span className="min-w-0">

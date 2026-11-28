@@ -214,6 +214,19 @@
   background-size: 100% 100%, 100% 110rem, 100% 110rem, 100% 110rem, 100% 110rem, 100% 110rem;
   background-repeat: no-repeat, repeat-y, repeat-y, repeat-y, repeat-y, repeat-y;
 }
+/*
+ * A form's floating Save bar. On a phone it rides just above the tab bar; full-screen forms
+ * hide the tab bar, so there it drops to the bottom edge. On a laptop it sits near the bottom.
+ */
+@utility save-bar {
+  bottom: calc(max(0.75rem, env(safe-area-inset-bottom)) + 4.25rem);
+  body:not(:has(nav[aria-label="Tabs"])) & {
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  @media (width >= 48rem) {
+    bottom: 0.75rem;
+  }
+}
 /* The top bar and the phone's tab bar: frosted, a little more solid than a card. */
 @utility glass-bar {
   background-color: var(--bar);

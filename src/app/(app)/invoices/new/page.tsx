@@ -27,7 +27,7 @@ async function Editor({ searchParams }: { searchParams: PageProps<"/invoices/new
 export default function NewInvoicePage({ searchParams }: PageProps<"/invoices/new">) {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-4">
-      <h1 className="text-xl font-semibold">New invoice</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">New invoice</h1>
       <Suspense fallback={<EditorSkeleton />}>
         <Editor searchParams={searchParams} />
       </Suspense>

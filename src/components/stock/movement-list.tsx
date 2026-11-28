@@ -128,16 +128,16 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
       </div>
 
       {list.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {query ? `No parts match “${query}”.` : view === "buy" ? "Nothing is about to run out." : "No parts here."}
         </p>
       ) : (
-        <ul className="divide-y overflow-hidden rounded-xl border bg-card">
+        <ul className="divide-y divide-foreground/[0.07] overflow-hidden glass rounded-3xl">
           {shown.map((r, i) => (
             <li key={r.id}>
               <Link
                 href={`/catalogue?id=${r.id}`}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 text-sm transition-colors hover:bg-muted/60"
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 text-sm transition-colors hover:bg-foreground/[0.04]"
               >
                 <PartPhoto photo={r.photo} />
                 <span className="min-w-0">

@@ -31,7 +31,7 @@ export function ChoiceList<T extends string>({
       <h2 className="px-1 text-sm font-semibold text-muted-foreground">
         {title} {note && <InfoTip label={`About ${title}`}>{note}</InfoTip>}
       </h2>
-      <ul role="radiogroup" aria-label={title} className="divide-y overflow-hidden rounded-2xl border bg-card">
+      <ul role="radiogroup" aria-label={title} className="divide-y divide-foreground/[0.07] overflow-hidden glass rounded-3xl">
         {choices.map((c) => {
           const chosen = c.value === value;
           return (
@@ -41,7 +41,7 @@ export function ChoiceList<T extends string>({
                 role="radio"
                 aria-checked={chosen}
                 onClick={() => onChange(c.value)}
-                className="flex w-full items-center gap-3 px-4 py-3.5 text-left font-medium hover:bg-muted/60"
+                className="flex w-full items-center gap-3 px-4 py-3.5 text-left font-medium hover:bg-foreground/[0.04]"
               >
                 {c.icon && <c.icon className="size-5 shrink-0 text-muted-foreground" aria-hidden />}
                 <span className="flex-1 truncate">{c.label}</span>

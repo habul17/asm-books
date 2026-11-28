@@ -2,10 +2,11 @@ import { PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { ListToolbar } from "@/components/forms/list-toolbar";
 import { PurchaseOrderList, PurchaseOrderListSkeleton } from "@/components/purchase-orders/purchase-order-list";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { PURCHASE_ORDER_STATUSES, type PurchaseOrderStatus } from "@/lib/purchase-orders/validation";
 
 export const metadata: Metadata = { title: "Purchase orders" };
@@ -31,12 +32,12 @@ export default function PurchaseOrdersPage({ searchParams }: PageProps<"/purchas
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold max-md:sr-only">Purchase orders</h1>
-        <Link href="/purchase-orders/new" className={buttonVariants({ size: "sm" })}>
+        <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Purchase orders</h1>
+        <Link href="/purchase-orders/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>
           <PlusIcon /> New purchase order
         </Link>
       </div>
-      <Suspense fallback={<div className="h-(--control-h) rounded-lg bg-muted" />}>
+      <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <ListToolbar
           path="/purchase-orders"
           label="Search purchase orders"

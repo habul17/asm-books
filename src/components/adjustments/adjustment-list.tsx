@@ -14,17 +14,17 @@ export async function AdjustmentList({ filters }: { filters: AdjustmentFilters }
         {count === items.length ? `${count} adjustment${count === 1 ? "" : "s"}` : `Showing ${items.length} of ${count}`}
       </p>
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {filters.query ? `No adjustments match “${filters.query}”.` : "No stock adjustments yet."}
         </p>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {items.map((a) => (
             <li key={a.id}>
               <Link
                 href={`/inventory-adjustments/${a.id}`}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-muted/60",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
                   a.status === "cancelled" && "opacity-60",
                 )}
               >

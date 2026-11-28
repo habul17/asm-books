@@ -31,7 +31,7 @@ async function Payment({ params }: { params: PageProps<"/payments/[id]">["params
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 print:hidden max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           <span className="font-mono">{payment.number}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>

@@ -2,10 +2,11 @@ import { PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { ExpenseList, ExpenseListSkeleton } from "@/components/expenses/expense-list";
 import { ListToolbar } from "@/components/forms/list-toolbar";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import type { ExpenseStatusFilter } from "@/server/expenses";
 
 export const metadata: Metadata = { title: "Expenses" };
@@ -30,12 +31,12 @@ export default function ExpensesPage({ searchParams }: PageProps<"/expenses">) {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold max-md:sr-only">Expenses</h1>
-        <Link href="/expenses/new" className={buttonVariants({ size: "sm" })}>
+        <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Expenses</h1>
+        <Link href="/expenses/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>
           <PlusIcon /> New expense
         </Link>
       </div>
-      <Suspense fallback={<div className="h-(--control-h) rounded-lg bg-muted" />}>
+      <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <ListToolbar
           path="/expenses"
           label="Search expenses"

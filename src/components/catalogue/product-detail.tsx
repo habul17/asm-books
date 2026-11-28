@@ -40,7 +40,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
   const p = await getProduct(id);
   if (!p) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+      <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
         This product could not be found.{" "}
         <Link href={catalogueHref(query)} className="underline underline-offset-4">
           Back to results
@@ -227,7 +227,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
 
 export function ProductDetailSkeleton() {
   return (
-    <div className="flex flex-col gap-4 rounded-xl border p-6">
+    <div className="flex flex-col gap-4 glass rounded-3xl p-6">
       <Skeleton className="h-6 w-2/3" />
       <div className="grid grid-cols-3 gap-4">
         {Array.from({ length: 6 }, (_, i) => (

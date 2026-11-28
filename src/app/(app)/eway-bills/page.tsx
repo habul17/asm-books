@@ -16,15 +16,15 @@ const hrefFor = (r: EwayRow) => (r.type === "invoice" ? `/invoices/${r.id}` : sa
 
 function Rows({ rows, today, empty }: { rows: EwayRow[]; today: string; empty: string }) {
   if (rows.length === 0) {
-    return <p className="rounded-xl border border-dashed p-6 text-center text-sm text-muted-foreground">{empty}</p>;
+    return <p className="rounded-3xl border border-dashed border-foreground/15 p-6 text-center text-sm text-muted-foreground">{empty}</p>;
   }
   return (
-    <ul className="flex flex-col divide-y rounded-xl border">
+    <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
       {rows.map((r) => (
         <li key={`${r.type}-${r.id}`}>
           <Link
             href={hrefFor(r)}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-muted/60"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]"
           >
             <span className="truncate font-medium">{r.customerName}</span>
             <span className="text-right font-medium tabular-nums">{formatMoney(r.grandTotal)}</span>
@@ -76,7 +76,7 @@ async function Lists() {
 export default function EwayBillsPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
-      <h1 className="text-xl font-semibold max-md:sr-only">
+      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
         e-Way Bills{" "}
         <SectionTip href="/eway-bills" />
       </h1>

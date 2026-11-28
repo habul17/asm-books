@@ -3,10 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { ListToolbar } from "@/components/forms/list-toolbar";
 import { SalesDocList, SalesDocListSkeleton } from "@/components/sales-docs/sales-doc-list";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { kindFromSlug, SALES_DOC_KIND, SALES_DOC_STATUSES, salesDocsHref, type SalesDocStatus } from "@/lib/sales-docs/kinds";
 
@@ -28,8 +29,8 @@ async function Content({ params, searchParams }: Props) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-semibold max-md:sr-only">{plural}</h1>
-        <Link href={`${path}/new`} className={buttonVariants({ size: "sm" })}>
+        <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">{plural}</h1>
+        <Link href={`${path}/new`} className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>
           <PlusIcon /> New {noun}
         </Link>
       </div>

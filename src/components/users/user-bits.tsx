@@ -1,7 +1,6 @@
-import { ChevronLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 
-import { buttonVariants } from "@/components/ui/button";
 
 /** "08-11-2026, 10:42 am" in India time. */
 export function formatDateTime(d: Date | null): string {
@@ -18,7 +17,7 @@ export function formatDateTime(d: Date | null): string {
 
 export function OwnerOnly({ what }: { what: string }) {
   return (
-    <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
+    <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
       Only the owner can {what}. Ask the owner if you need a change.
     </p>
   );
@@ -26,11 +25,11 @@ export function OwnerOnly({ what }: { what: string }) {
 
 export function BackTitle({ href, label, title }: { href: string; label: string; title: string }) {
   return (
-    <div className="flex items-center gap-2">
-      <Link href={href} className={buttonVariants({ variant: "ghost", size: "icon" })} aria-label={label}>
-        <ChevronLeftIcon />
+    <div className="flex flex-col gap-1">
+      <Link href={href} className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0" aria-label={label}>
+        <ArrowLeftIcon className="size-4" /> Users
       </Link>
-      <h1 className="text-xl font-semibold">{title}</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">{title}</h1>
     </div>
   );
 }

@@ -37,7 +37,7 @@ export default function EditShareExpensePage({ params }: PageProps<"/profit-shar
       >
         <ArrowLeftIcon className="size-4" /> Profit Share
       </Link>
-      <h1 className="text-xl font-semibold">Change expense from profit</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Change expense from profit</h1>
       <OwnerGate what="set Profit Share expenses" fallback={<Skeleton className="h-80" />}>
         <Form params={params} />
       </OwnerGate>

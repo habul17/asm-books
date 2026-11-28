@@ -2,6 +2,7 @@ import { ChevronRightIcon, PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { SectionTip } from "@/components/layout/section-tips";
 import { OwnerGate } from "@/components/layout/owner-gate";
@@ -9,7 +10,7 @@ import { ScrollHere } from "@/components/profit-share/scroll-here";
 import { ShareCard } from "@/components/profit-share/share-card";
 import { PeriodCaption } from "@/components/reports/period-caption";
 import { PeriodPicker, periodParams, ReportSkeleton } from "@/components/reports/report-parts";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { formatMoney } from "@/lib/format";
 import { hasEnded, PARTNER_NAMES, PARTNERS, scheduleLabel } from "@/lib/profit-share/share";
 import { PERIOD_PRESETS_WITH_6_MONTHS } from "@/lib/reports/period";
@@ -84,7 +85,7 @@ function Expenses({ data, today }: { data: ProfitShareData; today: string }) {
       <ScrollHere id="expenses" />
       <div className="flex items-center justify-between gap-3 px-1">
         <h2 className="text-sm font-semibold text-muted-foreground">Expenses from profit</h2>
-        <Link href={`${PATH}/new`} className={buttonVariants({ size: "sm" })}>
+        <Link href={`${PATH}/new`} className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
           <PlusIcon /> Add expense
         </Link>
       </div>
@@ -148,7 +149,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/profit-share">
 export default function ProfitSharePage({ searchParams }: PageProps<"/profit-share">) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
-      <h1 className="text-xl font-semibold max-md:sr-only">
+      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
         Profit Share <SectionTip href={PATH} />
       </h1>
       <OwnerGate what="see Profit Share" fallback={<ReportSkeleton />}>

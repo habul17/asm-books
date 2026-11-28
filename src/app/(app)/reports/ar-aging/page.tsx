@@ -27,10 +27,10 @@ async function Body() {
         <h2 className="px-1 text-sm font-semibold text-muted-foreground">
           By customer ({rows.length})
         </h2>
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {rows.map((r) => (
             <li key={r.id}>
-              <Link href={customersHref({ id: r.id })} className="flex flex-col gap-2 px-4 py-3 hover:bg-muted/60">
+              <Link href={customersHref({ id: r.id })} className="flex flex-col gap-2 px-4 py-3 hover:bg-foreground/[0.04]">
                 <span className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
                   <span className="truncate font-medium">{r.name}</span>
                   <span className="text-right font-semibold tabular-nums">{formatMoney(r.total)}</span>

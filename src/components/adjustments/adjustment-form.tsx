@@ -9,7 +9,7 @@ import { findStockItems, saveAdjustment, scanCountAction } from "@/app/(app)/inv
 import { Field } from "@/components/forms/save-form";
 import { ScanBox, ScanWarnings } from "@/components/forms/scan-box";
 import { ItemPicker } from "@/components/invoices/item-picker";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { ADJUSTMENT_REASONS } from "@/lib/adjustments/validation";
@@ -164,7 +164,7 @@ export function AdjustmentForm({ initial, scanReady = false }: { initial: Adjust
       <section className="flex flex-col gap-2">
         <h2 className="text-sm font-semibold text-muted-foreground">Items</h2>
         {lines.length > 0 && (
-          <ul className="flex flex-col divide-y rounded-xl border">
+          <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
             {lines.map((l, i) => {
               const change = num(l.change);
               const after = change == null ? null : round3(l.item.stockQty + change);
@@ -251,8 +251,18 @@ export function AdjustmentForm({ initial, scanReady = false }: { initial: Adjust
         <Textarea id="a-notes" maxLength={2000} rows={2} value={notes} onChange={(e) => setNotes(e.target.value)} />
       </Field>
 
-      <div className="sticky bottom-0 -mx-4 flex flex-wrap items-center gap-3 border-t bg-background/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:p-0">
-        <div className="mr-auto text-sm">
+      {/* Save first, then Cancel, the total on the right; floats above the phone's tab bar. */}
+      <div className="save-bar sticky z-10 glass glass-bar flex flex-wrap items-center gap-x-2 gap-y-1 rounded-3xl px-3 py-2">
+        <Button type="submit" className={PRIMARY_PILL} disabled={saving || lines.length === 0}>
+          {saving ? "Saving…" : editing ? "Save changes" : "Save adjustment"}
+        </Button>
+        <Link
+          href={editing ? `/inventory-adjustments/${initial.id}` : "/inventory-adjustments"}
+          className={buttonVariants({ variant: "ghost" })}
+        >
+          Cancel
+        </Link>
+        <div className="min-w-32 flex-1 text-right text-sm">
           <span className="text-muted-foreground">
             {lines.length} item{lines.length === 1 ? "" : "s"}
           </span>
@@ -264,15 +274,6 @@ export function AdjustmentForm({ initial, scanReady = false }: { initial: Adjust
             </span>
           )}
         </div>
-        <Link
-          href={editing ? `/inventory-adjustments/${initial.id}` : "/inventory-adjustments"}
-          className={buttonVariants({ variant: "ghost" })}
-        >
-          Cancel
-        </Link>
-        <Button type="submit" disabled={saving || lines.length === 0}>
-          {saving ? "Saving…" : editing ? "Save changes" : "Save adjustment"}
-        </Button>
         {error && (
           <p role="alert" className="basis-full text-sm text-destructive">
             {error}

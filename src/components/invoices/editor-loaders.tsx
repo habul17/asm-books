@@ -144,7 +144,7 @@ export async function EditInvoiceEditor({ id }: { id: number }) {
   if (!inv || inv.status === "cancelled") notFound();
   if (!inv.canChange) {
     return (
-      <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{staffEditLimit("bills")}</p>
+      <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">{staffEditLimit("bills")}</p>
     );
   }
   const customer = inv.customerId ? await pickCustomerById(inv.customerId) : null;

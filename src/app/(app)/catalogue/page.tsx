@@ -33,7 +33,7 @@ async function Detail({ searchParams }: { searchParams: Promise<Params> }) {
   const id = Number(first(params.id)) || null;
   if (!id) {
     return (
-      <p className="hidden rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground md:block">
+      <p className="hidden rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground md:block">
         Select a product to see its prices and history.
       </p>
     );
@@ -46,7 +46,7 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
     <div className="flex flex-col gap-3">
       {/* On the phone this row stands in for the top bar, so the title sits where every other screen has it. */}
       <div className="flex items-center justify-between gap-2 max-md:-mt-4 max-md:h-14">
-        <h1 className="text-xl font-semibold">Items</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Items</h1>
         <div className="flex items-center gap-2">
           {/* The phone has no top bar here, so its refresh button sits with the others. */}
           <RefreshButton className="size-9 rounded-full border border-border md:hidden [&_svg]:size-4" />
@@ -54,7 +54,7 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
             href="/catalogue/rate-list"
             aria-label="Read a rate list"
             title="Read a rate list"
-            className="flex size-9 items-center justify-center rounded-full border transition-colors hover:bg-muted/60"
+            className="flex size-9 items-center justify-center rounded-full border transition-colors hover:bg-foreground/[0.04]"
           >
             <ScanLineIcon className="size-4" />
           </Link>

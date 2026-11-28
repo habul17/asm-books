@@ -1,10 +1,9 @@
-import { ChevronLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { buttonVariants } from "@/components/ui/button";
 import { ModuleList } from "@/components/layout/module-list";
 import { REPORT_GROUPS } from "@/components/layout/modules";
 import { viewerIsOwner } from "@/server/auth";
@@ -26,15 +25,11 @@ export const metadata: Metadata = { title: "Reports" };
 export default function ReportsPage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <div className="flex items-center gap-2 max-md:sr-only">
-        <Link
-          href="/more"
-          className={`${buttonVariants({ variant: "ghost", size: "icon" })} max-md:hidden`}
-          aria-label="Back to More"
-        >
-          <ChevronLeftIcon />
+      <div className="flex flex-col gap-1 max-md:sr-only">
+        <Link href="/more" className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0 max-md:hidden">
+          <ArrowLeftIcon className="size-4" /> More
         </Link>
-        <h1 className="text-xl font-semibold">Reports</h1>
+        <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Reports</h1>
       </div>
       <Suspense fallback={null}>
         <ReportGroups />

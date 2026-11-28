@@ -30,7 +30,7 @@ async function CreditNote({ params }: { params: PageProps<"/credit-notes/[id]">[
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 print:hidden max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           <span className="font-mono">{note.number}</span>
           {!final && <Badge variant="destructive">{note.deletedAt ? "deleted" : "cancelled"}</Badge>}
         </h1>

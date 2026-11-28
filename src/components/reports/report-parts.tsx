@@ -1,4 +1,4 @@
-import { ChevronLeftIcon } from "lucide-react";
+import { ArrowLeftIcon } from "lucide-react";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { cn } from "cn";
@@ -27,15 +27,11 @@ export const periodParams = (params: SearchParams) => ({
 export function ReportHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1">
+      <Link href="/reports" className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0 print:hidden">
+        <ArrowLeftIcon className="size-4" /> Reports
+      </Link>
       <div className="flex flex-wrap items-center gap-2">
-        <Link
-          href="/reports"
-          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "print:hidden")}
-          aria-label="Back to Reports"
-        >
-          <ChevronLeftIcon />
-        </Link>
-        <h1 className="mr-auto text-xl font-semibold">
+        <h1 className="mr-auto text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           {title} {children && <InfoTip label={`About ${title}`}>{children}</InfoTip>}
         </h1>
         {/* Reads the address bar, so it waits for the browser. */}
@@ -104,7 +100,7 @@ export function Figures({ title, rows }: { title?: string; rows: FigureRow[] }) 
   return (
     <section className="flex flex-col gap-2">
       {title && <h2 className="px-1 text-sm font-semibold text-muted-foreground">{title}</h2>}
-      <dl className="divide-y rounded-xl border">
+      <dl className="divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
         {rows.map((r, i) => (
           <div
             key={i}
@@ -126,7 +122,7 @@ export function Figures({ title, rows }: { title?: string; rows: FigureRow[] }) 
 }
 
 export function EmptyReport({ children }: { children: ReactNode }) {
-  return <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">{children}</p>;
+  return <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">{children}</p>;
 }
 
 export function ReportSkeleton() {

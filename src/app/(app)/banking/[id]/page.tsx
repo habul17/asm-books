@@ -2,13 +2,14 @@ import { ArrowLeftIcon, PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { cn } from "cn";
 
 import { deleteMoneyEntryAction } from "@/app/(app)/banking/actions";
 import { CancelMoneyEntryForm } from "@/components/banking/cancel-money-entry-form";
 import { DeleteButton } from "@/components/forms/delete-button";
 import { OwnerGate, OwnerOnlyBlock } from "@/components/layout/owner-gate";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MONEY_KIND_INFO } from "@/lib/banking/entries";
 import { formatDate, formatMoney } from "@/lib/format";
@@ -40,16 +41,16 @@ async function Entry({ params }: { params: PageProps<"/banking/[id]">["params"] 
   return (
     <>
       <div className="flex flex-wrap items-center gap-2 max-md:*:grow">
-        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-xl font-semibold">
+        <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           {info.label}
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
-        <Link href="/banking/new" className={buttonVariants({ size: "sm" })}>
+        <Link href="/banking/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
           <PlusIcon /> Another entry
         </Link>
       </div>
       <p className={`text-3xl font-semibold tabular-nums ${final ? "" : "line-through opacity-60"}`}>{formatMoney(entry.amount)}</p>
-      <dl className="divide-y rounded-xl border">
+      <dl className="divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
         {rows.map(([label, value]) => (
           <div key={label} className="flex items-start justify-between gap-4 px-4 py-2.5">
             <dt className="shrink-0 text-sm text-muted-foreground">{label}</dt>
