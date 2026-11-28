@@ -43,7 +43,14 @@ export function highest(...prices: (number | null | undefined)[]): number | null
   return known.length ? Math.max(...known) : null;
 }
 
-export const round2 = (n: number) => Math.round((n + Number.EPSILON) * 100) / 100;
+/**
+ * Rounds to paise, half away from zero (₹2.185 → ₹2.19). Trimming the paise figure to
+ * 12 significant digits first drops float noise, so 1.90 × 1.15 (2.1849999…) still rounds up.
+ */
+export function round2(n: number): number {
+  const paise = Number((Math.abs(n) * 100).toPrecision(12));
+  return (Math.sign(n) * Math.round(paise)) / 100 || 0;
+}
 
 /**
  * Rounds a price up to the next multiple of `step` (₹99.10 → ₹100 for ₹1), so rounding
