@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Fragment } from "react";
 import { cn } from "cn";
 
 import { Badge } from "@/components/ui/badge";
@@ -54,13 +55,16 @@ export async function PaymentList({ filters, limit }: { filters: PaymentFilters;
                   )}
                 </span>
                 {p.invoices.length > 0 && (
-                  <span className="col-span-2 text-xs text-muted-foreground">
+                  <span className="col-span-2 min-w-0 text-xs break-words text-muted-foreground">
                     For{" "}
+                    {/* The comma sits outside the no-wrap part so several invoices wrap onto new lines on a phone. */}
                     {p.invoices.map((inv, i) => (
-                      <span key={inv.id} className="whitespace-nowrap">
+                      <Fragment key={inv.id}>
                         {i > 0 && ", "}
-                        <span className="font-mono">{inv.number}</span> of {formatDate(inv.date)}
-                      </span>
+                        <span className="whitespace-nowrap">
+                          <span className="font-mono">{inv.number}</span> of {formatDate(inv.date)}
+                        </span>
+                      </Fragment>
                     ))}
                   </span>
                 )}
