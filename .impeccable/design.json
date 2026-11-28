@@ -1,0 +1,418 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T19:12:22.000803+00:00",
+  "title": "Design System: ASM Books",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Counter Blue",
+        "tonalRamp": [
+          "oklch(15% 0.063 255)",
+          "oklch(25% 0.095 255)",
+          "oklch(35% 0.127 255)",
+          "oklch(45% 0.158 255)",
+          "oklch(55% 0.19 255)",
+          "oklch(68% 0.149 255)",
+          "oklch(82% 0.105 255)",
+          "oklch(95% 0.063 255)"
+        ]
+      },
+      "tint": {
+        "role": "primary",
+        "displayName": "Link Blue",
+        "tonalRamp": [
+          "oklch(15% 0.057 255)",
+          "oklch(25% 0.085 255)",
+          "oklch(35% 0.113 255)",
+          "oklch(45% 0.142 255)",
+          "oklch(55% 0.17 255)",
+          "oklch(68% 0.133 255)",
+          "oklch(82% 0.094 255)",
+          "oklch(95% 0.057 255)"
+        ]
+      },
+      "tint-dark": {
+        "role": "primary",
+        "displayName": "Link Blue (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.057 252)",
+          "oklch(25% 0.085 252)",
+          "oklch(35% 0.113 252)",
+          "oklch(45% 0.142 252)",
+          "oklch(55% 0.17 252)",
+          "oklch(68% 0.133 252)",
+          "oklch(82% 0.094 252)",
+          "oklch(95% 0.057 252)"
+        ]
+      },
+      "good": {
+        "role": "secondary",
+        "displayName": "Paid Green",
+        "tonalRamp": [
+          "oklch(15% 0.047 145)",
+          "oklch(25% 0.07 145)",
+          "oklch(35% 0.093 145)",
+          "oklch(45% 0.117 145)",
+          "oklch(55% 0.14 145)",
+          "oklch(68% 0.11 145)",
+          "oklch(82% 0.077 145)",
+          "oklch(95% 0.047 145)"
+        ]
+      },
+      "good-dark": {
+        "role": "secondary",
+        "displayName": "Paid Green (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.06 145)",
+          "oklch(25% 0.09 145)",
+          "oklch(35% 0.12 145)",
+          "oklch(45% 0.15 145)",
+          "oklch(55% 0.18 145)",
+          "oklch(68% 0.141 145)",
+          "oklch(82% 0.099 145)",
+          "oklch(95% 0.06 145)"
+        ]
+      },
+      "destructive": {
+        "role": "secondary",
+        "displayName": "Owed Red",
+        "tonalRamp": [
+          "oklch(15% 0.073 25)",
+          "oklch(25% 0.11 25)",
+          "oklch(35% 0.147 25)",
+          "oklch(45% 0.183 25)",
+          "oklch(55% 0.22 25)",
+          "oklch(68% 0.172 25)",
+          "oklch(82% 0.121 25)",
+          "oklch(95% 0.073 25)"
+        ]
+      },
+      "destructive-dark": {
+        "role": "secondary",
+        "displayName": "Owed Red (dark)",
+        "canonical": "oklch(0.704 0.191 22.216)",
+        "tonalRamp": [
+          "oklch(15% 0.063 22)",
+          "oklch(25% 0.095 22)",
+          "oklch(35% 0.127 22)",
+          "oklch(45% 0.158 22)",
+          "oklch(55% 0.19 22)",
+          "oklch(68% 0.149 22)",
+          "oklch(82% 0.105 22)",
+          "oklch(95% 0.063 22)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "oklch(0.145 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(68% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "oklch(0.5 0 0)",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(35% 0 0)",
+          "oklch(45% 0 0)",
+          "oklch(55% 0 0)",
+          "oklch(68% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Shop Floor",
+        "tonalRamp": [
+          "oklch(15% 0.003 270)",
+          "oklch(25% 0.005 270)",
+          "oklch(35% 0.007 270)",
+          "oklch(45% 0.008 270)",
+          "oklch(55% 0.01 270)",
+          "oklch(68% 0.008 270)",
+          "oklch(82% 0.006 270)",
+          "oklch(95% 0.003 270)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Shop Floor (dark)",
+        "tonalRamp": [
+          "oklch(15% 0.003 270)",
+          "oklch(25% 0.005 270)",
+          "oklch(35% 0.007 270)",
+          "oklch(45% 0.008 270)",
+          "oklch(55% 0.01 270)",
+          "oklch(68% 0.008 270)",
+          "oklch(82% 0.006 270)",
+          "oklch(95% 0.003 270)"
+        ]
+      },
+      "glass": {
+        "role": "neutral",
+        "displayName": "Frost"
+      },
+      "bar": {
+        "role": "neutral",
+        "displayName": "Bar Frost"
+      },
+      "glow-blue": {
+        "role": "neutral",
+        "displayName": "Glow Wash: blue"
+      },
+      "glow-purple": {
+        "role": "neutral",
+        "displayName": "Glow Wash: purple"
+      },
+      "glow-green": {
+        "role": "neutral",
+        "displayName": "Glow Wash: green"
+      },
+      "glow-peach": {
+        "role": "neutral",
+        "displayName": "Glow Wash: peach"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Laptop page title; visually hidden on a phone."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Selected record name; Home tile figures."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Phone top-bar section name; Home card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Row names and amounts; phone inputs."
+      },
+      "body-sm": {
+        "displayName": "Body small",
+        "purpose": "Summary lines, day headings, chips, buttons."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Row meta lines, tab labels, sidebar group titles."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Document numbers only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-ambient",
+        "value": "0 1px 2px rgb(15 23 42 / 0.04), 0 10px 40px rgb(15 23 42 / 0.06)",
+        "purpose": "Every glass surface (light)."
+      },
+      {
+        "name": "glass-ambient-dark",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 40px rgb(0 0 0 / 0.45)",
+        "purpose": "Every glass surface (dark)."
+      },
+      {
+        "name": "primary-glow",
+        "value": "0 6px 20px rgb(0 113 227 / 0.28)",
+        "purpose": "Under the one main blue pill."
+      },
+      {
+        "name": "tab-bar-float",
+        "value": "0 10px 30px rgb(15 23 42 / 0.12)",
+        "purpose": "Phone floating tab bar (dark: 0 10px 30px rgb(0 0 0 / 0.5))."
+      },
+      {
+        "name": "sidebar-selection",
+        "value": "0 1px 3px rgb(15 23 42 / 0.08)",
+        "purpose": "Raised current-page pill in the light sidebar."
+      }
+    ],
+    "materials": [
+      {
+        "name": "glass",
+        "value": "blur(30px) saturate(180%)",
+        "purpose": "backdrop-filter for cards and groups."
+      },
+      {
+        "name": "glass-bar",
+        "value": "blur(24px) saturate(180%)",
+        "purpose": "backdrop-filter for top bar and tab bar."
+      },
+      {
+        "name": "app-backdrop",
+        "value": "Four radial glows (blue 0%/0%, purple 100%/25%, green 35%/55%, peach 100%/78%, blue 0%/100%), 36-40rem wide, fading at 70%, repeating every 110rem; dark mode adds a plain-canvas top fading out between 24rem and 44rem.",
+        "purpose": "The only page background behind glass."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-colour",
+        "value": "150ms ease (Tailwind transition-colors default)",
+        "purpose": "Row, chip and link hover; no entrance animation on lists."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem",
+        "purpose": "Phone to laptop: sidebar appears, controls shrink from 44px to 36px."
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ],
+    "textScale": [
+      {
+        "name": "small",
+        "value": "87.5%"
+      },
+      {
+        "name": "normal",
+        "value": "100%"
+      },
+      {
+        "name": "large",
+        "value": "112.5%"
+      },
+      {
+        "name": "xlarge",
+        "value": "125%"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Pill Button",
+      "kind": "button",
+      "refersTo": "button-primary-pill",
+      "description": "The one main action on a screen, e.g. New invoice; carries the soft blue glow.",
+      "html": "<button class=\"ds-btn-primary\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg> New invoice</button>",
+      "css": ".ds-btn-primary{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;height:var(--control-h-sm,2.25rem);padding:0 .625rem;border:1px solid transparent;border-radius:9999px;background:var(--primary,#0071e3);color:var(--primary-foreground,#fff);font-size:.875rem;font-weight:500;box-shadow:0 6px 20px rgb(0 113 227/.28);cursor:pointer;transition:background .15s,transform .1s;}.ds-btn-primary:hover{background:color-mix(in oklch,#0071e3 80%,transparent);}.ds-btn-primary:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(161 161 161/.5),0 6px 20px rgb(0 113 227/.28);}.ds-btn-primary:active{transform:translateY(1px);}"
+    },
+    {
+      "name": "Outline Pill Button",
+      "kind": "button",
+      "refersTo": "button-outline-pill",
+      "description": "Secondary and set-up actions such as Custom fields.",
+      "html": "<button class=\"ds-btn-outline\">Custom fields</button>",
+      "css": ".ds-btn-outline{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,system-ui,sans-serif;display:inline-flex;align-items:center;height:var(--control-h-sm,2.25rem);padding:0 .625rem;border:1px solid var(--border,#e5e5e5);border-radius:9999px;background:var(--background,#fff);color:var(--foreground,#0a0a0a);font-size:.875rem;font-weight:500;cursor:pointer;transition:background .15s;}.ds-btn-outline:hover{background:var(--muted,#f5f5f5);}.ds-btn-outline:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(161 161 161/.5);}"
+    },
+    {
+      "name": "Pill Search",
+      "kind": "input",
+      "refersTo": "input-search-pill",
+      "description": "Round search box at the top of every glass list.",
+      "html": "<label class=\"ds-search\"><svg class=\"ds-search-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input class=\"ds-input-search\" type=\"search\" placeholder=\"Search invoice no, customer or mobile…\"></label>",
+      "css": ".ds-search{position:relative;display:block;max-width:420px;}.ds-search-icon{position:absolute;left:1rem;top:50%;transform:translateY(-50%);color:var(--muted-foreground,#636363);pointer-events:none;}.ds-input-search{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,system-ui,sans-serif;width:100%;height:var(--control-h,2.75rem);padding:.25rem .75rem .25rem 2.5rem;border:1px solid var(--input,#e5e5e5);border-radius:9999px;background:transparent;color:var(--foreground,#0a0a0a);font-size:1rem;outline:none;transition:border-color .15s,box-shadow .15s;}.ds-input-search:focus-visible{border-color:var(--ring,#a1a1a1);box-shadow:0 0 0 3px rgb(161 161 161/.5);}"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "One-tap list filters; the selected chip is blue, the rest are glass.",
+      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Show\"><button class=\"ds-chip\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" aria-pressed=\"false\">Money to come</button><button class=\"ds-chip\" aria-pressed=\"false\">Overdue</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px;padding:12px;background:linear-gradient(135deg,rgb(191 213 255/.8),rgb(227 214 255/.75));}.ds-chip{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,system-ui,sans-serif;height:var(--control-h-sm,2.25rem);padding:0 1rem;border-radius:9999px;font-size:.9375rem;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--foreground,#0a0a0a);background:var(--glass,rgb(255 255 255/.62));border:1px solid var(--glass-border,rgb(255 255 255/.8));box-shadow:var(--glass-shadow,0 1px 2px rgb(15 23 42/.04),0 10px 40px rgb(15 23 42/.06));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);transition:background .15s;}.ds-chip:hover{background:var(--glass-hover,rgb(255 255 255/.82));}.ds-chip[aria-pressed=true]{background:var(--primary,#0071e3);color:#fff;border-color:transparent;}.ds-chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(161 161 161/.5);}"
+    },
+    {
+      "name": "Glass List Group",
+      "kind": "card",
+      "refersTo": "glass-group",
+      "description": "Signature day-book list: a day heading over a frosted group of rows; status in words. Example figures only.",
+      "html": "<div class=\"ds-stage\"><h2 class=\"ds-day\">Today</h2><ul class=\"ds-group\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-main\"><span class=\"ds-line\"><span class=\"ds-name\">Example Motors</span><span class=\"ds-amt\">₹12,450.00</span></span><span class=\"ds-meta\"><span class=\"ds-mono\">INV-0101</span> · <span class=\"ds-paid\">Paid</span></span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-main\"><span class=\"ds-line\"><span class=\"ds-name\">Sample Garage</span><span class=\"ds-amt\">₹3,200.00</span></span><span class=\"ds-meta\"><span class=\"ds-mono\">INV-0100</span> · <span class=\"ds-owed\">Overdue · ₹1,200.00 due</span></span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-main\"><span class=\"ds-line\"><span class=\"ds-name\">Walk-in</span><span class=\"ds-amt\">₹640.00</span></span><span class=\"ds-meta\"><span class=\"ds-mono\">INV-0099</span> · <span>Cash</span></span></span><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a></li></ul></div>",
+      "css": ".ds-stage{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,system-ui,sans-serif;padding:16px;background:radial-gradient(30rem 20rem at 0 0,rgb(191 213 255/.8),transparent 70%),radial-gradient(30rem 20rem at 100% 100%,rgb(205 239 226/.7),transparent 70%),#f2f3f7;}.ds-day{margin:0 4px 8px;font-size:.9375rem;font-weight:600;color:var(--muted-foreground,#636363);}.ds-group{list-style:none;margin:0;padding:0;overflow:hidden;border-radius:1.375rem;background:var(--glass,rgb(255 255 255/.62));border:1px solid var(--glass-border,rgb(255 255 255/.8));box-shadow:var(--glass-shadow,0 1px 2px rgb(15 23 42/.04),0 10px 40px rgb(15 23 42/.06));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);}.ds-group li+li{border-top:1px solid rgb(10 10 10/.07);}.ds-row{display:flex;align-items:center;gap:12px;min-height:4rem;padding:.75rem 1rem;color:var(--foreground,#0a0a0a);text-decoration:none;transition:background .15s;}.ds-row:hover{background:rgb(10 10 10/.04);}.ds-row:focus-visible{outline:none;box-shadow:inset 0 0 0 3px rgb(161 161 161/.5);}.ds-row svg{color:rgb(99 99 99/.7);flex-shrink:0;}.ds-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0;}.ds-line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}.ds-name{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}.ds-amt{font-weight:600;font-variant-numeric:tabular-nums;}.ds-meta{font-size:.8125rem;color:var(--muted-foreground,#636363);}.ds-mono{font-family:ui-monospace,monospace;}.ds-paid{font-weight:500;color:var(--good,#1b7a35);}.ds-owed{font-weight:500;color:var(--destructive,#d70015);}"
+    },
+    {
+      "name": "Phone Tab Bar",
+      "kind": "nav",
+      "refersTo": "tab-bar",
+      "description": "Floating frosted pill at the bottom of the phone screen; current tab in Link Blue.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"Tabs\"><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Invoices</a><a href=\"#\">Customers</a><a href=\"#\">Items</a><a href=\"#\">More</a></nav>",
+      "css": ".ds-tabs{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,system-ui,sans-serif;display:grid;grid-template-columns:repeat(5,1fr);padding:.25rem;border-radius:9999px;border:1px solid var(--glass-border,rgb(255 255 255/.8));background:var(--bar,rgb(250 250 252/.72));-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 30px rgb(15 23 42/.12);max-width:390px;}.ds-tabs a{padding:.6rem 0;text-align:center;border-radius:9999px;font-size:.8125rem;font-weight:500;color:var(--muted-foreground,#636363);text-decoration:none;transition:color .15s;}.ds-tabs a:hover{color:var(--foreground,#0a0a0a);}.ds-tabs a[aria-current=page]{color:var(--tint,#0066cc);font-weight:600;}.ds-tabs a:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(161 161 161/.5);}"
+    },
+    {
+      "name": "Sidebar Link",
+      "kind": "nav",
+      "refersTo": "sidebar-link-active",
+      "description": "Laptop sidebar inside a glass panel; current page is a raised white pill with blue text.",
+      "html": "<nav class=\"ds-side\"><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Invoices</a><a href=\"#\">Customers</a></nav>",
+      "css": ".ds-side{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Segoe UI',Roboto,system-ui,sans-serif;display:flex;flex-direction:column;gap:2px;width:14rem;padding:1rem .75rem;border-radius:1.375rem;background:var(--glass,rgb(255 255 255/.62));border:1px solid var(--glass-border,rgb(255 255 255/.8));box-shadow:var(--glass-shadow,0 1px 2px rgb(15 23 42/.04),0 10px 40px rgb(15 23 42/.06));-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);}.ds-side a{padding:.5rem .75rem;border-radius:.875rem;font-size:.9375rem;font-weight:500;color:var(--foreground,#0a0a0a);text-decoration:none;transition:background .15s;}.ds-side a:hover{background:rgb(255 255 255/.55);}.ds-side a[aria-current=page]{background:#fff;color:var(--tint,#0066cc);box-shadow:0 1px 3px rgb(15 23 42/.08);}.ds-side a:focus-visible{outline:none;box-shadow:0 0 0 3px rgb(161 161 161/.5);}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Frosted Day Book",
+    "overview": "ASM Books looks like a native iPhone and Mac app that happens to keep a shop's books. Content sits in frosted glass panels over a soft wash of four pastel glows (blue, purple, green, peach) that repeat down the page, so the shade drifts as the owner scrolls. Everything else is quiet: the system font, one blue accent, plain-word status, and generous thumb-sized rows. The glass is the only material; there is no second card style.\n\nDensity is list-first. A screen is a title, one or two pill actions, a pill search, an optional row of filter chips, a one-line summary in muted text, then grouped glass lists (by day on Invoices, flat on Customers). Each row answers one question at a glance: who, how much, and the state in words.\n\nPrinted documents (invoices, receipts, vouchers, challans) are outside this system. They are fixed to the shop's paper template, keep their own typewriter or Geist faces and fixed sizes, and ignore the on-screen Text size setting. Do not apply glass, glow or the screen type ramp to `.invoice-document` or `.paper`.",
+    "keyCharacteristics": [
+      "Frosted glass groups (rounded-3xl, 30px blur, 180% saturate) over a repeating four-glow backdrop.",
+      "System font stack (SF Pro on Apple devices, Inter elsewhere); no display face.",
+      "One blue accent for actions and the selected chip; a deeper link blue for current-page and small blue text.",
+      "Status always in words; red, green and full-weight foreground only back the word up.",
+      "Pills for every action, search and chip; 44px tall on a phone, 36px on a laptop.",
+      "Every size in rem so the in-app Text size picker (87.5% to 125%) scales the whole screen.",
+      "Light and dark modes are both first-class; dark starts plain black and fades the glows in below the first screen."
+    ],
+    "rules": [
+      {
+        "name": "The Word First Rule",
+        "body": "Every status is a word (\"Paid\", \"Overdue · ₹1,200.00 due\", \"Cancelled\", \"Cash\"). Colour only reinforces it; never a dot, stripe or badge colour alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Blue Rule",
+        "body": "Counter Blue marks the one main action and the selected chip on a screen. Secondary actions are outline pills on glass.",
+        "section": "colors"
+      },
+      {
+        "name": "The Scale With Her Rule",
+        "body": "All screen text is in rem and follows the Text size setting (87.5%, 100%, 112.5%, 125% on the root). No px font sizes on screen. Print resets the root to 100%.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Money Rule",
+        "body": "Every money figure uses tabular numerals so amounts line up down a list.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Material Rule",
+        "body": "A surface is either the backdrop or glass. Don't add bordered opaque cards inside glass screens.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put lists in glass groups (rounded-3xl, 7% dividers) over the app backdrop.",
+      "Do write status as a word and back it with colour: red overdue/cancelled, green paid, full-weight Ink for unpaid and partly paid, muted for cash.",
+      "Do use pills for actions, search and filters, with one Counter Blue main action carrying the primary glow.",
+      "Do size all screen text in rem so it follows the Text size setting.",
+      "Do use tabular numerals and Indian money formatting for every figure; use example figures in any design board or doc.",
+      "Do keep the phone's main job reachable with one thumb: full-width primary pill, sideways-scrolling chips, rows at least 4rem tall."
+    ],
+    "donts": [
+      "Don't show status by colour alone (no coloured dots or badge colour as the only signal).",
+      "Don't use px font sizes on screen, or let a screen ignore the Text size setting.",
+      "Don't put opaque bordered rounded-xl cards or native selects on a glass screen; that is the older look being migrated away.",
+      "Don't apply glass, glow or the screen type ramp to printed invoices, receipts or vouchers.",
+      "Don't add a second accent colour; green and red are signals, not decoration.",
+      "Don't put real customer names, vendor names or business figures in this file, mocks or screenshots."
+    ]
+  }
+}

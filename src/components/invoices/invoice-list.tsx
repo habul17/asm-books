@@ -1,61 +1,128 @@
+import { ChevronRightIcon } from "lucide-react";
 import Link from "next/link";
 import { cn } from "cn";
 
-import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
-import { formatDate, formatMoney } from "@/lib/format";
+import { formatMoney } from "@/lib/format";
+import { dayHeading } from "@/lib/day-heading";
+import { PAY_STATUS_LABELS } from "@/lib/invoices/pay-status";
+import { todayInIndia } from "@/server/invoice-writes";
 import { searchInvoices, type InvoiceFilters } from "@/server/invoices";
 
-import { PayBadge } from "./pay-badge";
+type Row = Awaited<ReturnType<typeof searchInvoices>>["items"][number];
+
+const EMPTY: Record<InvoiceFilters["status"], string> = {
+  all: "No invoices yet. Create your first one.",
+  due: "No money to come. Every credit bill is paid.",
+  overdue: "Nothing is overdue.",
+  final: "No active invoices.",
+  cancelled: "No cancelled invoices.",
+};
+
+/** Paid or not, in words; colour only backs the word up. */
+function Status({ inv }: { inv: Row }) {
+  if (inv.status === "cancelled") return <span className="font-medium text-destructive">Cancelled</span>;
+  if (!inv.pay) return <span>Cash</span>;
+  const { status, due } = inv.pay;
+  return (
+    <span
+      className={cn(
+        "font-medium",
+        status === "paid" && "text-good",
+        status === "overdue" && "text-destructive",
+        (status === "unpaid" || status === "part-paid") && "text-foreground",
+      )}
+    >
+      {PAY_STATUS_LABELS[status]}
+      {(status === "part-paid" || status === "overdue") && <> · {formatMoney(due)} due</>}
+    </span>
+  );
+}
 
 /** `pickForReturn` makes each row open the return form for that invoice. */
 export async function InvoiceList({ filters, pickForReturn }: { filters: InvoiceFilters; pickForReturn?: boolean }) {
   const { count, total, due, items } = await searchInvoices(filters);
+  const today = todayInIndia();
+
+  // Newest first already, so each day's bills sit together.
+  const days: { heading: string; rows: Row[] }[] = [];
+  for (const inv of items) {
+    const heading = dayHeading(inv.date, today);
+    const last = days.at(-1);
+    if (last?.heading === heading) last.rows.push(inv);
+    else days.push({ heading, rows: [inv] });
+  }
+
   return (
-    <section aria-label="Invoices" className="flex flex-col gap-2">
-      <p className="text-sm text-muted-foreground" aria-live="polite">
-        {count === items.length ? `${count} invoice${count === 1 ? "" : "s"}` : `Showing ${items.length} of ${count}`}
-        {count > 0 && <> · total {formatMoney(total)}</>}
-        {due != null && count > 0 && <> · still to come {formatMoney(due)}</>}
+    <section aria-label="Invoices" className="flex flex-col gap-3">
+      <p className="px-1 text-sm text-muted-foreground md:truncate" aria-live="polite">
+        {count === items.length
+          ? `${count} invoice${count === 1 ? "" : "s"}`
+          : `Showing the latest ${items.length} of ${count} — search to find older bills`}
+        {count > 0 && (
+          <>
+            {" · "}
+            <span className="font-medium text-foreground tabular-nums">{formatMoney(total)}</span> billed
+          </>
+        )}
+        {due != null && count > 0 && (
+          <>
+            {" · "}
+            <span className="font-medium text-foreground tabular-nums">{formatMoney(due)}</span> to come
+          </>
+        )}
       </p>
       {items.length === 0 ? (
-        <p className="rounded-xl border border-dashed p-8 text-center text-sm text-muted-foreground">
-          {filters.query ? `No invoices match “${filters.query}”.` : "No invoices yet. Create your first one."}
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
+          {filters.query ? `No invoices match “${filters.query}”.` : EMPTY[filters.status]}
         </p>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
-          {items.map((inv) => (
-            <li key={inv.id}>
-              <Link
-                href={pickForReturn ? `/credit-notes/new?invoice=${inv.id}` : `/invoices/${inv.id}`}
-                className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-muted/60",
-                  inv.status === "cancelled" && "opacity-60",
-                )}
-              >
-                <span className="truncate font-medium">{inv.customerName}</span>
-                <span
-                  className={cn("text-right font-medium tabular-nums", inv.status === "cancelled" && "line-through")}
-                >
-                  {formatMoney(inv.grandTotal)}
-                </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  <span className="font-mono">{inv.number}</span> · {formatDate(inv.date)}
-                </span>
-                <span className="flex justify-end gap-1">
-                  {inv.nonGst && <Badge variant="outline">Non-GST</Badge>}
-                  {inv.status === "cancelled" ? (
-                    <Badge variant="destructive">cancelled</Badge>
-                  ) : inv.pay ? (
-                    <PayBadge pay={inv.pay} withDue={inv.pay.status !== "unpaid"} />
-                  ) : (
-                    <Badge variant="secondary">cash</Badge>
-                  )}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        days.map((day) => (
+          <div key={day.heading} className="flex flex-col gap-2 pt-1">
+            <h2 className="px-1 text-sm font-semibold text-muted-foreground">{day.heading}</h2>
+            <ul className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
+              {day.rows.map((inv) => {
+                const cancelled = inv.status === "cancelled";
+                return (
+                  <li key={inv.id}>
+                    <Link
+                      href={pickForReturn ? `/credit-notes/new?invoice=${inv.id}` : `/invoices/${inv.id}`}
+                      className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-foreground/[0.04] sm:px-5"
+                    >
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="flex items-baseline justify-between gap-3">
+                          <span className={cn("truncate font-medium", cancelled && "text-muted-foreground")}>
+                            {inv.customerName}
+                          </span>
+                          <span
+                            className={cn(
+                              "shrink-0 font-semibold tabular-nums",
+                              cancelled && "font-normal text-muted-foreground line-through",
+                            )}
+                          >
+                            {formatMoney(inv.grandTotal)}
+                          </span>
+                        </span>
+                        <span className="flex flex-wrap items-baseline gap-x-1.5 text-xs text-muted-foreground">
+                          <span className="font-mono">{inv.number}</span>
+                          <span aria-hidden>·</span>
+                          <Status inv={inv} />
+                          {inv.nonGst && (
+                            <>
+                              <span aria-hidden>·</span>
+                              <span>Non-GST</span>
+                            </>
+                          )}
+                        </span>
+                      </span>
+                      <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground/70 md:hidden" aria-hidden />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))
       )}
     </section>
   );
@@ -63,11 +130,10 @@ export async function InvoiceList({ filters, pickForReturn }: { filters: Invoice
 
 export function InvoiceListSkeleton() {
   return (
-    <div className="flex flex-col gap-2">
-      <Skeleton className="h-5 w-40" />
-      {Array.from({ length: 6 }, (_, i) => (
-        <Skeleton key={i} className="h-16" />
-      ))}
+    <div className="flex flex-col gap-3">
+      <Skeleton className="mx-1 h-4 w-48" />
+      <Skeleton className="mx-1 mt-1 h-4 w-20" />
+      <Skeleton className="h-[26rem] rounded-3xl" />
     </div>
   );
 }
