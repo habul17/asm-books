@@ -504,7 +504,7 @@ export function NoteEditor({
 
   return (
     <>
-      <div className="glass-bar sticky top-14 z-10 border-b border-foreground/[0.07] md:top-0">
+      <div className="sticky top-14 z-10 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:top-0">
         {header}
         {!readOnly && <Toolbar editor={editor} onFiles={addFiles} onError={onError} />}
       </div>

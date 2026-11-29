@@ -46,7 +46,7 @@ async function Screen({ params, searchParams }: PageProps<"/notes/[[...slug]]">)
 
 export default function NotesPage(props: PageProps<"/notes/[[...slug]]">) {
   return (
-    <Suspense fallback={<Skeleton className="h-[70svh] rounded-3xl" />}>
+    <Suspense fallback={<Skeleton className="h-[70svh] rounded-xl" />}>
       <Screen {...props} />
     </Suspense>
   );

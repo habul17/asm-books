@@ -48,7 +48,7 @@ function ImageView({ node, selected }: ReactNodeViewProps) {
   return (
     <NodeViewWrapper className="my-2" data-drag-handle>
       {failed ? (
-        <div className="flex h-32 items-center justify-center gap-2 rounded-3xl border border-dashed border-foreground/15 text-sm text-muted-foreground">
+        <div className="flex h-32 items-center justify-center gap-2 rounded-xl border border-dashed text-sm text-muted-foreground">
           <ImageOffIcon className="size-4" /> Photo could not be loaded
         </div>
       ) : url ? (
@@ -59,7 +59,7 @@ function ImageView({ node, selected }: ReactNodeViewProps) {
           className={cn("max-h-[32rem] max-w-full rounded-xl object-contain", selected && "ring-2 ring-amber-500")}
         />
       ) : (
-        <div className="flex h-32 items-center justify-center glass rounded-3xl text-muted-foreground">
+        <div className="flex h-32 items-center justify-center rounded-xl border text-muted-foreground">
           <LoaderIcon className="size-5 animate-spin" />
         </div>
       )}
@@ -83,7 +83,7 @@ function FileView({ node, selected }: ReactNodeViewProps) {
         download={name}
         contentEditable={false}
         className={cn(
-          "flex max-w-sm items-center gap-3 glass rounded-3xl p-3 no-underline hover:bg-muted",
+          "flex max-w-sm items-center gap-3 rounded-xl border bg-muted/40 p-3 no-underline hover:bg-muted",
           selected && "ring-2 ring-amber-500",
         )}
       >
@@ -120,7 +120,7 @@ function AudioView({ node, selected }: ReactNodeViewProps) {
     <NodeViewWrapper className="my-2" data-drag-handle>
       <div
         contentEditable={false}
-        className={cn("flex max-w-sm items-center gap-3 glass rounded-3xl p-2.5 pr-3", selected && "ring-2 ring-amber-500")}
+        className={cn("flex max-w-sm items-center gap-3 rounded-xl border bg-muted/40 p-2.5 pr-3", selected && "ring-2 ring-amber-500")}
       >
         <button
           type="button"
