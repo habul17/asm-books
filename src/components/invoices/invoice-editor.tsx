@@ -427,7 +427,7 @@ export function InvoiceEditor({
       )}
       {scanWarnings && <ScanWarnings warnings={scanWarnings} />}
       {!options.businessReady && (
-        <p className="flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        <p className="flex items-center gap-2 rounded-3xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
           <TriangleAlertIcon className="size-4 shrink-0" />
           <span>
             Your business details are empty, so invoices will print without them.{" "}

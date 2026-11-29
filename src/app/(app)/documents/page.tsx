@@ -42,7 +42,7 @@ export default function DocumentsPage({ searchParams }: PageProps<"/documents">)
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Documents</h1>
-      <Suspense fallback={<Skeleton className="h-24 rounded-xl" />}>
+      <Suspense fallback={<Skeleton className="h-24 rounded-3xl" />}>
         <Upload />
       </Suspense>
       <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>

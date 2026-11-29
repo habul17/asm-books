@@ -80,7 +80,7 @@ export default function EwayBillsPage() {
         e-Way Bills{" "}
         <SectionTip href="/eway-bills" />
       </h1>
-      <Suspense fallback={<Skeleton className="h-64" />}>
+      <Suspense fallback={<Skeleton className="h-64 rounded-3xl" />}>
         <Lists />
       </Suspense>
     </div>

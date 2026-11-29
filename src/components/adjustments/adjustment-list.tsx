@@ -53,7 +53,7 @@ export function AdjustmentListSkeleton() {
   return (
     <div className="flex flex-col gap-2">
       <Skeleton className="h-5 w-40" />
-      <Skeleton className="h-64 rounded-xl" />
+      <Skeleton className="h-64 rounded-3xl" />
     </div>
   );
 }

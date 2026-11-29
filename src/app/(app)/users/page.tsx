@@ -14,12 +14,29 @@ import { listUsers } from "@/server/users";
 
 export const metadata: Metadata = { title: "Users" };
 
+function Title() {
+  return (
+    <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
+      Users <SectionTip href="/users" />
+    </h1>
+  );
+}
+
 async function Users() {
   const data = await listUsers();
-  if (!data) return <OwnerOnly what="manage users" />;
+  if (!data) {
+    return (
+      <>
+        <Title />
+        <OwnerOnly what="manage users" />
+      </>
+    );
+  }
   return (
     <>
-      <div className="flex justify-end">
+      {/* The title and its one action share a row on a laptop, as on every list page. */}
+      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-4">
+        <Title />
         <Link href="/users/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>
           <PlusIcon /> Add user
         </Link>
@@ -57,10 +74,14 @@ async function Users() {
 export default function UsersPage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
-        Users <SectionTip href="/users" />
-      </h1>
-      <Suspense fallback={<Skeleton className="h-48 rounded-xl" />}>
+      <Suspense
+        fallback={
+          <>
+            <Title />
+            <Skeleton className="h-48 rounded-3xl" />
+          </>
+        }
+      >
         <Users />
       </Suspense>
     </div>

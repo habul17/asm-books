@@ -123,7 +123,7 @@ export function RateListReview({ scanReady, today }: { scanReady: boolean; today
             if (!rows.length) return null;
             const choosable = status === "changed" || status === "new";
             const body = (
-              <div className="divide-y">
+              <div className="divide-y divide-foreground/[0.07]">
                 {rows.map((r) => (
                   <div key={r.n} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
                     {choosable && (

@@ -51,7 +51,7 @@ function Months({ months }: { months: ProfitShareData["months"] }) {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y">
+          <tbody className="divide-y divide-foreground/[0.07]">
             {months.map((m) => (
               <tr key={m.month}>
                 <th scope="row" className="px-2 py-2.5 text-left font-medium whitespace-nowrap sm:px-4">

@@ -142,7 +142,7 @@ export default function VendorPage({ params }: PageProps<"/vendors/[id]">) {
       <Link href="/vendors" className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0">
         <ArrowLeftIcon className="size-4" /> All vendors
       </Link>
-      <Suspense fallback={<Skeleton className="h-[480px]" />}>
+      <Suspense fallback={<Skeleton className="h-[480px] rounded-3xl" />}>
         <Vendor params={params} />
       </Suspense>
     </div>

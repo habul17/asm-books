@@ -152,7 +152,7 @@ export default function BillPage({ params }: PageProps<"/bills/[id]">) {
       <Link href="/bills" className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0">
         <ArrowLeftIcon className="size-4" /> All bills
       </Link>
-      <Suspense fallback={<Skeleton className="h-[480px]" />}>
+      <Suspense fallback={<Skeleton className="h-[480px] rounded-3xl" />}>
         <Bill params={params} />
       </Suspense>
     </div>

@@ -93,7 +93,7 @@ export default function PurchaseReturnPage({ params }: PageProps<"/purchase-retu
       >
         <ArrowLeftIcon className="size-4" /> All purchase returns
       </Link>
-      <Suspense fallback={<Skeleton className="h-[600px]" />}>
+      <Suspense fallback={<Skeleton className="h-[600px] rounded-3xl" />}>
         <PurchaseReturn params={params} />
       </Suspense>
     </div>

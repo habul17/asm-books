@@ -21,7 +21,7 @@ export default function FastSlowPage({ searchParams }: PageProps<"/fast-slow">) 
         <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Fast &amp; Slow</h1>
         <p className="text-sm text-muted-foreground">Which parts sell fast and which sit on the shelf, to decide what to buy.</p>
       </div>
-      <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
+      <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <Body searchParams={searchParams} />
       </Suspense>
     </div>

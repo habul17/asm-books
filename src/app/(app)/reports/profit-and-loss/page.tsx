@@ -62,7 +62,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/reports/profit
         ]}
       />
       {(pl.salesWithoutCost > 0 || pl.adjustmentLinesWithoutCost > 0) && (
-        <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm dark:text-amber-100">
+        <p className="rounded-3xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm dark:text-amber-100">
           {pl.salesWithoutCost > 0 && (
             <>
               {formatMoney(pl.salesWithoutCost)} of sales were parts with no purchase price, so their cost counts as ₹0 and

@@ -18,7 +18,7 @@ export function CancelForm({
 }) {
   const { state, pending, onSubmit } = useSaveForm(action);
   return (
-    <details className="rounded-lg border px-4 py-3 text-sm print:hidden">
+    <details className="glass rounded-3xl px-4 py-3 text-sm print:hidden">
       <summary className="cursor-pointer font-medium text-destructive">{title}</summary>
       <form onSubmit={onSubmit} className="mt-3 flex flex-col gap-2">
         <p className="text-muted-foreground">{explanation}</p>

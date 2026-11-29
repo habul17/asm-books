@@ -111,8 +111,8 @@ async function ReminderSettings() {
 function BodySkeleton() {
   return (
     <>
-      <Skeleton className="h-40 rounded-2xl" />
-      <Skeleton className="h-64 rounded-2xl" />
+      <Skeleton className="h-40 rounded-3xl" />
+      <Skeleton className="h-64 rounded-3xl" />
     </>
   );
 }
@@ -132,7 +132,7 @@ export default function RemindersPage() {
         <section id="reminder-settings" className="flex scroll-mt-20 flex-col gap-2">
           <h2 className="px-1 text-sm font-semibold text-muted-foreground">Reminder settings</h2>
           <div className="glass rounded-3xl p-4 sm:p-6">
-            <Suspense fallback={<Skeleton className="h-24" />}>
+            <Suspense fallback={<Skeleton className="h-24 rounded-3xl" />}>
               <ReminderSettings />
             </Suspense>
           </div>

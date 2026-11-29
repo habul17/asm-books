@@ -78,7 +78,7 @@ export default function VendorPaymentPage({ params }: PageProps<"/payments-made/
       >
         <ArrowLeftIcon className="size-4" /> All payments made
       </Link>
-      <Suspense fallback={<Skeleton className="h-[480px]" />}>
+      <Suspense fallback={<Skeleton className="h-[480px] rounded-3xl" />}>
         <Payment params={params} />
       </Suspense>
     </div>

@@ -39,7 +39,7 @@ export function AddScannedVendor({
     });
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border p-3">
+    <div className="flex flex-col gap-2 rounded-2xl border border-foreground/[0.07] p-3">
       <p className="text-sm font-medium">New vendor from the bill</p>
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-xs text-muted-foreground">
@@ -126,7 +126,7 @@ export function AddScannedPart({
     });
 
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-amber-300 bg-background p-3 text-foreground dark:border-amber-800">
+    <div className="flex flex-col gap-2 rounded-2xl border border-amber-300 bg-background p-3 text-foreground dark:border-amber-800">
       <p className="text-sm font-medium">New part from the bill · GST {gstRate}%</p>
       <div className="grid gap-2 sm:grid-cols-[1fr_2fr_1fr]">
         <label className="flex flex-col gap-1 text-xs text-muted-foreground">

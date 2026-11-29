@@ -21,7 +21,7 @@ export default function RateListPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Read a supplier rate list</h1>
-      <OwnerGate what="update purchase prices" fallback={<Skeleton className="h-24 rounded-xl" />}>
+      <OwnerGate what="update purchase prices" fallback={<Skeleton className="h-24 rounded-3xl" />}>
         <Review />
       </OwnerGate>
     </div>

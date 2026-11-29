@@ -14,7 +14,7 @@ export default function BankStatementPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Check bank statement</h1>
-      <OwnerGate what="check the bank statement" fallback={<Skeleton className="h-24 rounded-xl" />}>
+      <OwnerGate what="check the bank statement" fallback={<Skeleton className="h-24 rounded-3xl" />}>
         <StatementCheck scanReady={billScanReady()} />
       </OwnerGate>
     </div>

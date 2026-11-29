@@ -38,9 +38,9 @@ export function ReturnFormSkeleton() {
   return (
     <div className="flex flex-col gap-5">
       <Skeleton className="h-5 w-64" />
-      <Skeleton className="h-48 rounded-xl" />
-      <Skeleton className="h-16" />
-      <Skeleton className="h-24" />
+      <Skeleton className="h-48 rounded-3xl" />
+      <Skeleton className="h-16 rounded-3xl" />
+      <Skeleton className="h-24 rounded-3xl" />
     </div>
   );
 }

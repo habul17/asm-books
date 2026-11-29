@@ -2,11 +2,13 @@ import { PlusIcon, ScanLineIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { ProductDetailPanel, ProductDetailSkeleton } from "@/components/catalogue/product-detail";
 import { ItemsTabs, ProductResults, ProductResultsSkeleton } from "@/components/catalogue/product-results";
 import { SearchBox } from "@/components/catalogue/search-box";
 import { RefreshButton } from "@/components/layout/refresh-button";
+import { PRIMARY_PILL } from "@/components/ui/button";
 import { readShow } from "@/lib/stock/item-status";
 
 export const metadata: Metadata = { title: "Items" };
@@ -49,12 +51,12 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
         <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Items</h1>
         <div className="flex items-center gap-2">
           {/* The phone has no top bar here, so its refresh button sits with the others. */}
-          <RefreshButton className="size-9 rounded-full border border-border md:hidden [&_svg]:size-4" />
+          <RefreshButton className="glass size-9 rounded-full md:hidden [&_svg]:size-4" />
           <Link
             href="/catalogue/rate-list"
             aria-label="Read a rate list"
             title="Read a rate list"
-            className="flex size-9 items-center justify-center rounded-full border transition-colors hover:bg-foreground/[0.04]"
+            className="glass flex size-9 items-center justify-center rounded-full transition-colors hover:bg-(--glass-hover)"
           >
             <ScanLineIcon className="size-4" />
           </Link>
@@ -62,13 +64,16 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
             href="/catalogue/new"
             aria-label="Add part"
             title="Add part"
-            className="flex size-9 items-center justify-center rounded-full bg-foreground text-background transition-opacity hover:opacity-85"
+            className={cn(
+              "flex size-9 items-center justify-center bg-primary text-primary-foreground transition-colors hover:bg-primary/90",
+              PRIMARY_PILL,
+            )}
           >
             <PlusIcon className="size-4" />
           </Link>
         </div>
       </div>
-      <Suspense fallback={<div className="h-11 rounded-xl bg-muted md:h-10" />}>
+      <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <SearchBox />
       </Suspense>
       <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">

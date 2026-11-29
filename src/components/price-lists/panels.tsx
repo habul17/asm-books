@@ -143,7 +143,7 @@ export async function PriceListPanel({
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         {canEdit && (
-        <details key={list.id} open={rename} className="group rounded-lg border">
+        <details key={list.id} open={rename} className="group rounded-2xl border border-foreground/[0.07]">
           <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-sm font-medium select-none [&::-webkit-details-marker]:hidden">
             <ChevronRightIcon className="size-4 transition-transform group-open:rotate-90" />
             Edit name and rule
@@ -267,7 +267,7 @@ export function PanelSkeleton() {
           <Skeleton key={i} className="h-9" />
         ))}
       </div>
-      <Skeleton className="h-64" />
+      <Skeleton className="h-64 rounded-3xl" />
     </div>
   );
 }

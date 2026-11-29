@@ -17,7 +17,7 @@ export function InvoiceBatches({ inv }: { inv: InvoiceDetail }) {
         <PackageIcon className="size-4" /> Where the pieces came from
         <span className="font-normal text-muted-foreground">· only you see this, it is not printed</span>
       </h2>
-      <ul className="flex flex-col divide-y">
+      <ul className="flex flex-col divide-y divide-foreground/[0.07]">
         {inv.lines.map((l) => {
           const rows = byLine.get(l.lineNo);
           if (!rows?.length) return null;

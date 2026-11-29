@@ -3,9 +3,10 @@
 import { SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { startTransition, useEffect, useMemo, useState, useTransition } from "react";
+import { cn } from "cn";
 
 import { saveStockCheck } from "@/app/(app)/inventory-adjustments/actions";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatQty } from "@/lib/format";
 import type { StockListItem } from "@/server/adjustments";
@@ -106,18 +107,23 @@ export function StockCheck({ parts }: { parts: StockListItem[] }) {
         changed. Stock found for a part never bought or sold in the app is saved as opening stock.
       </p>
 
-      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <div className="flex flex-col gap-3">
+        <div className="relative">
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             aria-label="Search parts"
             placeholder="Search part no or name…"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="pl-9"
+            className="rounded-full pl-10"
           />
         </div>
-        <div className="flex self-start rounded-lg bg-muted p-0.5 text-sm" role="radiogroup" aria-label="Parts to show">
+        {/* Scrolls sideways on a narrow phone instead of wrapping, like the other lists' chips. */}
+        <div
+          className="-mx-4 -my-3 flex scroll-px-4 gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] md:mx-0 md:px-0"
+          role="radiogroup"
+          aria-label="Parts to show"
+        >
           {(
             [
               ["stock", `In stock (${inStock})`],
@@ -131,7 +137,10 @@ export function StockCheck({ parts }: { parts: StockListItem[] }) {
               role="radio"
               aria-checked={show === v}
               onClick={() => setShow(v)}
-              className={`rounded-md px-2.5 py-1 ${show === v ? "bg-background font-medium shadow-sm" : "text-muted-foreground"}`}
+              className={cn(
+                "h-(--control-h-sm) shrink-0 rounded-full px-4 text-sm font-medium whitespace-nowrap tabular-nums transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                show === v ? "bg-primary text-primary-foreground" : "glass text-foreground hover:bg-(--glass-hover)",
+              )}
             >
               {label}
             </button>
@@ -203,34 +212,27 @@ export function StockCheck({ parts }: { parts: StockListItem[] }) {
       </section>
 
       {/* On phones the menu floats at the bottom, so the bar sits just above it. */}
-      <div className="save-bar sticky z-10 rounded-3xl px-3 py-2 glass glass-bar">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm" aria-live="polite">
-            {bad.length ? (
-              <span className="text-destructive">
-                Fix the count for {bad.map((e) => e.part!.partNo).join(", ")}
-              </span>
-            ) : (
-              <>
-                {typed} typed · <span className="font-medium">{differ.length} to correct</span>
-              </>
-            )}
-          </p>
-          <div className="flex gap-2">
-            {typed > 0 && (
-              <Button type="button" variant="ghost" size="sm" disabled={saving} onClick={() => setCounts(() => (keepDraft({}), {}))}>
-                Clear counts
-              </Button>
-            )}
-            <Button type="button" size="sm" disabled={saving || !differ.length || bad.length > 0} onClick={save}>
-              {saving ? "Saving…" : `Save ${differ.length} correction${differ.length === 1 ? "" : "s"}`}
-            </Button>
-          </div>
-        </div>
+      <div className="save-bar sticky z-10 glass glass-bar flex flex-wrap items-center gap-x-2 gap-y-1 rounded-3xl px-3 py-2">
+        <Button type="button" className={PRIMARY_PILL} disabled={saving || !differ.length || bad.length > 0} onClick={save}>
+          {saving ? "Saving…" : `Save ${differ.length} correction${differ.length === 1 ? "" : "s"}`}
+        </Button>
+        <Link href="/inventory-adjustments" className={buttonVariants({ variant: "ghost" })}>
+          Cancel
+        </Link>
+        {typed > 0 && (
+          <Button type="button" variant="ghost" disabled={saving} onClick={() => setCounts(() => (keepDraft({}), {}))}>
+            Clear counts
+          </Button>
+        )}
+        {/* The Save button already says how many will be corrected. */}
+        <p className="min-w-12 flex-1 basis-0 text-right text-sm" aria-live="polite">
+          {bad.length ? (
+            <span className="text-destructive">Fix the count for {bad.map((e) => e.part!.partNo).join(", ")}</span>
+          ) : (
+            <span className="text-muted-foreground tabular-nums">{typed} typed</span>
+          )}
+        </p>
       </div>
-      <Link href="/inventory-adjustments" className={buttonVariants({ variant: "ghost", size: "sm", className: "self-start" })}>
-        Back to adjustments
-      </Link>
     </div>
   );
 }

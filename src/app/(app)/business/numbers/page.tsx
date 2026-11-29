@@ -20,7 +20,7 @@ export default function NumbersPage() {
       title="Bill numbers"
       note="The letters at the start of each number. Numbers start again from 0001 every April. Change these only before you start billing."
     >
-      <Suspense fallback={<Skeleton className="h-96" />}>
+      <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <Form />
       </Suspense>
     </BusinessPage>

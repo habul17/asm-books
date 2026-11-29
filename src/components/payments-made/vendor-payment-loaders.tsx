@@ -48,10 +48,10 @@ export async function EditVendorPaymentForm({ id }: { id: number }) {
 export function VendorPaymentFormSkeleton() {
   return (
     <div className="flex flex-col gap-5">
-      <Skeleton className="h-16" />
-      <Skeleton className="h-16" />
-      <Skeleton className="h-16" />
-      <Skeleton className="h-20" />
+      <Skeleton className="h-16 rounded-3xl" />
+      <Skeleton className="h-16 rounded-3xl" />
+      <Skeleton className="h-16 rounded-3xl" />
+      <Skeleton className="h-20 rounded-3xl" />
     </div>
   );
 }

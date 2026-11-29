@@ -31,7 +31,7 @@ export default function NewPurchaseReturnPage({ searchParams }: PageProps<"/purc
           </InfoTip>
         </h1>
       </div>
-      <Suspense fallback={<Skeleton className="h-80" />}>
+      <Suspense fallback={<Skeleton className="h-80 rounded-3xl" />}>
         <Form searchParams={searchParams} />
       </Suspense>
     </div>

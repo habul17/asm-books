@@ -115,7 +115,7 @@ function Group({ title, tone, open, children }: { title: string; tone?: string; 
         <ChevronRightIcon className="size-4 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden />
         <span className={tone}>{title}</span>
       </summary>
-      <ul className="divide-y pl-5.5">{children}</ul>
+      <ul className="divide-y divide-foreground/[0.07] pl-5.5">{children}</ul>
     </details>
   );
 }

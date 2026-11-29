@@ -60,7 +60,7 @@ export function SalesDocListSkeleton() {
     <div className="flex flex-col gap-2">
       <Skeleton className="h-5 w-40" />
       {Array.from({ length: 6 }, (_, i) => (
-        <Skeleton key={i} className="h-16" />
+        <Skeleton key={i} className="h-16 rounded-3xl" />
       ))}
     </div>
   );

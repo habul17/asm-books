@@ -47,21 +47,26 @@ async function Body({ searchParams }: { searchParams: PageProps<"/reports/sales"
         ) : (
           <div className="overflow-x-auto glass rounded-3xl">
             <table className="w-full text-sm">
-              <thead className="bg-muted/50 text-left text-xs text-muted-foreground">
+              <thead className="bg-foreground/[0.03] text-left text-xs text-muted-foreground">
                 <tr>
                   <th className="px-4 py-2 font-medium">Date</th>
-                  <th className="px-2 py-2 text-right font-medium">Invoices</th>
+                  <th className="px-2 py-2 text-right font-medium max-md:hidden">Invoices</th>
                   <th className="px-2 py-2 text-right font-medium">Sales</th>
                   <th className="px-4 py-2 text-right font-medium">Returns</th>
                 </tr>
               </thead>
-              <tbody className="divide-y tabular-nums">
+              <tbody className="divide-y divide-foreground/[0.07] tabular-nums">
                 {days.map((d) => (
                   <tr key={d.date}>
-                    <td className="px-4 py-2">{formatDate(d.date)}</td>
-                    <td className="px-2 py-2 text-right">{d.count}</td>
-                    <td className="px-2 py-2 text-right whitespace-nowrap">{formatMoney(d.sales)}</td>
-                    <td className="px-4 py-2 text-right text-muted-foreground">{d.returns ? formatMoney(d.returns) : "—"}</td>
+                    <td className="px-4 py-2.5 whitespace-nowrap">
+                      {formatDate(d.date)}
+                      <span className="block text-xs text-muted-foreground md:hidden">
+                        {d.count} invoice{d.count === 1 ? "" : "s"}
+                      </span>
+                    </td>
+                    <td className="px-2 py-2.5 text-right max-md:hidden">{d.count}</td>
+                    <td className="px-2 py-2.5 text-right whitespace-nowrap">{formatMoney(d.sales)}</td>
+                    <td className="px-4 py-2.5 text-right whitespace-nowrap text-muted-foreground">{d.returns ? formatMoney(d.returns) : "—"}</td>
                   </tr>
                 ))}
               </tbody>

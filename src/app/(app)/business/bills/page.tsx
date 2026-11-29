@@ -37,12 +37,12 @@ export default function BillsPage() {
       title="Bills"
       note="How invoices look and the rules for selling."
       after={
-        <Suspense fallback={<Skeleton className="h-16 rounded-2xl" />}>
+        <Suspense fallback={<Skeleton className="h-16 rounded-3xl" />}>
           <Numbers />
         </Suspense>
       }
     >
-      <Suspense fallback={<Skeleton className="h-64" />}>
+      <Suspense fallback={<Skeleton className="h-64 rounded-3xl" />}>
         <Form />
       </Suspense>
     </BusinessPage>

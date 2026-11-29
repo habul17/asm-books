@@ -29,7 +29,7 @@ export function BusinessPage({
           {note && <InfoTip label={`About ${title}`}>{note}</InfoTip>}
         </h1>
       </div>
-      <OwnerGate what="change business details" fallback={<Skeleton className="h-64 rounded-2xl" />}>
+      <OwnerGate what="change business details" fallback={<Skeleton className="h-64 rounded-3xl" />}>
         <div className="glass rounded-3xl p-4 sm:p-6">{children}</div>
         {after}
       </OwnerGate>

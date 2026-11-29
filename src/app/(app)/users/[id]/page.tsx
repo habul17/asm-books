@@ -63,7 +63,7 @@ export default function UserPage({ params }: PageProps<"/users/[id]">) {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
       <BackTitle href="/users" label="Back to Users" title="User" />
-      <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
+      <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <User params={params} />
       </Suspense>
     </div>

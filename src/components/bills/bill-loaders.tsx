@@ -47,7 +47,7 @@ export async function NewBillForm({ vendorId, fromOrderId = null }: { vendorId: 
   return (
     <>
       {order && (
-        <p className="rounded-lg border bg-muted/40 px-3 py-2 text-sm">
+        <p className="glass rounded-3xl px-4 py-3 text-sm">
           For purchase order <span className="font-mono font-medium">{order.number}</span>. Change the rows to match
           what really arrived. Saving this bill closes the order.
         </p>
@@ -159,9 +159,9 @@ function addDays(date: string, days: number) {
 export function BillEditorSkeleton() {
   return (
     <div className="flex flex-col gap-5">
-      <Skeleton className="h-16" />
-      <Skeleton className="h-16" />
-      <Skeleton className="h-40 rounded-xl" />
+      <Skeleton className="h-16 rounded-3xl" />
+      <Skeleton className="h-16 rounded-3xl" />
+      <Skeleton className="h-40 rounded-3xl" />
       <Skeleton className="h-10" />
     </div>
   );

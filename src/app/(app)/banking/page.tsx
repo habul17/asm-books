@@ -43,7 +43,7 @@ async function Balances() {
         ))}
       </dl>
       {!m.openingSet && (
-        <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm dark:text-amber-100">
+        <p className="rounded-3xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm dark:text-amber-100">
           The opening cash and bank balances are ₹0. Enter what the shop had on the day it started using the app under{" "}
           <a href="#opening" className="underline">
             Opening balances
@@ -89,8 +89,8 @@ export default function BankingPage({ searchParams }: PageProps<"/banking">) {
           </Link>
         </div>
       </div>
-      <OwnerGate what="see Banking" fallback={<Skeleton className="h-24 rounded-xl" />}>
-        <Suspense fallback={<Skeleton className="h-24 rounded-xl" />}>
+      <OwnerGate what="see Banking" fallback={<Skeleton className="h-24 rounded-3xl" />}>
+        <Suspense fallback={<Skeleton className="h-24 rounded-3xl" />}>
           <Balances />
         </Suspense>
         <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
@@ -113,7 +113,7 @@ export default function BankingPage({ searchParams }: PageProps<"/banking">) {
             </InfoTip>
           </h2>
           <div className="glass rounded-3xl p-4 sm:p-6">
-            <Suspense fallback={<Skeleton className="h-24" />}>
+            <Suspense fallback={<Skeleton className="h-24 rounded-3xl" />}>
               <Opening />
             </Suspense>
           </div>

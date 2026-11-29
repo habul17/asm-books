@@ -96,7 +96,7 @@ export function NotesScreen({
   );
 
   return (
-    <div className="-mx-4 -mt-4 flex min-h-[calc(100svh-3.5rem)] md:mx-0 md:mt-0 md:h-[calc(100svh-2.5rem)] md:min-h-0 md:overflow-hidden md:rounded-xl md:border">
+    <div className="-mx-4 -mt-4 flex min-h-[calc(100svh-3.5rem)] md:mx-0 md:mt-0 md:h-[calc(100svh-2.5rem)] md:min-h-0 md:overflow-hidden md:rounded-3xl md:glass">
       <FolderPane className={view === "folders" ? "flex" : "hidden md:flex"} folderKey={folderKey} folders={folders} phoneHome={view === "folders"} />
       <ListPane
         className={view === "list" ? "flex" : "hidden md:flex"}
@@ -151,12 +151,12 @@ function FolderRow({
   return (
     <li
       className={cn(
-        "group relative flex items-center rounded-lg hover:bg-foreground/[0.04]",
+        "group relative flex items-center hover:bg-foreground/[0.04] md:rounded-xl",
         // The phone's Folders screen has no folder open yet, so nothing is marked.
-        active && (phoneHome ? "md:bg-muted" : "bg-muted"),
+        active && (phoneHome ? "md:bg-foreground/[0.06]" : "bg-foreground/[0.06]"),
       )}
     >
-      <Link href={href} className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 md:py-2" aria-current={active ? "page" : undefined}>
+      <Link href={href} className="flex min-h-12 min-w-0 flex-1 items-center gap-3 px-4 py-2.5 md:min-h-0 md:px-3 md:py-2" aria-current={active ? "page" : undefined}>
         <span className={cn("shrink-0 [&_svg]:size-5", accent)}>{icon}</span>
         <span className="flex-1 truncate">{label}</span>
         <span className={cn("text-sm text-muted-foreground tabular-nums", menu && "md:group-hover:invisible")}>{count}</span>
@@ -183,11 +183,15 @@ function FolderPane({
   const [deleting, setDeleting] = useState<{ id: number; name: string } | null>(null);
 
   return (
-    <nav aria-label="Folders" className={cn("w-full shrink-0 flex-col border-r md:w-56 md:bg-muted/20", className)}>
-      <div className="flex items-center justify-between px-4 pt-4 pb-2 md:px-3">
-        <h1 className="text-3xl font-bold md:text-lg">Folders</h1>
+    <nav
+      aria-label="Folders"
+      className={cn("w-full shrink-0 flex-col md:w-56 md:border-r md:border-foreground/[0.07] md:bg-foreground/[0.02]", className)}
+    >
+      <div className="flex items-center justify-between px-5 pt-4 pb-3 md:px-4 md:pb-2">
+        <h1 className="text-[2.125rem] leading-tight font-bold tracking-tight md:text-lg">Folders</h1>
       </div>
-      <ul className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
+      <div className="flex-1 overflow-y-auto px-4 pb-2 md:px-2">
+      <ul className="flex flex-col max-md:glass max-md:divide-y max-md:divide-foreground/[0.07] max-md:overflow-hidden max-md:rounded-3xl md:gap-0.5">
         <FolderRow phoneHome={phoneHome} href={folderHref("all")} icon={<FolderIcon />} label="All Notes" count={folders.all} active={folderKey === "all"} />
         <FolderRow phoneHome={phoneHome} href={folderHref("notes")} icon={<FolderIcon />} label="Notes" count={folders.notes} active={folderKey === "notes"} />
         {folders.folders.map((f) => (
@@ -223,9 +227,14 @@ function FolderPane({
           />
         )}
       </ul>
+      </div>
       {/* On a phone, folder options are in a menu here since there is no hover. */}
-      <div className="flex items-center justify-between border-t px-2 py-2 pb-24 md:pb-2">
-        <button type="button" onClick={() => setCreating(true)} className={cn("flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm hover:bg-muted", accent)}>
+      <div className="flex items-center justify-between px-4 py-2 pb-24 md:border-t md:border-foreground/[0.07] md:px-2 md:pb-2">
+        <button
+          type="button"
+          onClick={() => setCreating(true)}
+          className={cn("flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium hover:bg-foreground/[0.04] md:min-h-9", accent)}
+        >
           <FolderPlusIcon className="size-5" /> New Folder
         </button>
         {folders.folders.length > 0 && (
@@ -343,8 +352,11 @@ function ListPane({
   const suffix = query ? `?q=${encodeURIComponent(query)}` : "";
 
   return (
-    <section aria-label={folderName} className={cn("w-full shrink-0 flex-col border-r md:w-80", className)}>
-      <div className="flex flex-col gap-2 px-4 pt-3 pb-2">
+    <section
+      aria-label={folderName}
+      className={cn("w-full shrink-0 flex-col md:w-80 md:border-r md:border-foreground/[0.07]", className)}
+    >
+      <div className="flex flex-col gap-3 px-4 pt-3 pb-3 md:gap-2 md:pb-2">
         <div className="flex items-center justify-between">
           <Link href="/notes" className={cn("-ml-2 flex items-center text-base md:invisible", accent)}>
             <ChevronLeftIcon className="size-6" /> Folders
@@ -356,19 +368,19 @@ function ListPane({
               disabled={creating}
               aria-label="New note"
               title="New note"
-              className={cn("inline-flex size-9 items-center justify-center rounded-lg hover:bg-muted disabled:opacity-50", accent)}
+              className={cn("inline-flex size-10 items-center justify-center rounded-full hover:bg-foreground/[0.04] disabled:opacity-50 md:size-9", accent)}
             >
               <SquarePenIcon className="size-5" />
             </button>
           )}
         </div>
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="truncate text-3xl font-bold md:text-xl">{query ? "Search" : folderName}</h1>
-          <span className="shrink-0 text-sm text-muted-foreground">
+          <h1 className="truncate px-1 text-[2.125rem] leading-tight font-bold tracking-tight md:px-0 md:text-xl">{query ? "Search" : folderName}</h1>
+          <span className="shrink-0 text-sm text-muted-foreground tabular-nums">
             {rows.length} {rows.length === 1 ? "Note" : "Notes"}
           </span>
         </div>
-        <label className="flex h-9 items-center gap-2 rounded-lg bg-muted px-2.5 text-muted-foreground">
+        <label className="flex h-(--control-h) items-center gap-2 rounded-full border border-input px-4 text-muted-foreground focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50 dark:bg-input/30 md:h-9 md:px-3">
           <SearchIcon className="size-4 shrink-0" />
           <input
             type="search"
@@ -376,10 +388,10 @@ function ListPane({
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search"
             aria-label="Search all notes"
-            className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+            className="min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground md:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {search && (
-            <button type="button" aria-label="Clear search" onClick={() => setSearch("")}>
+            <button type="button" aria-label="Clear search" onClick={() => setSearch("")} className="-mr-2 p-2">
               <XIcon className="size-4" />
             </button>
           )}
@@ -393,25 +405,25 @@ function ListPane({
           </div>
         )}
       </div>
-      <div className="flex-1 overflow-y-auto px-2 pb-28 md:pb-2">
+      <div className="flex-1 overflow-y-auto px-4 pb-28 md:px-2 md:pb-2">
         {rows.length === 0 ? (
-          <p className="px-4 py-16 text-center text-sm text-muted-foreground">{query ? "No results" : "No Notes"}</p>
+          <p className="py-16 text-center text-sm text-muted-foreground">{query ? "No results" : "No Notes"}</p>
         ) : (
           groups.map((g) => (
-            <div key={g.key} className="mb-3">
-              <h2 className="flex items-center gap-1 px-3 py-1 text-sm font-semibold text-muted-foreground">
+            <div key={g.key} className="mb-4 flex flex-col gap-2 md:mb-3 md:gap-0">
+              <h2 className="flex items-center gap-1 px-1 text-sm font-semibold text-muted-foreground md:px-3 md:py-1">
                 {g.key === "pinned" && <PinIcon className={cn("size-3.5", accent)} />}
                 {g.label}
               </h2>
-              <ul className="flex flex-col">
+              <ul className="flex flex-col max-md:glass max-md:divide-y max-md:divide-foreground/[0.07] max-md:overflow-hidden max-md:rounded-3xl">
                 {g.items.map((n) => (
                   <li key={n.id}>
                     <Link
                       href={`${noteHref(folderKey, n.id)}${suffix}`}
                       aria-current={n.id === openId ? "page" : undefined}
                       className={cn(
-                        "flex flex-col gap-0.5 rounded-lg border-b border-border/60 px-3 py-2.5 last:border-b-0",
-                        n.id === openId ? "border-transparent bg-muted" : "hover:bg-muted/50",
+                        "flex flex-col gap-0.5 px-4 py-3 md:rounded-xl md:px-3 md:py-2.5",
+                        n.id === openId ? "bg-foreground/[0.06]" : "hover:bg-foreground/[0.04]",
                       )}
                     >
                       <span className="flex items-center gap-1.5 truncate font-semibold">
@@ -727,12 +739,12 @@ function NotePane({
     <>
       {showLocked ? (
         <>
-          <div className="sticky top-14 z-10 border-b bg-background/95 backdrop-blur md:top-0">{header}</div>
+          <div className="glass-bar sticky top-14 z-10 border-b border-foreground/[0.07] md:top-0">{header}</div>
           {noticeBar}
           {lock && <LockedScreen lock={lock} onKey={setKey} />}
         </>
       ) : body === undefined ? (
-        <div className="sticky top-14 z-10 border-b bg-background/95 backdrop-blur md:top-0">{header}</div>
+        <div className="glass-bar sticky top-14 z-10 border-b border-foreground/[0.07] md:top-0">{header}</div>
       ) : (
         <NoteEditor
           key={lockKey ? "locked" : "open"}

@@ -79,7 +79,7 @@ export default function ExpensePage({ params }: PageProps<"/expenses/[id]">) {
       >
         <ArrowLeftIcon className="size-4" /> All expenses
       </Link>
-      <Suspense fallback={<Skeleton className="h-[480px]" />}>
+      <Suspense fallback={<Skeleton className="h-[480px] rounded-3xl" />}>
         <Expense params={params} />
       </Suspense>
     </div>

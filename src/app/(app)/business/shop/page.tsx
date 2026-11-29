@@ -15,7 +15,7 @@ async function Form() {
 export default function ShopPage() {
   return (
     <BusinessPage title="Shop details" note="Printed at the top of every bill.">
-      <Suspense fallback={<Skeleton className="h-64" />}>
+      <Suspense fallback={<Skeleton className="h-64 rounded-3xl" />}>
         <Form />
       </Suspense>
     </BusinessPage>

@@ -78,7 +78,7 @@ export function NewBillWorkspace({
       {scanned && (
         <section
           aria-label="Scan result"
-          className="flex flex-col gap-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
+          className="flex flex-col gap-2 rounded-3xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
         >
           <p className="font-medium">
             Read {scanned.draft.lines.length} item{scanned.draft.lines.length === 1 ? "" : "s"} from the {isOrder ? "list" : "bill"}.

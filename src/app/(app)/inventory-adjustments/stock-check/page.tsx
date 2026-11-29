@@ -15,7 +15,7 @@ export default function StockCheckPage() {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Stock check</h1>
-      <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
+      <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <Body />
       </Suspense>
     </div>

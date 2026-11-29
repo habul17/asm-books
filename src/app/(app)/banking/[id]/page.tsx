@@ -72,7 +72,7 @@ export default function MoneyEntryPage({ params }: PageProps<"/banking/[id]">) {
       <Link href="/banking" className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0">
         <ArrowLeftIcon className="size-4" /> Banking
       </Link>
-      <OwnerGate what="see Banking" fallback={<Skeleton className="h-72" />}>
+      <OwnerGate what="see Banking" fallback={<Skeleton className="h-72 rounded-3xl" />}>
         <Entry params={params} />
       </OwnerGate>
     </div>

@@ -19,7 +19,7 @@ async function Groups() {
       {groups.length === 0 ? (
         <p className="text-sm text-muted-foreground">No groups yet.</p>
       ) : (
-        <div className="flex flex-col divide-y border-t">
+        <div className="flex flex-col divide-y divide-foreground/[0.07] border-t border-foreground/[0.07]">
           {groups.map((g) => (
             <GroupRow key={g.id} group={g} lists={priceLists} />
           ))}
@@ -46,7 +46,7 @@ export default function CustomerGroupsPage() {
           </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-6">
-          <Suspense fallback={<Skeleton className="h-40" />}>
+          <Suspense fallback={<Skeleton className="h-40 rounded-3xl" />}>
             <Groups />
           </Suspense>
         </CardContent>

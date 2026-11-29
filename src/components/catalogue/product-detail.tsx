@@ -234,7 +234,7 @@ export function ProductDetailSkeleton() {
           <Skeleton key={i} className="h-10" />
         ))}
       </div>
-      <Skeleton className="h-40" />
+      <Skeleton className="h-40 rounded-3xl" />
     </div>
   );
 }

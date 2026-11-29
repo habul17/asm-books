@@ -97,7 +97,7 @@ export default function CreditNotePage({ params }: PageProps<"/credit-notes/[id]
       >
         <ArrowLeftIcon className="size-4" /> All credit notes
       </Link>
-      <Suspense fallback={<Skeleton className="h-[600px]" />}>
+      <Suspense fallback={<Skeleton className="h-[600px] rounded-3xl" />}>
         <CreditNote params={params} />
       </Suspense>
     </div>

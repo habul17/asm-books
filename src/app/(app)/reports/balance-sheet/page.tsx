@@ -116,7 +116,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/reports/balanc
         ]}
       />
       {(!b.openingSet || b.stockWithoutPrice > 0 || b.stockBelowZero > 0) && (
-        <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-sm dark:text-amber-100">
+        <p className="rounded-3xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm dark:text-amber-100">
           {!b.openingSet && (
             <>
               The opening cash and bank balances are ₹0. If the shop had money on the day it started using ASM Books,

@@ -104,7 +104,7 @@ export function Figures({ title, rows }: { title?: string; rows: FigureRow[] }) 
         {rows.map((r, i) => (
           <div
             key={i}
-            className={cn("flex items-start justify-between gap-3 px-4 py-2.5", r.strong && "bg-muted/50 font-semibold")}
+            className={cn("flex items-start justify-between gap-3 px-4 py-2.5", r.strong && "bg-foreground/[0.03] font-semibold")}
           >
             <dt className="min-w-0">
               {r.label}
@@ -129,8 +129,8 @@ export function ReportSkeleton() {
   return (
     <div className="flex flex-col gap-3">
       <Skeleton className="h-5 w-48" />
-      <Skeleton className="h-40 rounded-xl" />
-      <Skeleton className="h-64 rounded-xl" />
+      <Skeleton className="h-40 rounded-3xl" />
+      <Skeleton className="h-64 rounded-3xl" />
     </div>
   );
 }

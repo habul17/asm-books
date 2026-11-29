@@ -160,7 +160,7 @@ export default function InvoicePage({ params }: PageProps<"/invoices/[id]">) {
       >
         <ArrowLeftIcon className="size-4" /> All invoices
       </Link>
-      <Suspense fallback={<Skeleton className="h-[600px]" />}>
+      <Suspense fallback={<Skeleton className="h-[600px] rounded-3xl" />}>
         <Invoice params={params} />
       </Suspense>
     </div>

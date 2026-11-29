@@ -229,9 +229,9 @@ export async function EditSalesDocEditor({ kind, id }: { kind: SalesDocKind; id:
 export function EditorSkeleton() {
   return (
     <div className="flex flex-col gap-4">
-      <Skeleton className="h-36" />
-      <Skeleton className="h-48" />
-      <Skeleton className="h-32" />
+      <Skeleton className="h-36 rounded-3xl" />
+      <Skeleton className="h-48 rounded-3xl" />
+      <Skeleton className="h-32 rounded-3xl" />
     </div>
   );
 }

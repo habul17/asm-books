@@ -41,7 +41,7 @@ export function SearchBox() {
 
   return (
     <div className="relative">
-      <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+      <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
       <Input
         type="search"
         value={value}
@@ -51,7 +51,7 @@ export function SearchBox() {
         aria-label="Search products"
         autoComplete="off"
         autoFocus
-        className="h-11 rounded-xl border-0 bg-muted pl-9 md:h-10 shadow-none focus-visible:ring-0 dark:bg-muted"
+        className="rounded-full pl-10"
         aria-busy={pending}
       />
     </div>

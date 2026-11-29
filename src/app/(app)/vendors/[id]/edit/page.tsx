@@ -21,7 +21,7 @@ export default function EditVendorPage({ params }: PageProps<"/vendors/[id]/edit
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Edit vendor</h1>
       <FreshOnShow>
-        <Suspense fallback={<Skeleton className="h-[600px]" />}>
+        <Suspense fallback={<Skeleton className="h-[600px] rounded-3xl" />}>
           <Form params={params} />
         </Suspense>
       </FreshOnShow>

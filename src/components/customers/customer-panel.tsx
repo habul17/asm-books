@@ -364,8 +364,8 @@ export function CustomerPanelSkeleton() {
   return (
     <div className="flex flex-col gap-4 rounded-3xl border border-foreground/5 p-6 md:mt-8">
       <Skeleton className="h-7 w-1/2" />
-      <Skeleton className="h-36 rounded-2xl" />
-      <Skeleton className="h-40 rounded-2xl" />
+      <Skeleton className="h-36 rounded-3xl" />
+      <Skeleton className="h-40 rounded-3xl" />
     </div>
   );
 }

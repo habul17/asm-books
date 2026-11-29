@@ -40,7 +40,7 @@ export async function CreditNoteList({
             "flex flex-col divide-y",
             compact
               ? "overflow-hidden rounded-2xl border border-foreground/5 bg-white/70 text-sm divide-foreground/[0.07] dark:bg-white/[0.06]"
-              : "rounded-xl border",
+              : "glass divide-foreground/[0.07] overflow-hidden rounded-3xl",
           )}
         >
           {items.map((note) => (
@@ -84,7 +84,7 @@ export function CreditNoteListSkeleton() {
   return (
     <div className="flex flex-col gap-2">
       <Skeleton className="h-5 w-40" />
-      <Skeleton className="h-64 rounded-xl" />
+      <Skeleton className="h-64 rounded-3xl" />
     </div>
   );
 }

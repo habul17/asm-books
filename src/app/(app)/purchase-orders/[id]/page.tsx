@@ -109,7 +109,7 @@ export default function PurchaseOrderPage({ params }: PageProps<"/purchase-order
       >
         <ArrowLeftIcon className="size-4" /> All purchase orders
       </Link>
-      <Suspense fallback={<Skeleton className="h-[600px]" />}>
+      <Suspense fallback={<Skeleton className="h-[600px] rounded-3xl" />}>
         <Order params={params} />
       </Suspense>
     </div>

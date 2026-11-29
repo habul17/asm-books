@@ -50,7 +50,7 @@ export default function AccountPage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-5">
       <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">My account</h1>
-      <Suspense fallback={<Skeleton className="h-20 rounded-xl" />}>
+      <Suspense fallback={<Skeleton className="h-20 rounded-3xl" />}>
         <Me />
       </Suspense>
       <Suspense fallback={null}>

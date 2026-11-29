@@ -16,7 +16,7 @@ async function Fields({ entity, placeholder }: { entity: CustomFieldEntity; plac
       {fields.length === 0 ? (
         <p className="text-sm text-muted-foreground">No custom fields yet.</p>
       ) : (
-        <div className="flex flex-col divide-y border-t">
+        <div className="flex flex-col divide-y divide-foreground/[0.07] border-t border-foreground/[0.07]">
           {fields.map((f) => (
             <FieldRow key={f.id} entity={entity} field={f} />
           ))}
@@ -45,7 +45,7 @@ export function CustomFieldsCard({
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        <Suspense fallback={<Skeleton className="h-40" />}>
+        <Suspense fallback={<Skeleton className="h-40 rounded-3xl" />}>
           <Fields entity={entity} placeholder={placeholder} />
         </Suspense>
       </CardContent>

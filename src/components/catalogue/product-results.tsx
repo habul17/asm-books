@@ -34,25 +34,28 @@ const EMPTY: Record<ItemsShow, string> = {
   slow: "No slow parts",
 };
 
-/** All · Buy soon · Out · Slow, one bar. Keeps the search, drops the open part. */
+/** All · Buy soon · Out · Slow, as tap chips like every other list. Keeps the search, drops the open part. */
 export function ItemsTabs({ query, show }: { query: string; show: ItemsShow }) {
   return (
-    <nav aria-label="Show" className="grid grid-cols-4 gap-0.5 rounded-[10px] border p-0.5 text-sm">
-      {ITEMS_SHOWS.map((s) => (
-        <Link
-          key={s.value}
-          href={href(query, undefined, s.value)}
-          scroll={false}
-          replace
-          aria-current={s.value === show ? "page" : undefined}
-          className={cn(
-            "flex h-9 items-center justify-center rounded-lg transition-colors md:h-8",
-            s.value === show ? "bg-foreground font-medium text-background" : "text-foreground hover:bg-muted/60",
-          )}
-        >
-          {s.label}
-        </Link>
-      ))}
+    <nav aria-label="Show" className="flex flex-wrap gap-2">
+      {ITEMS_SHOWS.map((s) => {
+        const on = s.value === show;
+        return (
+          <Link
+            key={s.value}
+            href={href(query, undefined, s.value)}
+            scroll={false}
+            replace
+            aria-current={on ? "page" : undefined}
+            className={cn(
+              "flex h-(--control-h-sm) shrink-0 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+              on ? "bg-primary text-primary-foreground" : "glass text-foreground hover:bg-(--glass-hover)",
+            )}
+          >
+            {s.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }
@@ -73,24 +76,19 @@ export async function ProductResults({
 
   return (
     <section aria-label="Search results" className="grid grid-cols-[2.75rem_minmax(0,1fr)_auto_auto] gap-x-3">
-      <div
-        className={cn(
-          ROW,
-          "border-b pb-1.5 text-xs font-medium text-muted-foreground",
-        )}
-      >
+      <div className={cn(ROW, "px-4 pb-1.5 text-xs font-medium text-muted-foreground sm:px-5")}>
         <span />
         <span>Part</span>
         <span className="text-right">Stock</span>
         <span className="text-right">Price</span>
       </div>
       {items.length === 0 ? (
-        <p className="col-span-4 py-10 text-center text-sm text-muted-foreground">
+        <p className="col-span-4 rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {EMPTY[show]}
           {query ? ` “${query}”` : ""}.
         </p>
       ) : (
-        <ul className={ROW}>
+        <ul className={cn(ROW, "glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl")}>
           {items.map((p) => {
             const selected = p.id === selectedId;
             const tag = STATUS_TEXT[p.status];
@@ -103,8 +101,8 @@ export async function ProductResults({
                   aria-current={selected ? "true" : undefined}
                   className={cn(
                     ROW,
-                    "items-center border-b py-2.5 transition-colors hover:bg-muted/40 focus-visible:bg-muted focus-visible:outline-none",
-                    selected && "bg-muted",
+                    "min-h-16 items-center px-4 py-2.5 transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] sm:px-5",
+                    selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10",
                   )}
                 >
                   <PartPhoto photo={p.photo} className="size-11 rounded-lg" />
@@ -112,6 +110,7 @@ export async function ProductResults({
                     <span
                       className={cn(
                         "truncate text-sm font-medium",
+                        selected && "text-tint dark:text-foreground",
                         !p.active && "text-muted-foreground line-through",
                       )}
                     >
@@ -151,19 +150,26 @@ export async function ProductResults({
 
 export function ProductResultsSkeleton() {
   return (
-    <div className="flex flex-col">
-      <Skeleton className="mb-2 h-4 w-full" />
-      {Array.from({ length: 8 }, (_, i) => (
-        <div key={i} className="flex items-center gap-3 border-b py-2.5">
-          <Skeleton className="size-11 rounded-lg" />
-          <div className="flex flex-1 flex-col gap-1.5">
-            <Skeleton className="h-4 w-3/4" />
-            <Skeleton className="h-3 w-1/3" />
+    <div className="flex flex-col gap-3">
+      <div className="flex gap-2">
+        {[12, 20, 12, 13].map((w, i) => (
+          <Skeleton key={i} className="h-(--control-h-sm) rounded-full" style={{ width: `${w * 0.25}rem` }} />
+        ))}
+      </div>
+      <Skeleton className="mx-4 h-3 w-1/2" />
+      <div className="glass flex flex-col divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
+        {Array.from({ length: 8 }, (_, i) => (
+          <div key={i} className="flex min-h-16 items-center gap-3 px-4 py-2.5 sm:px-5">
+            <Skeleton className="size-11 rounded-lg" />
+            <div className="flex flex-1 flex-col gap-1.5">
+              <Skeleton className="h-4 w-3/4" />
+              <Skeleton className="h-3 w-1/3" />
+            </div>
+            <Skeleton className="h-8 w-10" />
+            <Skeleton className="h-8 w-16" />
           </div>
-          <Skeleton className="h-8 w-10" />
-          <Skeleton className="h-8 w-16" />
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }

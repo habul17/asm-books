@@ -2,10 +2,11 @@ import { FilePlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { cn } from "cn";
 
 import { RecurringActions } from "@/components/recurring/recurring-actions";
 import { Badge } from "@/components/ui/badge";
-import { buttonVariants } from "@/components/ui/button";
+import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SectionTip } from "@/components/layout/section-tips";
 import { formatDate, formatMoney } from "@/lib/format";
@@ -28,7 +29,7 @@ async function List() {
       {items.map((r) => {
         const due = isDue(r, today);
         return (
-          <li key={r.id} className={`flex flex-col gap-3 rounded-xl border p-4 ${r.active ? "" : "opacity-70"}`}>
+          <li key={r.id} className={`glass flex flex-col gap-3 rounded-3xl p-4 sm:p-5 ${r.active ? "" : "opacity-70"}`}>
             <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5">
               <Link href={`/customers?id=${r.customerId}`} className="truncate font-medium hover:underline">
                 {r.customerName}
@@ -66,7 +67,7 @@ async function List() {
             </p>
             <div className="flex flex-wrap items-center gap-2">
               {due && (
-                <Link href={`/invoices/new?repeat=${r.id}`} className={buttonVariants({ size: "sm" })}>
+                <Link href={`/invoices/new?repeat=${r.id}`} className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
                   <FilePlusIcon /> Create invoice
                 </Link>
               )}
@@ -86,7 +87,7 @@ export default function RecurringPage() {
         Recurring Invoices{" "}
         <SectionTip href="/recurring" />
       </h1>
-      <Suspense fallback={<Skeleton className="h-64 rounded-xl" />}>
+      <Suspense fallback={<Skeleton className="h-64 rounded-3xl" />}>
         <List />
       </Suspense>
     </div>

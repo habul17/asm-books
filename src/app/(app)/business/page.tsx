@@ -49,8 +49,8 @@ export default function BusinessPage() {
           <SectionTip href="/business" />
         </h1>
       </div>
-      <OwnerGate what="see business details" fallback={<Skeleton className="h-48 rounded-2xl" />}>
-        <Suspense fallback={<Skeleton className="h-48 rounded-2xl" />}>
+      <OwnerGate what="see business details" fallback={<Skeleton className="h-48 rounded-3xl" />}>
+        <Suspense fallback={<Skeleton className="h-48 rounded-3xl" />}>
           <Parts />
         </Suspense>
       </OwnerGate>

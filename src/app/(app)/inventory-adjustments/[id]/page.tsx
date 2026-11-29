@@ -125,7 +125,7 @@ export default function AdjustmentPage({ params }: PageProps<"/inventory-adjustm
       >
         <ArrowLeftIcon className="size-4" /> All adjustments
       </Link>
-      <Suspense fallback={<Skeleton className="h-96" />}>
+      <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <Adjustment params={params} />
       </Suspense>
     </div>

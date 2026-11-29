@@ -25,7 +25,7 @@ export function TransportForm({
   const { state, pending, onSubmit, onChange, dirty } = useSaveForm(saveTransport.bind(null, target, id));
   const filled = Object.keys(t).length > 0;
   return (
-    <details className="rounded-lg border px-4 py-3 text-sm print:hidden" open={needsEwayBill || undefined}>
+    <details className="glass rounded-3xl px-4 py-3 text-sm print:hidden" open={needsEwayBill || undefined}>
       <summary className="cursor-pointer font-medium">
         Transport and e-way bill
         {t.ewayBillNo ? (

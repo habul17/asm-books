@@ -15,7 +15,7 @@ async function Form() {
 export default function BankPage() {
   return (
     <BusinessPage title="Bank and UPI" note="Printed at the bottom of bills, with a QR code customers can scan to pay.">
-      <Suspense fallback={<Skeleton className="h-40" />}>
+      <Suspense fallback={<Skeleton className="h-40 rounded-3xl" />}>
         <Form />
       </Suspense>
     </BusinessPage>
