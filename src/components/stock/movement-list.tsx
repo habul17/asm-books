@@ -3,9 +3,10 @@
 import { ArrowDownIcon, ArrowUpIcon, SearchIcon } from "lucide-react";
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
+import { cn } from "cn";
 
 import { PartPhoto } from "@/components/catalogue/part-photo";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatQty } from "@/lib/format";
 import {
@@ -23,13 +24,13 @@ import {
 const PAGE = 100;
 
 const VIEWS: { value: MovementView; label: string; help: (p: string) => string }[] = [
-  { value: "fast", label: "Fast selling", help: (p) => `Parts that sold in the last ${p}, the most sold first.` },
+  { value: "fast", label: "Fast", help: (p) => `Parts that sold in the last ${p}, the most sold first.` },
   {
     value: "buy",
     label: "Buy soon",
     help: () => `Selling parts whose stock runs out within ${BUY_SOON_DAYS} days at this pace, or is already out.`,
   },
-  { value: "slow", label: "Slow selling", help: (p) => `Parts on the shelf that sold least in the last ${p}; not sold at all first.` },
+  { value: "slow", label: "Slow", help: (p) => `Parts on the shelf that sold least in the last ${p}; not sold at all first.` },
 ];
 
 function Change({ row }: { row: MovementRow }) {
@@ -73,47 +74,53 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1.5">
-        <span className="text-sm text-muted-foreground">Sold in the last</span>
-        <div className="grid grid-cols-4 gap-1.5">
+      {/* What to look at: the main switch, so it is the one blue control on the screen. */}
+      <div role="group" aria-label="Show" className="-mx-4 -my-3 flex scroll-px-4 gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] md:mx-0 md:px-0">
+        {VIEWS.map((v) => {
+          const on = view === v.value;
+          return (
+            <button
+              key={v.value}
+              type="button"
+              aria-pressed={on}
+              onClick={() => {
+                setView(v.value);
+                setLimit(PAGE);
+              }}
+              className={cn(
+                "flex h-(--control-h-sm) shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-medium whitespace-nowrap transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+                on ? "bg-primary text-primary-foreground" : "glass text-foreground hover:bg-(--glass-hover)",
+              )}
+            >
+              {v.label}
+              <span className={cn("tabular-nums", on ? "text-primary-foreground/80" : "text-muted-foreground")}>{counts[v.value]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* The period is a setting, so it stays quiet next to the main switch. */}
+      {/* The sentence under the search says "sold in the last …", so the row needs no label of its own. */}
+      <nav aria-label="Sold in the last" className="flex gap-0.5 text-sm">
           {MOVEMENT_PERIODS.map((p) => (
             <Link
               key={p}
               href={`/fast-slow?days=${p}`}
               scroll={false}
+              replace
               aria-current={p === days ? "page" : undefined}
-              className={buttonVariants({ size: "sm", variant: p === days ? "default" : "outline" })}
+              className={cn(
+                "flex h-8 items-center rounded-full px-2.5 whitespace-nowrap transition-colors",
+                p === days ? "bg-foreground/[0.08] font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
+              )}
             >
               {periodLabel(p)}
             </Link>
           ))}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-3 gap-2">
-        {VIEWS.map((v) => (
-          <Button
-            key={v.value}
-            type="button"
-            variant={view === v.value ? "default" : "outline"}
-            aria-pressed={view === v.value}
-            className="h-auto flex-col gap-0 py-2"
-            onClick={() => {
-              setView(v.value);
-              setLimit(PAGE);
-            }}
-          >
-            <span className="text-lg font-semibold tabular-nums">{counts[v.value]}</span>
-            <span className="text-xs">{v.label}</span>
-          </Button>
-        ))}
-      </div>
-      <p className="text-sm text-muted-foreground">
-        {current.help(label)} Arrows compare with the {label} before.
-      </p>
+      </nav>
 
       <div className="relative">
-        <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+        <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           type="search"
           value={query}
@@ -123,54 +130,64 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
           }}
           placeholder="Search part no or name"
           aria-label="Search parts"
-          className="pl-9"
+          className="rounded-full pl-10"
         />
       </div>
+
+      <p className="px-1 text-sm text-muted-foreground">
+        {current.help(label)} Arrows compare with the {label} before.
+      </p>
 
       {list.length === 0 ? (
         <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {query ? `No parts match “${query}”.` : view === "buy" ? "Nothing is about to run out." : "No parts here."}
         </p>
       ) : (
-        <ul className="divide-y divide-foreground/[0.07] overflow-hidden glass rounded-3xl">
-          {shown.map((r, i) => (
-            <li key={r.id}>
-              <Link
-                href={`/catalogue?id=${r.id}`}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 text-sm transition-colors hover:bg-foreground/[0.04]"
-              >
-                <PartPhoto photo={r.photo} />
-                <span className="min-w-0">
-                  <span className="line-clamp-2 break-words">
-                    {view === "fast" && <span className="mr-1 text-xs text-muted-foreground tabular-nums">{i + 1}.</span>}
-                    <span className="font-mono font-semibold">{r.partNo}</span> {r.description}
-                  </span>
-                  <span className="block text-xs text-muted-foreground tabular-nums">
-                    {r.sold > 0
-                      ? `${formatQty(r.perMonth >= 10 ? Math.round(r.perMonth) : r.perMonth)} a month · ${r.bills} bill${r.bills === 1 ? "" : "s"}, ${r.customers} customer${r.customers === 1 ? "" : "s"}`
-                      : `Not sold in the last ${label}`}
-                  </span>
-                  <span
-                    className={`block text-xs tabular-nums ${r.sold > 0 && r.daysLeft != null && r.daysLeft < BUY_SOON_DAYS ? "font-medium text-destructive" : "text-muted-foreground"}`}
+        <div className="flex flex-col gap-1.5">
+          <div className="flex justify-between px-4 text-xs font-medium text-muted-foreground sm:px-5">
+            <span>Part</span>
+            <span>Sold</span>
+          </div>
+          <ul className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
+            {shown.map((r, i) => {
+              const short = r.sold > 0 && r.daysLeft != null && r.daysLeft < BUY_SOON_DAYS;
+              return (
+                <li key={r.id}>
+                  <Link
+                    href={`/catalogue?id=${r.id}`}
+                    className="grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-foreground/[0.04] sm:px-5"
                   >
-                    {stockText(r)}
-                  </span>
-                </span>
-                <span className="flex flex-col items-end gap-0.5 text-right tabular-nums">
-                  <span className="font-medium">
-                    {formatQty(Math.max(0, r.sold))} <span className="text-xs text-muted-foreground">{r.unit}</span>
-                  </span>
-                  <span className="text-xs text-muted-foreground">sold</span>
-                  <Change row={r} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                    <PartPhoto photo={r.photo} />
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="truncate">
+                        {view === "fast" && <span className="mr-1 text-muted-foreground tabular-nums">{i + 1}.</span>}
+                        <span className="font-semibold">{r.partNo}</span> {r.description}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground tabular-nums">
+                        {r.sold > 0
+                          ? `${formatQty(r.perMonth >= 10 ? Math.round(r.perMonth) : r.perMonth)} a month · ${r.customers} customer${r.customers === 1 ? "" : "s"}`
+                          : `Not sold in the last ${label}`}
+                      </span>
+                      <span className={cn("truncate text-xs tabular-nums", short ? "font-medium text-destructive" : "text-muted-foreground")}>
+                        {stockText(r)}
+                      </span>
+                    </span>
+                    <span className="flex flex-col items-end gap-0.5 text-right tabular-nums">
+                      <span className="font-semibold">
+                        {formatQty(Math.max(0, r.sold))} <span className="text-xs font-normal text-muted-foreground">{r.unit}</span>
+                      </span>
+                      <Change row={r} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
 
       {list.length > shown.length && (
-        <Button type="button" variant="outline" onClick={() => setLimit((l) => l + PAGE)}>
+        <Button type="button" variant="outline" className="self-center" onClick={() => setLimit((l) => l + PAGE)}>
           Show more ({list.length - shown.length} left)
         </Button>
       )}
