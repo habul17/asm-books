@@ -225,6 +225,13 @@
       "when": 1795119835303,
       "tag": "0031_highest_purchase_base",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796043872752,
+      "tag": "0032_document_replaced",
+      "breakpoints": true
     }
   ]
 }

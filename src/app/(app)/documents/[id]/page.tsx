@@ -6,6 +6,7 @@ import { Suspense } from "react";
 
 import { DeleteDocumentButton } from "@/components/documents/delete-document-button";
 import { DocumentDetailsForm } from "@/components/documents/document-details-form";
+import { ReplaceDocumentButton } from "@/components/documents/replace-document-button";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatBytes } from "@/lib/documents/documents";
@@ -43,6 +44,12 @@ async function Document({ params }: { params: PageProps<"/documents/[id]">["para
           Added {formatDate(doc.createdAt.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }))}
           {doc.uploadedByName && ` by ${doc.uploadedByName}`}
         </span>
+        {doc.replacedAt && (
+          <span>
+            File replaced {formatDate(doc.replacedAt.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" }))}
+            {doc.replacedByName && ` by ${doc.replacedByName}`}
+          </span>
+        )}
         {doc.billId != null && doc.billNo && (
           <span>
             Bill{" "}
@@ -120,7 +127,12 @@ async function Document({ params }: { params: PageProps<"/documents/[id]">["para
 
       <DocumentDetailsForm doc={doc} canHide={owner} />
 
-      {owner && <DeleteDocumentButton id={doc.id} />}
+      {owner && (
+        <div className="flex flex-col gap-3">
+          <ReplaceDocumentButton id={doc.id} />
+          <DeleteDocumentButton id={doc.id} />
+        </div>
+      )}
     </>
   );
 }

@@ -13,7 +13,7 @@ import {
   titleFromFileName,
 } from "@/lib/documents/documents";
 import { isOwner, requireUser } from "@/server/auth";
-import { createDocument, deleteDocument, DocumentInputError, updateDocument } from "@/server/document-writes";
+import { createDocument, deleteDocument, DocumentInputError, replaceDocumentFile, updateDocument } from "@/server/document-writes";
 
 export interface ActionState {
   ok?: boolean;
@@ -72,6 +72,27 @@ export async function saveDocumentDetails(id: number, _prev: ActionState, formDa
     await updateDocument(id, parsed.value, user);
   } catch (err) {
     return failure("save", err);
+  }
+  refresh();
+  return { ok: true };
+}
+
+/** Owner only: swaps the document's file for a new photo or PDF; everything else stays. */
+export async function replaceDocumentAction(id: number, formData: FormData): Promise<ActionState> {
+  const user = await requireUser();
+  if (!isOwner(user)) return { error: "Only the owner can replace a file. Please ask the owner." };
+  if (!idSchema.safeParse(id).success) return { error: "Document not found." };
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return { error: "Choose a photo or PDF." };
+  if (file.size > DOCUMENT_MAX_BYTES) return { error: "This file is too big. Use a file under 4 MB." };
+  const bytes = Buffer.from(await file.arrayBuffer());
+  // The type is read from the file itself; the name and the browser's claim are not trusted.
+  const mimeType = sniffMimeType(bytes);
+  if (!mimeType) return { error: "Only photos (JPG, PNG) and PDF files can be kept here." };
+  try {
+    await replaceDocumentFile(id, { mimeType, bytes }, user);
+  } catch (err) {
+    return failure("replace", err);
   }
   refresh();
   return { ok: true };

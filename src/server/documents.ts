@@ -1,6 +1,7 @@
 import "server-only";
 
 import { and, desc, eq, ilike, or, sql, type SQL } from "drizzle-orm";
+import { alias } from "drizzle-orm/pg-core";
 import { connection } from "next/server";
 
 import { getDb } from "@/db";
@@ -20,6 +21,7 @@ import { DOCUMENT_STORAGE_LIMIT, type DocumentFolder } from "@/lib/documents/doc
 import { isOwner, requireUser, type CurrentUser } from "@/server/auth";
 
 export const DOCUMENT_LIMIT = 200;
+const replacer = alias(users, "replacer");
 const MAX_WORDS = 8;
 const escapeLike = (s: string) => s.replace(/[\\%_]/g, (c) => `\\${c}`);
 
@@ -118,7 +120,7 @@ export async function getDocument(id: number) {
   const user = await requireUser();
   if (!Number.isSafeInteger(id) || id <= 0) return null;
   const [row] = await getDb()
-    .select(listColumns)
+    .select({ ...listColumns, replacedAt: documents.replacedAt, replacedByName: replacer.name })
     .from(documents)
     .leftJoin(bills, eq(bills.id, documents.billId))
     .leftJoin(expenses, eq(expenses.id, documents.expenseId))
@@ -128,6 +130,7 @@ export async function getDocument(id: number) {
     .leftJoin(invoices, eq(invoices.id, documents.invoiceId))
     .leftJoin(purchaseOrders, eq(purchaseOrders.id, documents.purchaseOrderId))
     .leftJoin(users, eq(users.id, documents.uploadedBy))
+    .leftJoin(replacer, eq(replacer.id, documents.replacedBy))
     .where(and(eq(documents.id, id), visibleTo(user)));
   return row ?? null;
 }

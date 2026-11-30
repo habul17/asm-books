@@ -177,6 +177,43 @@ export async function updateDocument(id: number, details: DocumentDetails, user:
   });
 }
 
+/**
+ * Owner only (the caller checks): swaps a document's file for a new one. The document keeps
+ * its name, folder, notes and links; the old file is gone for good. The swap is recorded.
+ */
+export async function replaceDocumentFile(
+  id: number,
+  file: { mimeType: DocumentMimeType; bytes: Buffer },
+  user: CurrentUser,
+): Promise<void> {
+  await withTransaction(async (tx) => {
+    // Same lock as uploads, so a swap and an upload together cannot both slip under the limit.
+    await tx.execute(sql`SELECT pg_advisory_xact_lock(${DOCUMENT_STORAGE_LOCK})`);
+    const [doc] = await tx
+      .select({ id: documents.id, size: documents.size })
+      .from(documents)
+      .where(and(eq(documents.id, id), eq(documents.scanPending, false), visibleTo(user)))
+      .for("update");
+    if (!doc) throw new DocumentInputError("Document not found.");
+    const [{ used }] = await tx
+      .select({ used: sql<number>`coalesce(sum(${documents.size}), 0)`.mapWith(Number) })
+      .from(documents);
+    if (used - doc.size + file.bytes.length > DOCUMENT_STORAGE_LIMIT) {
+      throw new DocumentInputError(
+        `Documents are full (${formatBytes(DOCUMENT_STORAGE_LIMIT)}). Delete files you no longer need, then try again.`,
+      );
+    }
+    await tx
+      .update(documentFiles)
+      .set({ data: sql`decode(${file.bytes.toString("base64")}, 'base64')` })
+      .where(eq(documentFiles.documentId, id));
+    await tx
+      .update(documents)
+      .set({ mimeType: file.mimeType, size: file.bytes.length, replacedAt: new Date(), replacedBy: user.id })
+      .where(eq(documents.id, id));
+  });
+}
+
 /** Removes a document and its file for good. */
 export async function deleteDocument(id: number): Promise<void> {
   await withTransaction(async (tx) => {

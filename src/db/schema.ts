@@ -1205,6 +1205,9 @@ export const documents = pgTable(
      */
     scanPending: boolean("scan_pending").notNull().default(false),
     uploadedBy: integer("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+    /** When the file was last swapped for a new one (same document, same links). */
+    replacedAt: timestamp("replaced_at", { withTimezone: true }),
+    replacedBy: integer("replaced_by").references(() => users.id, { onDelete: "set null" }),
     ...timestamps,
   },
   (t) => [
