@@ -8,12 +8,14 @@ import { eq, sql } from "drizzle-orm";
 
 import { getDb } from "@/db";
 import { vendors } from "@/db/schema";
+import { isScanMimeType, isVoiceMimeType, SCAN_MAX_BYTES, type ScanMimeType } from "@/lib/bills/scan";
 import { parseBillInput } from "@/lib/bills/validation";
 import { parseProduct } from "@/lib/catalogue/product-validation";
 import { parseVendor } from "@/lib/vendors/validation";
 import { isOwner, requireUser } from "@/server/auth";
 import { claimScan, scanIdOf } from "@/server/document-writes";
-import { scanBill, type BillScanResult } from "@/server/bill-scan";
+import { applyBillCopy, compareBillCopy, type CopyComparison } from "@/server/bill-copy";
+import { BillScanError, scanBill, type BillScanResult } from "@/server/bill-scan";
 import { scanUpload, type ScanAnswer } from "@/server/bill-scan/upload";
 import { BillInputError, cancelBill, createBill, updateBill, deleteBill } from "@/server/bill-writes";
 import { lastBillPrices, pickBillItems, PRICE_CHECK_MAX } from "@/server/bills";
@@ -189,4 +191,68 @@ export async function lastBillPricesAction(productIds: number[], exceptBillId: n
     console.error("[bills] price check failed:", err instanceof Error ? err.message : err);
     return {};
   }
+}
+
+// Updating a saved bill from the vendor's new copy.
+
+/** Photos (the pages of one bill) or one PDF that can be read together in one request. */
+const COPY_MAX_FILES = 4;
+
+/**
+ * Owner only. Reads the vendor's new copy of a saved bill (up to 4 photos, or a PDF) and
+ * returns how it differs from the bill. Nothing is saved, and the files are not kept.
+ */
+export async function readBillCopyAction(
+  billId: number,
+  formData: FormData,
+): Promise<{ comparison: CopyComparison; error?: never } | { error: string; comparison?: never }> {
+  const user = await requireUser();
+  if (!isOwner(user)) return { error: "Only the owner can update a saved bill. Please ask the owner." };
+  if (!idSchema.safeParse(billId).success) return { error: "Bill not found." };
+  const picked = formData.getAll("file").filter((f): f is File => f instanceof File && f.size > 0);
+  if (!picked.length) return { error: "Choose the photos or the PDF of the new bill." };
+  if (picked.length > COPY_MAX_FILES) return { error: `Choose at most ${COPY_MAX_FILES} photos of one bill.` };
+  if (picked.some((f) => !isScanMimeType(f.type) || isVoiceMimeType(f.type))) {
+    return { error: "Use photos (JPG or PNG) or a PDF of the bill." };
+  }
+  if (picked.reduce((s, f) => s + f.size, 0) > SCAN_MAX_BYTES) {
+    return { error: "These files are too big together. Use smaller photos, or fewer pages at a time." };
+  }
+  try {
+    const files = await Promise.all(
+      picked.map(async (f) => ({ data: Buffer.from(await f.arrayBuffer()).toString("base64"), mimeType: f.type as ScanMimeType })),
+    );
+    return { comparison: await compareBillCopy(billId, files) };
+  } catch (err) {
+    if (err instanceof BillScanError || err instanceof BillInputError) return { error: err.message };
+    console.error("[bills] reading the new copy failed:", err instanceof Error ? err.message : err);
+    return { error: "Could not read the new copy. Please try again." };
+  }
+}
+
+const acceptedSchema = z
+  .array(
+    z.object({
+      productId: z.number().int().positive(),
+      newQty: z.number().min(0).max(1_000_000),
+      newRate: z.number().min(0).max(1_000_000_000).nullable(),
+      gstRate: z.number().min(0).max(100),
+    }),
+  )
+  .min(1, "Choose at least one change to make.")
+  .max(300);
+
+/** Owner only. Makes the chosen changes from the new copy, all together or not at all. */
+export async function applyBillCopyAction(billId: number, accepted: unknown): Promise<ActionState> {
+  const user = await requireUser();
+  if (!isOwner(user)) return { error: "Only the owner can update a saved bill. Please ask the owner." };
+  if (!idSchema.safeParse(billId).success) return { error: "Bill not found." };
+  const parsed = acceptedSchema.safeParse(accepted);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Please check the changes." };
+  try {
+    await applyBillCopy(billId, parsed.data, user.id);
+  } catch (err) {
+    return failure("update from copy", err);
+  }
+  redirect(`/bills/${billId}?updated=copy`);
 }

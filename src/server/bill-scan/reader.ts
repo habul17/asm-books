@@ -29,7 +29,8 @@ export interface ReadTask {
  * Each reading service (provider) is one implementation.
  */
 export interface BillReader {
-  read(file: BillFile, task: ReadTask): Promise<unknown>;
+  /** Several files are the pages of one document, in order. */
+  read(file: BillFile | BillFile[], task: ReadTask): Promise<unknown>;
 }
 
 /** A problem the user can act on; the message is safe to show. */

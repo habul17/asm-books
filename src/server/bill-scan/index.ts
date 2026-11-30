@@ -27,7 +27,7 @@ export const billScanReady = () => configuredReader() != null;
  * Reads a document with the configured reader. The answer is untrusted: the caller
  * checks it against its own schema.
  */
-export async function readDocument(file: BillFile, task: ReadTask, reader: BillReader | null = configuredReader()) {
+export async function readDocument(file: BillFile | BillFile[], task: ReadTask, reader: BillReader | null = configuredReader()) {
   if (!reader) throw new BillScanError(`Scanning is not set up yet. Enter the ${task.noun} by hand.`);
   return reader.read(file, task);
 }
@@ -73,7 +73,7 @@ export interface BillScanResult extends ScanReview {
  * the user reviews the draft, fixes what is flagged and saves it as usual.
  * The caller must have checked the user.
  */
-export async function scanBill(file: BillFile, reader: BillReader | null = configuredReader()): Promise<BillScanResult> {
+export async function scanBill(file: BillFile | BillFile[], reader: BillReader | null = configuredReader()): Promise<BillScanResult> {
   if (!reader) throw new BillScanError("Bill scanning is not set up yet. Enter the bill by hand.");
   const parsed = scannedBillSchema.safeParse(await reader.read(file, BILL_TASK));
   if (!parsed.success) throw new BillScanError("The bill could not be read. Try a clearer photo.");

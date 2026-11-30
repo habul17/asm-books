@@ -52,8 +52,12 @@ const timedOut = (err: unknown) => err instanceof Error && (err.name === "Timeou
 export function geminiReader(apiKey: string, model = DEFAULT_MODEL, fallback: string | null = DEFAULT_FALLBACK_MODEL): BillReader {
   const ai = new GoogleGenAI({ apiKey });
   return {
-    async read(file: BillFile, task: ReadTask) {
+    async read(given: BillFile | BillFile[], task: ReadTask) {
+      const files = Array.isArray(given) ? given : [given];
+      const file = files[0];
       const noun = task.noun;
+      const pages =
+        files.length > 1 ? `\n\nThese ${files.length} files are the pages of one ${noun}, in order. Read them together as one ${noun}.` : "";
       const ask = (useModel: string, abortSignal?: AbortSignal) =>
         withRetry(() => ai.models.generateContent({
           model: useModel,
@@ -61,9 +65,9 @@ export function geminiReader(apiKey: string, model = DEFAULT_MODEL, fallback: st
             {
               role: "user",
               parts: [
-                { text: isVoiceMimeType(file.mimeType) ? `${VOICE_NOTE}\n\n${task.ask}` : task.ask },
+                { text: isVoiceMimeType(file.mimeType) ? `${VOICE_NOTE}\n\n${task.ask}` : `${task.ask}${pages}` },
                 // Photos and PDFs both go in as they are; PDFs keep their pages and printed text.
-                { inlineData: { data: file.data, mimeType: file.mimeType } },
+                ...files.map((f) => ({ inlineData: { data: f.data, mimeType: f.mimeType } })),
               ],
             },
           ],

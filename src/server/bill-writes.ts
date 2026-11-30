@@ -176,21 +176,23 @@ async function lockBill(tx: Tx, id: number) {
 }
 
 export async function updateBill(id: number, input: BillInput, userId: number): Promise<void> {
-  await withTransaction(async (tx) => {
-    const existing = await lockBill(tx, id);
-    const { vendor, header, lines } = await prepare(tx, input, existing);
-    await tx.update(bills).set(header).where(eq(bills.id, id));
-    await tx.delete(billLines).where(eq(billLines.billId, id));
-    await tx.insert(billLines).values(lines.map((l) => ({ ...l, billId: id })));
-    // Only the change in quantity moves stock.
-    const before = qtyByProduct(existing.lines);
-    const after = qtyByProduct(lines);
-    const diff = new Map<number, number>();
-    for (const p of new Set([...before.keys(), ...after.keys()])) diff.set(p, (after.get(p) ?? 0) - (before.get(p) ?? 0));
-    await moveStock(tx, diff, { kind: "purchase_edit", billId: id, date: header.date, note: header.billNo, userId });
-    await removePrices(tx, id);
-    if (header.updatePrices) await recordPrices(tx, id, { ...header, vendorName: vendor.name }, lines);
-  });
+  await withTransaction((tx) => updateBillIn(tx, id, input, userId));
+}
+
+/** Changes a bill inside the caller's transaction. Only the change in quantity moves stock. */
+export async function updateBillIn(tx: Tx, id: number, input: BillInput, userId: number): Promise<void> {
+  const existing = await lockBill(tx, id);
+  const { vendor, header, lines } = await prepare(tx, input, existing);
+  await tx.update(bills).set(header).where(eq(bills.id, id));
+  await tx.delete(billLines).where(eq(billLines.billId, id));
+  await tx.insert(billLines).values(lines.map((l) => ({ ...l, billId: id })));
+  const before = qtyByProduct(existing.lines);
+  const after = qtyByProduct(lines);
+  const diff = new Map<number, number>();
+  for (const p of new Set([...before.keys(), ...after.keys()])) diff.set(p, (after.get(p) ?? 0) - (before.get(p) ?? 0));
+  await moveStock(tx, diff, { kind: "purchase_edit", billId: id, date: header.date, note: header.billNo, userId });
+  await removePrices(tx, id);
+  if (header.updatePrices) await recordPrices(tx, id, { ...header, vendorName: vendor.name }, lines);
 }
 
 export async function cancelBill(id: number, reason: string, userId: number): Promise<void> {

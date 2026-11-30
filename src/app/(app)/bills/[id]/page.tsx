@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { ArrowLeftIcon, FileDiffIcon, PencilIcon, PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -27,16 +27,28 @@ function Row({ label, value, strong }: { label: string; value: number; strong?: 
   );
 }
 
-async function Bill({ params }: { params: PageProps<"/bills/[id]">["params"] }) {
+async function Bill({
+  params,
+  searchParams,
+}: {
+  params: PageProps<"/bills/[id]">["params"];
+  searchParams: PageProps<"/bills/[id]">["searchParams"];
+}) {
   const id = Number((await params).id);
   if (!Number.isSafeInteger(id) || id <= 0) notFound();
   const b = await getBill(id);
   if (!b) notFound();
   const final = b.status === "final";
   const inter = b.taxType === "inter";
+  const fromCopy = (await searchParams).updated === "copy";
 
   return (
     <>
+      {fromCopy && (
+        <p role="status" className="glass rounded-3xl p-4 text-sm">
+          Bill updated from the new copy. To swap the attached file too, open it under Attached files and tap Replace file.
+        </p>
+      )}
       <div className="flex flex-wrap items-center gap-2 max-md:*:grow">
         <h1 className="mr-auto flex flex-wrap items-center gap-2 text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           Bill <span className="font-mono">{b.billNo}</span>
@@ -46,6 +58,13 @@ async function Bill({ params }: { params: PageProps<"/bills/[id]">["params"] }) 
           <Link href={`/bills/${b.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>
             <PencilIcon /> Edit
           </Link>
+        )}
+        {final && (
+          <OwnerOnlyBlock>
+            <Link href={`/bills/${b.id}/new-copy`} className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <FileDiffIcon /> Update from new copy
+            </Link>
+          </OwnerOnlyBlock>
         )}
         <Link href={`/bills/new?vendor=${b.vendorId}`} className={buttonVariants({ size: "sm" })}>
           <PlusIcon /> Another bill
@@ -146,14 +165,14 @@ async function Bill({ params }: { params: PageProps<"/bills/[id]">["params"] }) 
   );
 }
 
-export default function BillPage({ params }: PageProps<"/bills/[id]">) {
+export default function BillPage({ params, searchParams }: PageProps<"/bills/[id]">) {
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
       <Link href="/bills" className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0">
         <ArrowLeftIcon className="size-4" /> All bills
       </Link>
       <Suspense fallback={<Skeleton className="h-[480px] rounded-3xl" />}>
-        <Bill params={params} />
+        <Bill params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
