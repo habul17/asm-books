@@ -41,18 +41,49 @@ const newestFirst = (a: Batch, b: Batch) => (a.date === b.date ? b.billId - a.bi
 /**
  * What is left of each batch, oldest first, for `stock` pieces on hand.
  * Stock beyond every bill is older stock at `olderCost` (the price known before the bills).
+ * `held`: pieces of each bill (by bill id) that other sales already took, so they are not on
+ * hand. Used when an invoice is changed: its pieces go back to the bills they can still be in.
  */
-export function lotsOnHand(batches: Batch[], stock: number, olderCost: number | null): Lot[] {
+export function lotsOnHand(batches: Batch[], stock: number, olderCost: number | null, held?: Map<number, number>): Lot[] {
   let toPlace = q3(Math.max(stock, 0));
   const lots: Lot[] = [];
   for (const b of [...batches].sort(newestFirst)) {
     if (toPlace <= 0) break;
-    const left = q3(Math.min(b.qty, toPlace));
+    const left = q3(Math.min(Math.max(b.qty - (held?.get(b.billId) ?? 0), 0), toPlace));
     if (left > 0) lots.push({ billId: b.billId, billNo: b.billNo, date: b.date, left, cost: b.cost });
     toPlace = q3(toPlace - left);
   }
   if (toPlace > 0) lots.push({ billId: null, billNo: null, date: null, left: toPlace, cost: olderCost });
   return lots.reverse();
+}
+
+/** Pieces one saved sale took from one bill. */
+export interface Taken {
+  invoiceId: number;
+  billId: number;
+  date: string;
+  qty: number;
+}
+
+/**
+ * Pieces of each bill that saved sales still hold, by bill id. Pieces that came back on a
+ * return (`returned`, by invoice id) are given back from that sale's newest bill first.
+ */
+export function heldBySales(taken: Taken[], returned: Map<number, number> = new Map()): Map<number, number> {
+  const held = new Map<number, number>();
+  const bySale = new Map<number, Taken[]>();
+  for (const t of taken) bySale.set(t.invoiceId, [...(bySale.get(t.invoiceId) ?? []), t]);
+  for (const [invoiceId, list] of bySale) {
+    let back = q3(returned.get(invoiceId) ?? 0);
+    const newestFirstTaken = [...list].sort((a, b) => (a.date === b.date ? b.billId - a.billId : a.date < b.date ? 1 : -1));
+    for (const t of newestFirstTaken) {
+      const giveBack = q3(Math.min(back, t.qty));
+      back = q3(back - giveBack);
+      const keep = q3(t.qty - giveBack);
+      if (keep > 0) held.set(t.billId, q3((held.get(t.billId) ?? 0) + keep));
+    }
+  }
+  return held;
 }
 
 /** The cost of the newest bill, for pieces sold beyond the stock. */

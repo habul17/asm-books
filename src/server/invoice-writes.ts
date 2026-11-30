@@ -297,12 +297,12 @@ async function closeInvoicedDoc(tx: Tx, docId: number, invoiceId: number) {
 async function withFifoCosts<L extends { lineNo: number; productId: number | null; qty: number; cost: number | null }>(
   tx: Tx,
   lines: L[],
-  addBack?: Map<number, number>,
+  editing?: { id: number; addBack: Map<number, number> },
 ) {
   const stock = await loadStockLots(
     tx,
     lines.flatMap((l) => (l.productId == null ? [] : [l.productId])),
-    { addBack, lock: true },
+    { addBack: editing?.addBack, editing: editing?.id, lock: true },
   );
   const batches = allocateSale(stock, lines);
   const costOf = new Map(batches.map((b) => [b.lineNo, b.cost]));
@@ -392,7 +392,7 @@ export async function updateInvoice(
     for (const p of new Set([...before.keys(), ...after.keys()])) diff.set(p, (before.get(p) ?? 0) - (after.get(p) ?? 0));
     if (!allowShortStock) await assertStockAvailable(tx, diff);
     // The pieces this invoice took go back first, then the rows take again, oldest first.
-    const { lines, batches } = await withFifoCosts(tx, prepared, before);
+    const { lines, batches } = await withFifoCosts(tx, prepared, { id, addBack: before });
     await tx.update(invoices).set(header).where(eq(invoices.id, id));
     await tx.delete(invoiceLines).where(eq(invoiceLines.invoiceId, id));
     await tx.insert(invoiceLines).values(lines.map((l) => ({ ...l, invoiceId: id })));

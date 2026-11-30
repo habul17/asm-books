@@ -1,6 +1,17 @@
 import { describe, expect, it } from "vitest";
 
-import { lotsOnHand, lotsValue, newestCost, priceSteps, rateForQty, takeOldestFirst, totalCost, unitCost, type Batch } from "./fifo";
+import {
+  heldBySales,
+  lotsOnHand,
+  lotsValue,
+  newestCost,
+  priceSteps,
+  rateForQty,
+  takeOldestFirst,
+  totalCost,
+  unitCost,
+  type Batch,
+} from "./fifo";
 
 // The owner's example: Monday 5 at ₹5, Tuesday 5 at ₹10.
 const mon: Batch = { billId: 1, billNo: "A1", date: "2026-11-10", qty: 5, cost: 5 };
@@ -27,6 +38,62 @@ describe("lotsOnHand", () => {
     const a = { ...mon, billId: 3, date: "2026-11-12" };
     const b = { ...tue, billId: 4, date: "2026-11-12" };
     expect(lotsOnHand([b, a], 10, null).map((l) => l.billId)).toEqual([3, 4]);
+  });
+});
+
+describe("changing an older invoice", () => {
+  // Bill A: 43 pieces, of which other sales hold 38. Bill B: 48, of which a later invoice holds 4.
+  // The invoice being changed held 50, and nothing else is on the shelf.
+  const a: Batch = { billId: 1, billNo: "A", date: "2026-10-29", qty: 43, cost: 394 };
+  const b: Batch = { billId: 2, billNo: "B", date: "2026-11-20", qty: 48, cost: 394 };
+  const held = new Map([
+    [1, 38],
+    [2, 4],
+  ]);
+
+  it("puts its pieces back only where other sales left room, the rest as older stock", () => {
+    expect(lotsOnHand([a, b], 50, 394, held).map((l) => [l.billNo, l.left])).toEqual([
+      [null, 1],
+      ["A", 5],
+      ["B", 44],
+    ]);
+  });
+
+  it("never lets two sales take more from a bill than it had", () => {
+    const first = takeOldestFirst(lotsOnHand([a, b], 50, 394, held), 44, 394).portions;
+    const fromB = first.filter((p) => p.billId === 2).reduce((s, p) => s + p.qty, 0);
+    // The later invoice then grows from 4 to 10 pieces: 6 left on the shelf plus its own 4.
+    const later = takeOldestFirst(lotsOnHand([a, b], 10, 394, new Map([[1, 43], [2, fromB]])), 10, 394).portions;
+    const laterFromB = later.filter((p) => p.billId === 2).reduce((s, p) => s + p.qty, 0);
+    expect(fromB + laterFromB).toBeLessThanOrEqual(48);
+  });
+
+  it("is the same as before when nothing is held", () => {
+    expect(lotsOnHand([a, b], 50, 394, new Map())).toEqual(lotsOnHand([a, b], 50, 394));
+  });
+});
+
+describe("heldBySales", () => {
+  it("adds up what each sale took from each bill", () => {
+    const taken = [
+      { invoiceId: 7, billId: 1, date: "2026-10-29", qty: 5 },
+      { invoiceId: 8, billId: 1, date: "2026-10-29", qty: 3 },
+      { invoiceId: 8, billId: 2, date: "2026-11-20", qty: 4 },
+    ];
+    expect(heldBySales(taken)).toEqual(
+      new Map([
+        [1, 8],
+        [2, 4],
+      ]),
+    );
+  });
+
+  it("gives returned pieces back from the sale's newest bill first", () => {
+    const taken = [
+      { invoiceId: 8, billId: 1, date: "2026-10-29", qty: 3 },
+      { invoiceId: 8, billId: 2, date: "2026-11-20", qty: 4 },
+    ];
+    expect(heldBySales(taken, new Map([[8, 5]]))).toEqual(new Map([[1, 2]]));
   });
 });
 
