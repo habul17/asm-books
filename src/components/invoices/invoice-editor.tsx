@@ -25,6 +25,9 @@ import { rateForQty, type PriceStep } from "@/lib/stock/fifo";
 import type { OrderScanResult } from "@/server/bill-scan/order";
 import type { EditorOptions, PickedCustomer, PickedItem } from "@/server/invoices";
 
+import { insertByPartNo, sortByPartNo } from "@/lib/invoices/line-order";
+import { cn } from "@/lib/utils";
+
 import { CustomerPicker } from "./customer-picker";
 import { ItemPicker } from "./item-picker";
 
@@ -187,7 +190,15 @@ export function InvoiceEditor({
   })();
   const [notes, setNotes] = useState(initial.notes);
   const [extra, setExtra] = useState(initial.extra);
-  const [lines, setLines] = useState(initial.lines);
+  // Items are kept in part-number order; an older document opened here is put in order too.
+  const [lines, setLines] = useState(() => sortByPartNo(initial.lines));
+  // The row just added, shown briefly so it can be found when it lands mid-list.
+  const [justAdded, setJustAdded] = useState<string | null>(null);
+  useEffect(() => {
+    if (!justAdded) return;
+    const t = setTimeout(() => setJustAdded(null), 1600);
+    return () => clearTimeout(t);
+  }, [justAdded]);
   const [error, setError] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saving, startSaving] = useTransition();
@@ -255,7 +266,9 @@ export function InvoiceEditor({
         const qty = (num(same.qty) ?? 0) + 1;
         return withFifoRates(ls.map((l) => (l.key === same.key ? { ...l, qty: formatQty(qty) } : l)));
       }
-      return withFifoRates([...ls, lineFromItem(item)]);
+      const line = lineFromItem(item);
+      setJustAdded(line.key);
+      return withFifoRates(insertByPartNo(ls, line));
     });
   };
 
@@ -350,7 +363,7 @@ export function InvoiceEditor({
         const same = next.find((l) => l.productId === row.item.id);
         next = same
           ? next.map((l) => (l.key === same.key ? { ...l, qty: formatQty((num(l.qty) ?? 0) + row.qty) } : l))
-          : [...next, { ...lineFromItem(row.item), qty: formatQty(row.qty) }];
+          : insertByPartNo(next, { ...lineFromItem(row.item), qty: formatQty(row.qty) });
       }
       return withFifoRates(next);
     });
@@ -784,7 +797,10 @@ export function InvoiceEditor({
                 return (
                   <li
                     key={l.key}
-                    className="grid grid-cols-4 items-end gap-2 border-b py-3 last:border-b-0 md:grid-cols-[minmax(0,1fr)_5rem_6.5rem_4.5rem_5.5rem_7rem_2.25rem] md:items-center md:py-2"
+                    className={cn(
+                      "grid grid-cols-4 items-end gap-2 border-b py-3 transition-colors duration-700 last:border-b-0 md:grid-cols-[minmax(0,1fr)_5rem_6.5rem_4.5rem_5.5rem_7rem_2.25rem] md:items-center md:py-2",
+                      l.key === justAdded && "rounded-xl bg-primary/10",
+                    )}
                   >
                     <div className="col-span-3 flex min-w-0 items-start gap-2 md:col-span-1">
                       {l.productId != null && <PartPhoto photo={l.photo} />}

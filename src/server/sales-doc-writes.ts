@@ -9,6 +9,7 @@ import { round2 } from "@/lib/pricing";
 import { closesSource, SALES_DOC_KIND, type SalesDocKind } from "@/lib/sales-docs/kinds";
 import type { SalesDocInput } from "@/lib/sales-docs/validation";
 import type { Transport } from "@/lib/transport";
+import { sortByPartNo } from "@/lib/invoices/line-order";
 import { loadBusiness } from "@/server/settings";
 
 import {
@@ -45,7 +46,7 @@ async function prepare(tx: Tx, kind: SalesDocKind, input: SalesDocInput, existin
   await assertPriceList(tx, input.priceListId, existing?.priceListId);
   const byId = await loadSaleProducts(tx, input.lines);
 
-  const lines = input.lines.map((l, i) => {
+  const checked = input.lines.map((l, i) => {
     const p = l.productId != null ? byId.get(l.productId) : undefined;
     if (l.productId != null && !p) throw new InvoiceInputError(`Item ${i + 1}: this part no longer exists.`);
     const qty = Math.round(l.qty * 1000) / 1000;
@@ -63,6 +64,8 @@ async function prepare(tx: Tx, kind: SalesDocKind, input: SalesDocInput, existin
       gstRate: l.gstRate,
     };
   });
+  // Saved in part-number order, numbered again from 1.
+  const lines = sortByPartNo(checked).map((l, i) => ({ ...l, lineNo: i + 1 }));
 
   const { lines: calculated, totals } = calcInvoice(lines, taxType);
   const header = {

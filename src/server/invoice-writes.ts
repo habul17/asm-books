@@ -19,6 +19,7 @@ import { calcInvoice, financialYear, invoiceNumber, taxTypeFor } from "@/lib/inv
 import { canChangeToday, staffEditLimit } from "@/lib/edit-window";
 import type { InvoiceInput } from "@/lib/invoices/validation";
 import { round2 } from "@/lib/pricing";
+import { sortByPartNo } from "@/lib/invoices/line-order";
 import { loadCustomFields } from "@/server/custom-fields";
 import { recordRecurringInvoice } from "@/server/recurring-writes";
 import { allocateSale, loadStockLots, saveSaleBatches } from "@/server/fifo";
@@ -139,7 +140,7 @@ async function prepare(tx: Tx, input: InvoiceInput, existing: ExistingInvoice | 
   await assertPriceList(tx, input.priceListId, existing?.priceListId);
   const byId = await loadSaleProducts(tx, input.lines);
 
-  const lines = input.lines.map((l, i) => {
+  const checked = input.lines.map((l, i) => {
     const p = l.productId != null ? byId.get(l.productId) : undefined;
     if (l.productId != null && !p) throw new InvoiceInputError(`Item ${i + 1}: this part no longer exists.`);
     const qty = Math.round(l.qty * 1000) / 1000;
@@ -162,6 +163,8 @@ async function prepare(tx: Tx, input: InvoiceInput, existing: ExistingInvoice | 
       listRate: l.productId == null ? null : (l.listRate ?? old?.listRate ?? null),
     };
   });
+  // Saved in part-number order, numbered again from 1.
+  const lines = sortByPartNo(checked).map((l, i) => ({ ...l, lineNo: i + 1 }));
 
   // Custom fields: only fields that exist are saved; switched-off ones keep what they had.
   const extra = parseExtra(await loadCustomFields("invoice", tx), (fieldId) => input.extra[String(fieldId)], existing?.extra);
