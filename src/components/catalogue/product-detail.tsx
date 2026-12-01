@@ -112,7 +112,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
               <TableHeader>
                 <TableRow>
                   <TableHead>Bill</TableHead>
-                  <TableHead>Date</TableHead>
+                  <TableHead className="max-sm:hidden">Date</TableHead>
                   <TableHead className="text-right">Left</TableHead>
                   <TableHead className="text-right">Bought at</TableHead>
                 </TableRow>
@@ -120,17 +120,20 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
               <TableBody>
                 {p.lots.map((l, i) => (
                   <TableRow key={`${l.billId ?? "older"}-${i}`}>
-                    <TableCell>
-                      {l.billId != null ? (
-                        <Link href={`/bills/${l.billId}`} className="font-mono underline-offset-4 hover:underline">
-                          {l.billNo}
-                        </Link>
-                      ) : (
-                        <span className="text-muted-foreground">Older stock</span>
-                      )}
-                      {i === 0 && <Badge variant="secondary" className="ml-2">sells next</Badge>}
+                    <TableCell className="whitespace-normal">
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {l.billId != null ? (
+                          <Link href={`/bills/${l.billId}`} className="font-mono break-all underline-offset-4 hover:underline">
+                            {l.billNo}
+                          </Link>
+                        ) : (
+                          <span className="text-muted-foreground">Older stock</span>
+                        )}
+                        {i === 0 && <Badge variant="secondary">sells next</Badge>}
+                      </span>
+                      {l.date && <span className="block text-xs text-muted-foreground sm:hidden">{formatDate(l.date)}</span>}
                     </TableCell>
-                    <TableCell>{l.date ? formatDate(l.date) : "—"}</TableCell>
+                    <TableCell className="max-sm:hidden">{l.date ? formatDate(l.date) : "—"}</TableCell>
                     <TableCell className="text-right tabular-nums">
                       {formatQty(l.left)} {p.unit}
                     </TableCell>
@@ -192,7 +195,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
               <TableRow>
                 <TableHead>Date</TableHead>
                 <TableHead className="text-right">Price</TableHead>
-                <TableHead>Supplier / Bill</TableHead>
+                <TableHead className="max-sm:hidden">Supplier / Bill</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -203,19 +206,24 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
                   </TableCell>
                 </TableRow>
               ) : (
-                p.history.map((h) => (
-                  <TableRow key={h.id}>
-                    <TableCell>{formatDate(h.date)}</TableCell>
-                    <TableCell className="text-right tabular-nums" title={`₹${h.price}`}>
-                      {formatMoney(h.price)}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {[h.supplier, h.billRef].filter(Boolean).join(" · ") ||
-                        (h.source === "manual" ? "Typed in" : h.source?.replace(/^excel:/, "Imported from ")) ||
-                        "—"}
-                    </TableCell>
-                  </TableRow>
-                ))
+                p.history.map((h) => {
+                  const from =
+                    [h.supplier, h.billRef].filter(Boolean).join(" · ") ||
+                    (h.source === "manual" ? "Typed in" : h.source?.replace(/^excel:/, "Imported from ")) ||
+                    "—";
+                  return (
+                    <TableRow key={h.id}>
+                      <TableCell className="max-sm:whitespace-normal">
+                        {formatDate(h.date)}
+                        <span className="block text-xs break-words text-muted-foreground sm:hidden">{from}</span>
+                      </TableCell>
+                      <TableCell className="text-right align-top tabular-nums sm:align-middle" title={`₹${h.price}`}>
+                        {formatMoney(h.price)}
+                      </TableCell>
+                      <TableCell className="text-muted-foreground max-sm:hidden">{from}</TableCell>
+                    </TableRow>
+                  );
+                })
               )}
             </TableBody>
           </Table>
