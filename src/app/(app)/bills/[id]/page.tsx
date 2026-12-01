@@ -8,12 +8,14 @@ import { deleteBillAction } from "@/app/(app)/bills/actions";
 import { CancelBillForm } from "@/components/bills/cancel-bill-form";
 import { DocumentAttachments } from "@/components/documents/document-attachments";
 import { DeleteButton } from "@/components/forms/delete-button";
+import { SharePdfButton } from "@/components/invoices/invoice-actions";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { VendorBalance } from "@/components/vendors/vendor-balance";
 import { formatDate, formatMoney, formatQty } from "@/lib/format";
 import { getBill } from "@/server/bills";
+import { searchDocuments } from "@/server/documents";
 import { OwnerOnlyBlock } from "@/components/layout/owner-gate";
 
 export const metadata: Metadata = { title: "Bill" };
@@ -36,7 +38,7 @@ async function Bill({
 }) {
   const id = Number((await params).id);
   if (!Number.isSafeInteger(id) || id <= 0) notFound();
-  const b = await getBill(id);
+  const [b, attached] = await Promise.all([getBill(id), searchDocuments({ query: "", folder: "all", billId: id }, 1)]);
   if (!b) notFound();
   const final = b.status === "final";
   const inter = b.taxType === "inter";
@@ -54,6 +56,9 @@ async function Bill({
           Bill <span className="font-mono">{b.billNo}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
+        {attached.count > 0 && (
+          <SharePdfButton href={`/bills/${b.id}/pdf`} number={`${b.vendorName} bill ${b.billNo}`} title={`${b.vendorName} bill ${b.billNo}`} />
+        )}
         {final && (
           <Link href={`/bills/${b.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>
             <PencilIcon /> Edit

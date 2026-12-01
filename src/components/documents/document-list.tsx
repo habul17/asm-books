@@ -1,6 +1,7 @@
-import { FileTextIcon, ImageIcon, LockIcon } from "lucide-react";
+import { ExternalLinkIcon, FileTextIcon, ImageIcon, LockIcon } from "lucide-react";
 import Link from "next/link";
 
+import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { DOCUMENT_FOLDERS, formatBytes, isDocumentFolder } from "@/lib/documents/documents";
 import { formatDate } from "@/lib/format";
@@ -10,16 +11,17 @@ const folderName = (key: string) => (isDocumentFolder(key) ? DOCUMENT_FOLDERS[ke
 /** The day a document was added, as a date in India. */
 const addedOn = (at: Date) => at.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 
-export function DocumentRows({ items }: { items: DocumentListItem[] }) {
+/** `open`: each row also gets an Open button that shows the file itself straight away. */
+export function DocumentRows({ items, open = false }: { items: DocumentListItem[]; open?: boolean }) {
   return (
     <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
       {items.map((d) => {
         const Icon = d.mimeType === "application/pdf" ? FileTextIcon : ImageIcon;
         return (
-          <li key={d.id}>
+          <li key={d.id} className="flex items-center">
             <Link
               href={`/documents/${d.id}`}
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]"
+              className="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]"
             >
               <Icon className="row-span-2 size-5 text-muted-foreground" aria-hidden />
               <span className="flex min-w-0 items-center gap-1.5 font-medium">
@@ -39,6 +41,17 @@ export function DocumentRows({ items }: { items: DocumentListItem[] }) {
               </span>
               <span className="text-right text-xs text-muted-foreground">{d.uploadedByName}</span>
             </Link>
+            {open && (
+              <a
+                href={`/documents/${d.id}/file`}
+                target="_blank"
+                rel="noreferrer"
+                className={buttonVariants({ variant: "outline", size: "sm", className: "mr-3 shrink-0" })}
+              >
+                <ExternalLinkIcon /> Open
+                <span className="sr-only"> {d.title}</span>
+              </a>
+            )}
           </li>
         );
       })}

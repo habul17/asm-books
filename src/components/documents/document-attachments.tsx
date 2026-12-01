@@ -12,7 +12,7 @@ type Link = NonNullable<DocumentLink>;
 
 async function Attached({ link }: { link: Link }) {
   const { items } = await searchDocuments({ query: "", folder: "all", ...link }, 50);
-  return items.length > 0 ? <DocumentRows items={items} /> : null;
+  return items.length > 0 ? <DocumentRows items={items} open /> : null;
 }
 
 /** The scanned papers attached to a record (bill, expense, payment, return), with a button to add more. */
