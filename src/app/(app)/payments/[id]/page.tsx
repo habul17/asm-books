@@ -7,7 +7,7 @@ import { Suspense } from "react";
 import { deletePaymentAction } from "@/app/(app)/payments/actions";
 import { Balance } from "@/components/customers/balance";
 import { DeleteButton } from "@/components/forms/delete-button";
-import { PrintButton } from "@/components/invoices/invoice-actions";
+import { PrintButton, SharePdfButton } from "@/components/invoices/invoice-actions";
 import { CancelPaymentForm } from "@/components/payments/cancel-payment-form";
 import { PaymentReceipt } from "@/components/payments/payment-receipt";
 import { Badge } from "@/components/ui/badge";
@@ -35,6 +35,7 @@ async function Payment({ params }: { params: PageProps<"/payments/[id]">["params
           <span className="font-mono">{payment.number}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
+        <SharePdfButton href={`/payments/${payment.id}/pdf`} number={payment.number} title={`Payment receipt ${payment.number}`} />
         <PrintButton />
         {final && payment.canChange && (
           <Link href={`/payments/${payment.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>

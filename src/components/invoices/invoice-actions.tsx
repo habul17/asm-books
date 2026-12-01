@@ -18,17 +18,18 @@ export function PrintButton() {
 type ShareState = "idle" | "making" | "ready" | "error";
 
 /**
- * Makes a real PDF of the invoice on the server and opens the phone's share
- * sheet (WhatsApp and the rest). Where files cannot be shared, it downloads.
+ * Makes a real PDF of a document on the server (`href`, e.g. "/invoices/12/pdf") and
+ * opens the phone's share sheet (WhatsApp and the rest). Where files cannot be shared,
+ * it downloads. `title` names it in the share sheet, e.g. "Quote QT/26-27/0004".
  */
-export function SharePdfButton({ id, number }: { id: number; number: string }) {
+export function SharePdfButton({ href, number, title }: { href: string; number: string; title: string }) {
   const [state, setState] = useState<ShareState>("idle");
   const [file, setFile] = useState<File | null>(null);
 
   const share = async (pdf: File) => {
     if (navigator.canShare?.({ files: [pdf] })) {
       try {
-        await navigator.share({ files: [pdf], title: `Invoice ${number}` });
+        await navigator.share({ files: [pdf], title });
         setState("idle");
       } catch (error) {
         const name = error instanceof DOMException ? error.name : "";
@@ -51,7 +52,7 @@ export function SharePdfButton({ id, number }: { id: number; number: string }) {
     if (state === "ready" && file) return share(file);
     setState("making");
     try {
-      const response = await fetch(`/invoices/${id}/pdf`, { cache: "no-store" });
+      const response = await fetch(href, { cache: "no-store" });
       if (!response.ok) throw new Error("PDF failed");
       const name = `${number.replace(/[^A-Za-z0-9_-]+/g, "-")}.pdf`;
       const pdf = new File([await response.blob()], name, { type: "application/pdf" });

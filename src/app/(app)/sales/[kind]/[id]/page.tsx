@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { PrintButton } from "@/components/invoices/invoice-actions";
+import { PrintButton, SharePdfButton } from "@/components/invoices/invoice-actions";
 import { InvoiceDocument } from "@/components/invoices/invoice-document";
 import { SalesDocStatusBadge } from "@/components/sales-docs/sales-doc-list";
 import { deleteSalesDocAction } from "@/app/(app)/sales/actions";
@@ -53,6 +53,7 @@ async function Doc({ params }: { params: Props["params"] }) {
           <span className="font-mono">{doc.number}</span>
           <SalesDocStatusBadge status={doc.status} />
         </h1>
+        <SharePdfButton href={`${salesDocHref(kind, doc.id)}/pdf`} number={doc.number} title={`${info.title} ${doc.number}`} />
         <PrintButton />
         {open && (
           <Link href={`${salesDocHref(kind, doc.id)}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>

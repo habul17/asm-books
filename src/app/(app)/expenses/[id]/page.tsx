@@ -10,7 +10,7 @@ import { DocumentAttachments } from "@/components/documents/document-attachments
 import { CancelExpenseForm } from "@/components/expenses/cancel-expense-form";
 import { ExpenseVoucher } from "@/components/expenses/expense-voucher";
 import { DeleteButton } from "@/components/forms/delete-button";
-import { PrintButton } from "@/components/invoices/invoice-actions";
+import { PrintButton, SharePdfButton } from "@/components/invoices/invoice-actions";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -34,6 +34,7 @@ async function Expense({ params }: { params: PageProps<"/expenses/[id]">["params
           <span className="font-mono">{expense.number}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
+        <SharePdfButton href={`/expenses/${expense.id}/pdf`} number={expense.number} title={`Expense ${expense.number}`} />
         <PrintButton />
         {final && (
           <Link href={`/expenses/${expense.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>

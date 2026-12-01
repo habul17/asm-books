@@ -8,7 +8,7 @@ import { deleteCreditNoteAction } from "@/app/(app)/credit-notes/actions";
 import { Balance } from "@/components/customers/balance";
 import { CancelCreditNoteForm } from "@/components/credit-notes/cancel-credit-note-form";
 import { DeleteButton } from "@/components/forms/delete-button";
-import { PrintButton } from "@/components/invoices/invoice-actions";
+import { PrintButton, SharePdfButton } from "@/components/invoices/invoice-actions";
 import { InvoiceDocument } from "@/components/invoices/invoice-document";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -34,6 +34,7 @@ async function CreditNote({ params }: { params: PageProps<"/credit-notes/[id]">[
           <span className="font-mono">{note.number}</span>
           {!final && <Badge variant="destructive">{note.deletedAt ? "deleted" : "cancelled"}</Badge>}
         </h1>
+        <SharePdfButton href={`/credit-notes/${note.id}/pdf`} number={note.number} title={`Credit note ${note.number}`} />
         <PrintButton />
       </div>
 

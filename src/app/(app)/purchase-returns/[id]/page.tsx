@@ -7,7 +7,7 @@ import { cn } from "cn";
 
 import { deletePurchaseReturnAction } from "@/app/(app)/purchase-returns/actions";
 import { DeleteButton } from "@/components/forms/delete-button";
-import { PrintButton } from "@/components/invoices/invoice-actions";
+import { PrintButton, SharePdfButton } from "@/components/invoices/invoice-actions";
 import { InvoiceDocument } from "@/components/invoices/invoice-document";
 import { OwnerOnlyBlock } from "@/components/layout/owner-gate";
 import { CancelPurchaseReturnForm } from "@/components/purchase-returns/cancel-purchase-return-form";
@@ -35,6 +35,7 @@ async function PurchaseReturn({ params }: { params: PageProps<"/purchase-returns
           <span className="font-mono">{pr.number}</span>
           {!final && <Badge variant="destructive">{pr.deletedAt ? "deleted" : "cancelled"}</Badge>}
         </h1>
+        <SharePdfButton href={`/purchase-returns/${pr.id}/pdf`} number={pr.number} title={`Purchase return ${pr.number}`} />
         <PrintButton />
         <Link href="/purchase-returns/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
           <PlusIcon /> Another return

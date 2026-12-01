@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 import { deleteVendorPaymentAction } from "@/app/(app)/payments-made/actions";
 import { DeleteButton } from "@/components/forms/delete-button";
-import { PrintButton } from "@/components/invoices/invoice-actions";
+import { PrintButton, SharePdfButton } from "@/components/invoices/invoice-actions";
 import { CancelVendorPaymentForm } from "@/components/payments-made/cancel-vendor-payment-form";
 import { PaymentVoucher } from "@/components/payments-made/payment-voucher";
 import { Badge } from "@/components/ui/badge";
@@ -34,6 +34,7 @@ async function Payment({ params }: { params: PageProps<"/payments-made/[id]">["p
           <span className="font-mono">{payment.number}</span>
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
+        <SharePdfButton href={`/payments-made/${payment.id}/pdf`} number={payment.number} title={`Payment ${payment.number}`} />
         <PrintButton />
         {final && (
           <Link href={`/payments-made/${payment.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>

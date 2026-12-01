@@ -46,7 +46,7 @@ async function Invoice({ params }: { params: PageProps<"/invoices/[id]">["params
             <HandCoinsIcon /> Receive payment
           </Link>
         )}
-        <SharePdfButton id={inv.id} number={inv.number} />
+        <SharePdfButton href={`/invoices/${inv.id}/pdf`} number={inv.number} title={`Invoice ${inv.number}`} />
         <PrintButton />
         {final && inv.canChange && (
           <Link href={`/invoices/${inv.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>

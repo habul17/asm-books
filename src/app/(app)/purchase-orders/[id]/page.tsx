@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { PrintButton } from "@/components/invoices/invoice-actions";
+import { PrintButton, SharePdfButton } from "@/components/invoices/invoice-actions";
 import { DocumentAttachments } from "@/components/documents/document-attachments";
 import { InvoiceDocument } from "@/components/invoices/invoice-document";
 import { PurchaseOrderStatusBadge } from "@/components/purchase-orders/purchase-order-list";
@@ -34,6 +34,7 @@ async function Order({ params }: { params: PageProps<"/purchase-orders/[id]">["p
           <span className="font-mono">{order.number}</span>
           <PurchaseOrderStatusBadge status={order.status} />
         </h1>
+        <SharePdfButton href={`/purchase-orders/${order.id}/pdf`} number={order.number} title={`Purchase order ${order.number}`} />
         <PrintButton />
         {open && (
           <Link href={`/purchase-orders/${order.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>
