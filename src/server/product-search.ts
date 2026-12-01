@@ -31,6 +31,14 @@ export const purchasePriceAt = (offset: 0 | 1) =>
     LIMIT 1 OFFSET ${sql.raw(String(offset))}
   )`.mapWith(Number);
 
+/** The newest rate on the supplier's price list (the imported Excel) for the product in the outer query. */
+export const referencePrice = sql<number | null>`(
+  SELECT ${col(purchasePrices.price)} FROM ${purchasePrices}
+  WHERE ${col(purchasePrices.productId)} = ${col(products.id)} AND NOT ${realPurchasePrice}
+  ORDER BY ${col(purchasePrices.date)} DESC, ${col(purchasePrices.id)} DESC
+  LIMIT 1
+)`.mapWith(Number);
+
 /**
  * Search rules shared by every product list in the app.
  *

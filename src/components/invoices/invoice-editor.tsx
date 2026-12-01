@@ -57,6 +57,8 @@ export interface EditorLine {
   buyRate?: number | null;
   /** Owner only: the highest price paid for this part on any purchase bill. */
   highestBuy?: number | null;
+  /** Quotes: the list rate is worked out from the supplier's price list, as the part was never bought. */
+  estimated?: boolean;
 }
 
 export interface EditorInitial {
@@ -123,6 +125,7 @@ export function lineFromItem(item: PickedItem): EditorLine {
     listRate: item.price,
     buyRate: item.newestCost ?? null,
     highestBuy: item.highestCost ?? null,
+    estimated: item.estimated === true,
   };
 }
 
@@ -161,6 +164,8 @@ export function InvoiceEditor({
 }) {
   const doc = kind === "invoice" ? null : SALES_DOC_KIND[kind];
   const noun = doc?.noun ?? "invoice";
+  // Quotes only: a part never bought gets a rough price from the supplier's price list.
+  const estimate = kind === "quote";
   const [date, setDate] = useState(initial.date);
   const [secondDate, setSecondDate] = useState(initial.secondDate ?? "");
   const [reason, setReason] = useState(initial.reason ?? "");
@@ -289,7 +294,7 @@ export function InvoiceEditor({
     if (!ids.length) return;
     setRepricing(true);
     try {
-      const items = new Map((await repriceItems(ids, listId, markupPct)).map((p) => [p.id, p]));
+      const items = new Map((await repriceItems(ids, listId, markupPct, estimate)).map((p) => [p.id, p]));
       setLines((ls) =>
         withFifoRates(
           ls.map((l) => {
@@ -306,6 +311,7 @@ export function InvoiceEditor({
               steps: item.steps,
               buyRate: item.newestCost ?? null,
               highestBuy: item.highestCost ?? null,
+              estimated: item.estimated === true,
             };
           }),
         ),
@@ -420,7 +426,7 @@ export function InvoiceEditor({
           noun="order"
           say="the customer, then each part and how many"
           help={`Take a photo of the customer\u2019s order chit or WhatsApp list. The parts and quantities are added to this ${noun} for you to check.`}
-          action={scanOrderAction.bind(null, priceListId, isWalkIn ? null : (customer?.id ?? null))}
+          action={scanOrderAction.bind(null, priceListId, isWalkIn ? null : (customer?.id ?? null), estimate)}
           onScan={addScannedOrder}
           adds
         />
@@ -747,7 +753,7 @@ export function InvoiceEditor({
 
       <Card>
         <CardContent className="flex flex-col gap-3">
-          <ItemPicker priceListId={priceListId} onPick={addItem} inputRef={itemSearchRef} />
+          <ItemPicker priceListId={priceListId} estimate={estimate} onPick={addItem} inputRef={itemSearchRef} />
 
           <div className="hidden border-b pb-2 text-xs font-medium text-muted-foreground md:grid md:grid-cols-[minmax(0,1fr)_5rem_6.5rem_4.5rem_5.5rem_7rem_2.25rem] md:gap-2">
             <span>Item</span>
@@ -802,6 +808,12 @@ export function InvoiceEditor({
                         {l.highestBuy != null && <> · <span className="whitespace-nowrap">highest {formatMoney(l.highestBuy)}</span></>}
                         {l.listRate != null && num(l.rate) !== l.listRate && (
                           <> · {nonGst ? "markup" : "list"} price {formatMoney(l.listRate)}</>
+                        )}
+                        {l.estimated && l.listRate != null && (
+                          <span className="text-amber-700 dark:text-amber-400">
+                            {" "}
+                            · rough price: not bought yet, from the supplier&rsquo;s price list
+                          </span>
                         )}
                       </span>
                       </div>

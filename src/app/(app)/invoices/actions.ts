@@ -82,17 +82,18 @@ export async function findCustomers(query: unknown) {
   return pickCustomers(typeof query === "string" ? query : "");
 }
 
-export async function findItems(query: unknown, priceListId: unknown) {
+/** `estimate` (quotes only): price parts never bought from the supplier's price list. */
+export async function findItems(query: unknown, priceListId: unknown, estimate: unknown = false) {
   const list = listIdSchema.safeParse(priceListId);
-  return pickItems(typeof query === "string" ? query : "", list.success ? list.data : null);
+  return pickItems(typeof query === "string" ? query : "", list.success ? list.data : null, estimate === true);
 }
 
-export async function repriceItems(productIds: unknown, priceListId: unknown, markupPct: unknown = null) {
+export async function repriceItems(productIds: unknown, priceListId: unknown, markupPct: unknown = null, estimate: unknown = false) {
   const ids = z.array(idSchema).max(300).safeParse(productIds);
   const list = listIdSchema.safeParse(priceListId);
   const markup = z.number().min(0).max(1000).nullable().safeParse(markupPct);
   if (!ids.success || !list.success || !markup.success) return [];
-  return priceItems(ids.data, list.data, markup.data);
+  return priceItems(ids.data, list.data, markup.data, estimate === true);
 }
 
 /**
@@ -102,6 +103,7 @@ export async function repriceItems(productIds: unknown, priceListId: unknown, ma
 export async function scanOrderAction(
   priceListId: unknown,
   chosenCustomerId: unknown,
+  estimate: unknown,
   formData: FormData,
 ): Promise<ScanAnswer<OrderScanResult>> {
   const user = await requireUser();
@@ -111,7 +113,12 @@ export async function scanOrderAction(
   return scanUpload(
     formData,
     "order",
-    (file) => scanOrder(file, { listId: list.success ? list.data : null, chosenCustomerId: chosen.success ? chosen.data : null }),
+    (file) =>
+      scanOrder(file, {
+        listId: list.success ? list.data : null,
+        chosenCustomerId: chosen.success ? chosen.data : null,
+        estimate: estimate === true,
+      }),
     { user, folder: "orders", title: "Customer order chit" },
   );
 }

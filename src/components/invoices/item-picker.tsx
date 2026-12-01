@@ -18,6 +18,8 @@ interface PickerItem {
   description: string;
   stockQty: number;
   price?: number | null;
+  /** The price is a rough one from the supplier's price list (quotes only). */
+  estimated?: true;
   /** Photo id; the picker shows a photo column only when its search returns this. */
   photo?: string | null;
 }
@@ -28,11 +30,14 @@ interface PickerItem {
  */
 export function ItemPicker<T extends PickerItem = PickedItem>({
   priceListId = null,
+  estimate = false,
   search,
   onPick,
   inputRef,
 }: {
   priceListId?: number | null;
+  /** Quotes only: price parts never bought from the supplier's price list. */
+  estimate?: boolean;
   search?: (query: string) => Promise<T[]>;
   onPick: (item: T) => void;
   inputRef: RefObject<HTMLInputElement | null>;
@@ -41,7 +46,7 @@ export function ItemPicker<T extends PickerItem = PickedItem>({
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const listId = useId();
-  const { results, loading } = useLookup<T>(query, search ?? ((q) => findItems(q, priceListId) as unknown as Promise<T[]>));
+  const { results, loading } = useLookup<T>(query, search ?? ((q) => findItems(q, priceListId, estimate) as unknown as Promise<T[]>));
   const shown = open && query.trim() !== "";
 
   const pick = (item: T | undefined) => {
@@ -115,8 +120,11 @@ export function ItemPicker<T extends PickerItem = PickedItem>({
                   stock {formatQty(item.stockQty)}
                 </span>
                 {"price" in item && (
-                  <span className="w-20 shrink-0 text-right tabular-nums">
-                    {item.price != null ? formatMoney(item.price) : "—"}
+                  <span
+                    className="w-20 shrink-0 text-right tabular-nums"
+                    title={item.estimated ? "Rough price: not bought yet, from the supplier's price list" : undefined}
+                  >
+                    {item.price != null ? `${item.estimated ? "≈ " : ""}${formatMoney(item.price)}` : "—"}
                   </span>
                 )}
               </li>

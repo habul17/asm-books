@@ -28,7 +28,7 @@ import { loadBusiness } from "@/server/settings";
 import { loadCustomFields } from "./custom-fields";
 import { billScanReady } from "./bill-scan";
 import { customerBalance } from "./customers";
-import { highestPurchasePrice, productSearch, purchasePriceAt } from "./product-search";
+import { highestPurchasePrice, productSearch, purchasePriceAt, referencePrice } from "./product-search";
 import { canChangeToday } from "@/lib/edit-window";
 
 export const INVOICE_LIMIT = 100;
@@ -288,6 +288,7 @@ const itemColumns = (listId: number) => ({
   purchase: purchasePriceAt(0),
   previousPurchase: purchasePriceAt(1),
   highestPurchase: highestPurchasePrice,
+  reference: referencePrice,
   manualPrice: sql<number | null>`(
     SELECT ${col(priceListItems.manualPrice)} FROM ${priceListItems}
     WHERE ${col(priceListItems.productId)} = ${col(products.id)} AND ${col(priceListItems.priceListId)} = ${listId}
@@ -306,6 +307,8 @@ interface ItemRow {
   purchase: number | null;
   previousPurchase: number | null;
   highestPurchase: number | null;
+  /** The supplier's price-list rate (the imported Excel); used only to estimate quotes. */
+  reference: number | null;
   manualPrice: number | null;
 }
 
@@ -313,6 +316,7 @@ interface ItemRow {
  * Selling price from the list (or the product's list price without one).
  * First in, first out: `steps` give the price as a sale reaches newer purchase bills; `price` is for one piece.
  * Purchase prices (`newestCost`, `highestCost`) are sent to the owner only.
+ * With `estimate` (quotes only), a part never bought is priced from the supplier's price list.
  */
 function toPickedItem(
   p: ItemRow,
@@ -320,6 +324,7 @@ function toPickedItem(
   defaultGstRate: number,
   stock: StockLots | undefined,
   owner: boolean,
+  estimate = false,
 ): PickedItem {
   const priceFor = (purchase: number | null) =>
     list ? computePrice(
@@ -327,7 +332,10 @@ function toPickedItem(
           { purchase, previous_purchase: p.previousPurchase, highest_purchase: highest(p.highestPurchase, purchase), list: p.list },
           p.manualPrice,
         ).price : p.list;
-  const steps = stock ? priceSteps(stock.lots, stock.shortCost, priceFor) : [{ from: 0, price: priceFor(p.purchase) }];
+  let steps = stock ? priceSteps(stock.lots, stock.shortCost, priceFor) : [{ from: 0, price: priceFor(p.purchase) }];
+  // No purchase bill yet: a quote may use the supplier's price list as a rough purchase price.
+  const estimated = estimate && p.purchase == null && p.reference != null && rateForQty(steps, 1) == null;
+  if (estimated) steps = [{ from: 0, price: priceFor(p.reference) }];
   return {
     id: p.id,
     partNo: p.partNo,
@@ -338,6 +346,7 @@ function toPickedItem(
     stockQty: p.stockQty,
     price: rateForQty(steps, 1),
     steps,
+    ...(estimated ? { estimated: true } : {}),
     ...(owner
       ? {
           newestCost: p.purchase,
@@ -361,6 +370,8 @@ export interface PickedItem {
   price: number | null;
   /** Selling price steps as a sale reaches newer purchase bills (first in, first out). Sales only. */
   steps?: PriceStep[];
+  /** Quotes only: the price is worked out from the supplier's price list, as the part was never bought. */
+  estimated?: true;
   /** Owner only: the price on the newest purchase bill. */
   newestCost?: number | null;
   /** Owner only: the highest price paid for this part on any purchase bill. */
@@ -370,7 +381,7 @@ export interface PickedItem {
 }
 
 /** Products matching the search, priced for the chosen price list. */
-export async function pickItems(query: string, priceListId: number | null) {
+export async function pickItems(query: string, priceListId: number | null, estimate = false) {
   const owner = (await requireUser()).role === "owner";
   const db = getDb();
   const [list, business] = await Promise.all([loadList(priceListId), loadBusiness(db)]);
@@ -383,11 +394,16 @@ export async function pickItems(query: string, priceListId: number | null) {
     .orderBy(rank, asc(products.sort), asc(products.id))
     .limit(PICK_LIMIT);
   const stock = await loadStockLots(db, rows.map((r) => r.id));
-  return rows.map((r) => toPickedItem(r, list, business.defaultGstRate, stock.get(r.id), owner));
+  return rows.map((r) => toPickedItem(r, list, business.defaultGstRate, stock.get(r.id), owner, estimate));
 }
 
 /** Current prices of the given products in a price list, for re-pricing the lines of an invoice. */
-export async function priceItems(productIds: number[], priceListId: number | null, markupPct: number | null = null) {
+export async function priceItems(
+  productIds: number[],
+  priceListId: number | null,
+  markupPct: number | null = null,
+  estimate = false,
+) {
   const owner = (await requireUser()).role === "owner";
   const ids = [...new Set(productIds)].filter((n) => Number.isSafeInteger(n) && n > 0).slice(0, 300);
   if (!ids.length) return [];
@@ -401,5 +417,5 @@ export async function priceItems(productIds: number[], priceListId: number | nul
     .from(products)
     .where(inArray(products.id, ids));
   const stock = await loadStockLots(db, ids);
-  return rows.map((r) => toPickedItem(r, list, business.defaultGstRate, stock.get(r.id), owner));
+  return rows.map((r) => toPickedItem(r, list, business.defaultGstRate, stock.get(r.id), owner, estimate));
 }

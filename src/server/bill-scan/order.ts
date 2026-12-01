@@ -42,7 +42,11 @@ export interface OrderScanResult {
  */
 export async function scanOrder(
   file: BillFile,
-  { listId: formListId, chosenCustomerId }: { listId: number | null; chosenCustomerId: number | null },
+  {
+    listId: formListId,
+    chosenCustomerId,
+    estimate = false,
+  }: { listId: number | null; chosenCustomerId: number | null; estimate?: boolean },
 ): Promise<OrderScanResult> {
   const parsed = scannedOrderSchema.safeParse(await readDocument(file, ORDER_TASK));
   if (!parsed.success) throw new BillScanError("The order could not be read. Try a clearer photo.");
@@ -75,7 +79,7 @@ export async function scanOrder(
   const wanted: { id: number; qty: number }[] = [];
   for (const [i, line] of order.lines.entries()) {
     const label = orderLineLabel(line, i + 1);
-    const part = await findPart(line, byKey, (q) => pickItems(q, listId));
+    const part = await findPart(line, byKey, (q) => pickItems(q, listId, estimate));
     if (!part) {
       warnings.push(`${label}: not found in your parts. Add it with the item search.`);
       continue;
@@ -91,7 +95,7 @@ export async function scanOrder(
     wanted.push({ id: part.id, qty: qty ?? 1 });
   }
 
-  const items = new Map((await priceItems(wanted.map((w) => w.id), listId)).map((it) => [it.id, it]));
+  const items = new Map((await priceItems(wanted.map((w) => w.id), listId, null, estimate)).map((it) => [it.id, it]));
   // The same part written twice becomes one row with both quantities.
   const rows = new Map<number, OrderRow>();
   for (const w of wanted) {
