@@ -61,11 +61,15 @@ export async function printPageToPdf(origin: string, pathname: string, cookie: {
       url: origin,
       path: "/",
       httpOnly: true,
-      secure: origin.startsWith("https:"),
+      // A "__Host-" cookie must be secure; browsers accept that on http://localhost too.
+      secure: origin.startsWith("https:") || cookie.name.startsWith("__Host-"),
       sameSite: "Lax",
     });
     const response = await page.goto(`${origin}${pathname}`, { waitUntil: "networkidle0", timeout: 30_000 });
-    if (!response?.ok() || new URL(page.url()).pathname !== pathname) throw new Error("The invoice page did not open.");
+    if (!response?.ok() || new URL(page.url()).pathname !== pathname) throw new Error("The document page did not open.");
+    // The document streams in after the page opens; printing earlier gives a blank page
+    // with only the grey loading placeholder.
+    await page.waitForFunction(() => !document.querySelector('[data-slot="skeleton"]'), { timeout: 20_000 });
     await page.addStyleTag({ content: await invoiceFontCss() });
     await page.evaluate(() => document.fonts.ready);
     return await page.pdf({ printBackground: true, preferCSSPageSize: true });
