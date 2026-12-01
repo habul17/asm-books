@@ -18,6 +18,7 @@ export async function NewExpenseForm({ query }: { query: Promise<Record<string, 
   const [categories, vendors] = await Promise.all([categoryOptions(), vendorOptions()]);
   return (
     <ExpenseForm
+      key={JSON.stringify(fill)}
       id={null}
       initial={{
         date: fill.date ?? today,

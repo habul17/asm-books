@@ -53,6 +53,7 @@ export async function NewBillForm({ vendorId, fromOrderId = null }: { vendorId: 
         </p>
       )}
       <NewBillWorkspace
+        key={`${order?.id ?? 0}-${vendor?.id ?? 0}`}
         initial={{
           id: null,
           vendor,
@@ -79,6 +80,7 @@ export async function NewPurchaseOrderForm({ vendorId }: { vendorId: number | nu
   return (
     <NewBillWorkspace
       kind="order"
+      key={vendor?.id ?? 0}
       initial={{
         id: null,
         vendor,

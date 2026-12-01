@@ -19,6 +19,7 @@ export async function NewPaymentForm({ customerId, query = {} }: { customerId: n
   const fill = moneyPrefill(query, today);
   return (
     <PaymentForm
+      key={`${customer?.id ?? 0}-${JSON.stringify(fill)}`}
       id={null}
       initial={{ customer, date: fill.date ?? today, amount: fill.amount, mode: fill.mode ?? "cash", reference: fill.reference, notes: fill.notes }}
       scanReady={billScanReady()}

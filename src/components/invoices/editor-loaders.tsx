@@ -89,6 +89,9 @@ async function fromRecurring(repeatId: number, options: EditorOptions): Promise<
   };
 }
 
+// Every editor below is keyed by what it starts from. The app keeps a screen's state when you
+// come back to it, so without the key a new invoice for another order or customer would open
+// with the last one's customer and items still filled in.
 export async function NewInvoiceEditor({
   customerId,
   fromDocId,
@@ -106,7 +109,7 @@ export async function NewInvoiceEditor({
   ]);
   if (repeatId != null) {
     const repeated = await fromRecurring(repeatId, options);
-    if (repeated) return <InvoiceEditor initial={repeated} options={options} />;
+    if (repeated) return <InvoiceEditor key={`repeat-${repeatId}`} initial={repeated} options={options} />;
   }
   if (source) {
     const initial: EditorInitial = {
@@ -118,7 +121,7 @@ export async function NewInvoiceEditor({
       fromDocId: source.id,
       ...(await fromSalesDoc(source, options)),
     };
-    return <InvoiceEditor initial={initial} options={options} />;
+    return <InvoiceEditor key={`from-${source.id}`} initial={initial} options={options} />;
   }
   const customer = picked;
   const initial: EditorInitial = {
@@ -136,7 +139,7 @@ export async function NewInvoiceEditor({
     lines: [],
     originalCredit: 0,
   };
-  return <InvoiceEditor initial={initial} options={options} />;
+  return <InvoiceEditor key={`new-${customer?.id ?? 0}`} initial={initial} options={options} />;
 }
 
 export async function EditInvoiceEditor({ id }: { id: number }) {
@@ -174,7 +177,7 @@ export async function EditInvoiceEditor({ id }: { id: number }) {
     ),
     originalCredit: inv.paymentType === "credit" ? inv.grandTotal : 0,
   };
-  return <InvoiceEditor initial={initial} options={options} />;
+  return <InvoiceEditor key={`edit-${inv.id}`} initial={initial} options={options} />;
 }
 
 /** A new quote, order or challan; `fromId` starts it from the quote or order it follows. */
@@ -207,7 +210,9 @@ export async function NewSalesDocEditor({
         notes: "",
         lines: [],
       };
-  return <InvoiceEditor kind={kind} initial={initial} options={{ ...options, fields: [] }} />;
+  // Keyed so a different source or customer starts a fresh form instead of keeping the last one's.
+  const key = `${kind}-${source ? `from-${source.id}` : `new-${picked?.id ?? 0}`}`;
+  return <InvoiceEditor key={key} kind={kind} initial={initial} options={{ ...options, fields: [] }} />;
 }
 
 export async function EditSalesDocEditor({ kind, id }: { kind: SalesDocKind; id: number }) {
@@ -223,7 +228,7 @@ export async function EditSalesDocEditor({ kind, id }: { kind: SalesDocKind; id:
     reason: doc.reason ?? "",
     ...(await fromSalesDoc(doc, options)),
   };
-  return <InvoiceEditor kind={kind} initial={initial} options={{ ...options, fields: [] }} />;
+  return <InvoiceEditor key={`${kind}-edit-${doc.id}`} kind={kind} initial={initial} options={{ ...options, fields: [] }} />;
 }
 
 export function EditorSkeleton() {

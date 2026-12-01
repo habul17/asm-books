@@ -28,7 +28,7 @@ export async function NewReturnForm({ invoiceId }: { invoiceId: number }) {
           This invoice is cancelled, so nothing on it can be returned.
         </p>
       ) : (
-        <ReturnForm invoice={invoice} today={todayInIndia()} scanReady={billScanReady()} />
+        <ReturnForm key={invoiceId} invoice={invoice} today={todayInIndia()} scanReady={billScanReady()} />
       )}
     </>
   );

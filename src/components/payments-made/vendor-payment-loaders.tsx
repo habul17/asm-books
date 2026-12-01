@@ -17,6 +17,7 @@ export async function NewVendorPaymentForm({ vendorId, query = {} }: { vendorId:
   const fill = moneyPrefill(query, today);
   return (
     <VendorPaymentForm
+      key={`${vendor?.id ?? 0}-${JSON.stringify(fill)}`}
       id={null}
       initial={{ vendor, date: fill.date ?? today, amount: fill.amount, mode: fill.mode ?? "bank", reference: fill.reference, notes: fill.notes }}
       scanReady={billScanReady()}
