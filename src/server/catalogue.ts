@@ -2,19 +2,29 @@ import "server-only";
 
 import { connection } from "next/server";
 
-import { and, asc, desc, eq, isNull, not, sql } from "drizzle-orm";
+import { and, asc, desc, eq, isNull, not, sql, type SQL } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 
 import { getDb } from "@/db";
+import { col } from "@/db/sql";
 import { isOwner, requireUser } from "@/server/auth";
 import {
+  billLines,
+  bills,
   brands,
   categories,
+  creditNoteLines,
+  creditNotes,
+  invoiceLines,
+  invoices,
   priceListFolders,
   priceListItems,
   priceLists,
   products,
   purchasePrices,
+  purchaseReturnLines,
+  purchaseReturns,
+  stockMovements,
 } from "@/db/schema";
 import { folderPathResolver } from "@/lib/price-lists/folders";
 import { computePrice, highest, type ComputedPrice } from "@/lib/pricing";
@@ -118,6 +128,47 @@ export async function searchProducts(query: string, limit = SEARCH_LIMIT, show: 
   };
 }
 
+const PURCHASE_KINDS = sql.raw(`'purchase','purchase_edit','purchase_cancel','purchase_return','purchase_return_cancel'`);
+const SALE_KINDS = sql.raw(`'sale','sale_edit','sale_cancel','sale_return','sale_return_cancel'`);
+
+/**
+ * A part's totals: pieces bought and sold (returns taken off), and what was spent and
+ * earned on it, before GST.
+ */
+function totalsOf(id: number) {
+  const moved = (kinds: SQL) => sql<number>`coalesce((
+    SELECT sum(${col(stockMovements.qty)}) FROM ${stockMovements}
+    WHERE ${col(stockMovements.productId)} = ${id} AND ${col(stockMovements.kind)} IN (${kinds})
+  ), 0)`;
+  return getDb()
+    .select({
+      bought: moved(PURCHASE_KINDS).mapWith(Number),
+      sold: sql<number>`-${moved(SALE_KINDS)}`.mapWith(Number),
+      spent: sql<number>`coalesce((
+        SELECT sum(${col(billLines.taxable)}) FROM ${billLines} JOIN ${bills} ON ${col(bills.id)} = ${col(billLines.billId)}
+        WHERE ${col(billLines.productId)} = ${id} AND ${col(bills.status)} = 'final'
+      ), 0) - coalesce((
+        SELECT sum(${col(purchaseReturnLines.taxable)}) FROM ${purchaseReturnLines}
+        JOIN ${purchaseReturns} ON ${col(purchaseReturns.id)} = ${col(purchaseReturnLines.purchaseReturnId)}
+        WHERE ${col(purchaseReturnLines.productId)} = ${id} AND ${col(purchaseReturns.status)} = 'final'
+      ), 0)`.mapWith(Number),
+      earned: sql<number>`coalesce((
+        SELECT sum(${col(invoiceLines.taxable)}) FROM ${invoiceLines} JOIN ${invoices} ON ${col(invoices.id)} = ${col(invoiceLines.invoiceId)}
+        WHERE ${col(invoiceLines.productId)} = ${id} AND ${col(invoices.status)} = 'final'
+      ), 0) - coalesce((
+        SELECT sum(${col(creditNoteLines.taxable)}) FROM ${creditNoteLines}
+        JOIN ${creditNotes} ON ${col(creditNotes.id)} = ${col(creditNoteLines.creditNoteId)}
+        WHERE ${col(creditNoteLines.productId)} = ${id} AND ${col(creditNotes.status)} = 'final'
+      ), 0)`.mapWith(Number),
+    })
+    .from(products)
+    .where(eq(products.id, id))
+    .then((rows) => rows[0] ?? { bought: 0, sold: 0, spent: 0, earned: 0 });
+}
+
+/** How many of a part's latest sales its screen lists. */
+const SALES_SHOWN = 20;
+
 export interface SellingPrice extends ComputedPrice {
   id: number;
   name: string;
@@ -130,7 +181,8 @@ export async function getProduct(id: number) {
   if (!Number.isSafeInteger(id) || id <= 0) return null;
   const db = getDb();
 
-  const [productRows, history, lists, folders, referenceRows] = await db.batch([
+  const owner = isOwner(user);
+  const [productRows, history, lists, folders, referenceRows, sales, business, totals] = await Promise.all([
     db
       .select({
         id: products.id,
@@ -195,6 +247,25 @@ export async function getProduct(id: number) {
       .where(and(eq(purchasePrices.productId, id), not(realPurchasePrice)))
       .orderBy(desc(purchasePrices.date), desc(purchasePrices.id))
       .limit(1),
+    // The latest sales of this part, newest first.
+    db
+      .select({
+        lineId: invoiceLines.id,
+        invoiceId: invoices.id,
+        number: invoices.number,
+        date: invoices.date,
+        customer: invoices.customerName,
+        qty: invoiceLines.qty,
+        rate: invoiceLines.rate,
+        discountPct: invoiceLines.discountPct,
+      })
+      .from(invoiceLines)
+      .innerJoin(invoices, eq(invoices.id, invoiceLines.invoiceId))
+      .where(and(eq(invoiceLines.productId, id), eq(invoices.status, "final")))
+      .orderBy(desc(invoices.date), desc(invoices.id), asc(invoiceLines.id))
+      .limit(SALES_SHOWN),
+    loadBusiness(db),
+    totalsOf(id),
   ]);
 
   const product = productRows[0];
@@ -223,9 +294,43 @@ export async function getProduct(id: number) {
     ...computePrice(l, bases, l.manualPrice),
   }));
 
-  return {
+  const shared = {
     ...product,
-    canEdit: isOwner(user),
+    canEdit: owner,
+    /** The shop's usual price list, shown first. */
+    defaultPriceListId: business.defaultPriceListId,
+    /** The latest sales, newest first; `price` is one piece after the row's discount, before GST. */
+    sales: sales.map(({ rate, discountPct, ...s }) => ({ ...s, price: Math.round(rate * (1 - discountPct / 100) * 100) / 100 })),
+  };
+  const r3 = (n: number) => Math.round(n * 1000) / 1000;
+  const r2 = (n: number) => Math.round(n * 100) / 100;
+  const stockValue = lots.length ? r2(lots.reduce((sum, l) => sum + l.left * (l.cost ?? 0), 0)) : null;
+  /** Pieces bought, sold, added or taken off by hand (opening stock, stock checks), and left. */
+  const counts = {
+    bought: r3(totals.bought),
+    sold: r3(totals.sold),
+    byHand: r3(product.stockQty - totals.bought + totals.sold),
+    left: product.stockQty,
+  };
+  // Staff never see what a part cost or the profit on it.
+  if (!owner) {
+    return {
+      ...shared,
+      stats: { ...counts, spent: null, earned: null, stockValue: null },
+      purchasePrice: null,
+      previousPurchasePrice: null,
+      newestPurchasePrice: null,
+      referencePrice: null,
+      sellsNextChange: null,
+      lots: [],
+      history: [],
+      sellingPrices: sellingPrices.map((s) => ({ ...s, base: null })),
+    };
+  }
+  return {
+    ...shared,
+    /** Owner: what was spent and earned on this part, before GST, and what the stock left cost. */
+    stats: { ...counts, spent: r2(totals.spent), earned: r2(totals.earned), stockValue },
     purchasePrice,
     previousPurchasePrice,
     newestPurchasePrice,

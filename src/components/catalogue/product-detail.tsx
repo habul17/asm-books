@@ -7,13 +7,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate, formatMoney, formatQty } from "@/lib/format";
-import { round2 } from "@/lib/pricing";
-import { getProduct } from "@/server/catalogue";
+import { getProduct, type ProductDetail } from "@/server/catalogue";
 
 import { MinStockForm } from "./min-stock-form";
 import { PartPhoto } from "./part-photo";
 import { catalogueHref } from "./product-results";
-import { QuickMarkup } from "./quick-markup";
+import { SellingPricePicker } from "./selling-price-picker";
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -33,6 +32,44 @@ function PriceChange({ change, against = "previous" }: { change: number | null; 
       <Icon className="inline size-3.5" aria-hidden />
       <span className="sr-only">{up ? "Up" : "Down"}</span> {formatMoney(Math.abs(change))} vs {against}
     </span>
+  );
+}
+
+/** Pieces bought, sold and left, with amounts for the owner. */
+function PartTotals({ stats, unit }: { stats: ProductDetail["stats"]; unit: string }) {
+  const tile = (label: string, qty: number, amount: number | null, amountLabel: string) => (
+    <div className="flex flex-col gap-0.5 rounded-2xl border border-foreground/[0.07] px-3 py-2.5">
+      <dt className="text-xs text-muted-foreground">{label}</dt>
+      <dd className="flex flex-col">
+        <span className="text-lg font-semibold tabular-nums">
+          {formatQty(qty)} <span className="text-sm font-normal text-muted-foreground">{unit}</span>
+        </span>
+        {amount != null && (
+          <span className="text-xs text-muted-foreground tabular-nums">
+            {amountLabel} {formatMoney(amount)}
+          </span>
+        )}
+      </dd>
+    </div>
+  );
+  return (
+    <section className="flex flex-col gap-2" aria-label="Totals">
+      <dl className="grid grid-cols-3 gap-2">
+        {tile("Bought", stats.bought, stats.spent, "Cost")}
+        {tile("Sold", stats.sold, stats.earned, "Sales")}
+        {tile("In stock", stats.left, stats.stockValue, "Worth")}
+      </dl>
+      {stats.byHand !== 0 && (
+        <p className="text-xs text-muted-foreground">
+          {stats.byHand > 0 ? "+" : "−"}
+          {formatQty(Math.abs(stats.byHand))} {unit} {stats.byHand > 0 ? "added" : "taken off"} by hand (opening stock
+          or stock checks).
+        </p>
+      )}
+      {stats.spent != null && (
+        <p className="text-xs text-muted-foreground">Amounts are before GST. Returns are taken off.</p>
+      )}
+    </section>
   );
 }
 
@@ -64,7 +101,14 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
             <span className="font-mono">{p.partNo}</span> · {p.description}
           </CardTitle>
           {p.canEdit && (
-            <Link href={`/catalogue/${p.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm", className: "shrink-0" })}>
+            <Link
+              href={`/catalogue/${p.id}/edit`}
+              className={buttonVariants({
+                variant: "outline",
+                size: "sm",
+                className: "shrink-0",
+              })}
+            >
               <PencilIcon /> Edit
             </Link>
           )}
@@ -87,19 +131,22 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           <Fact label="Category">{[p.categoryGroup, p.category].filter(Boolean).join(" › ") || "—"}</Fact>
           <Fact label="HSN code">{p.hsn ?? "—"}</Fact>
           <Fact label="GST">{p.gstRate != null ? `${p.gstRate}%` : "Default"}</Fact>
-          <Fact label="Stock">
-            {formatQty(p.stockQty)} {p.unit}
-          </Fact>
-          <Fact label="Purchase price (sells next)">
-            <strong className="tabular-nums" title={p.purchasePrice != null ? `₹${p.purchasePrice}` : undefined}>
-              {formatMoney(p.purchasePrice)}
-            </strong>{" "}
-            <PriceChange change={p.sellsNextChange} against="price list" />
-          </Fact>
-          <Fact label="Reference price list">
-            <span className="tabular-nums">{formatMoney(p.referencePrice)}</span>
-          </Fact>
+          {p.canEdit && (
+            <>
+              <Fact label="Purchase price (sells next)">
+                <strong className="tabular-nums" title={p.purchasePrice != null ? `₹${p.purchasePrice}` : undefined}>
+                  {formatMoney(p.purchasePrice)}
+                </strong>{" "}
+                <PriceChange change={p.sellsNextChange} against="price list" />
+              </Fact>
+              <Fact label="Reference price list">
+                <span className="tabular-nums">{formatMoney(p.referencePrice)}</span>
+              </Fact>
+            </>
+          )}
         </dl>
+
+        <PartTotals stats={p.stats} unit={p.unit} />
 
         {p.lots.length > 0 && (
           <section className="flex flex-col gap-3">
@@ -123,7 +170,10 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
                     <TableCell className="whitespace-normal">
                       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                         {l.billId != null ? (
-                          <Link href={`/bills/${l.billId}`} className="font-mono break-all underline-offset-4 hover:underline">
+                          <Link
+                            href={`/bills/${l.billId}`}
+                            className="font-mono break-all underline-offset-4 hover:underline"
+                          >
                             {l.billNo}
                           </Link>
                         ) : (
@@ -131,7 +181,9 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
                         )}
                         {i === 0 && <Badge variant="secondary">sells next</Badge>}
                       </span>
-                      {l.date && <span className="block text-xs text-muted-foreground sm:hidden">{formatDate(l.date)}</span>}
+                      {l.date && (
+                        <span className="block text-xs text-muted-foreground sm:hidden">{formatDate(l.date)}</span>
+                      )}
                     </TableCell>
                     <TableCell className="max-sm:hidden">{l.date ? formatDate(l.date) : "—"}</TableCell>
                     <TableCell className="text-right tabular-nums">
@@ -147,87 +199,97 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
 
         <MinStockForm productId={p.id} minStock={p.minStock} unit={p.unit} />
 
-        <section className="flex flex-col gap-3">
-          <h3 className="font-medium">Selling prices</h3>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Price list</TableHead>
-                <TableHead className="text-right">Price</TableHead>
-                <TableHead className="text-right">Profit</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {p.sellingPrices.length === 0 ? (
-                <TableRow>
-                  <TableCell colSpan={3} className="text-muted-foreground">
-                    No price lists switched on
-                  </TableCell>
-                </TableRow>
-              ) : (
-                p.sellingPrices.map((s) => (
-                  <TableRow key={s.id}>
-                    <TableCell>
-                      <span className="flex flex-wrap items-center gap-1.5">
-                        {s.name}
-                        {s.manual && <Badge variant="secondary">manual</Badge>}
-                      </span>
-                      {s.folder && <span className="block text-xs text-muted-foreground">{s.folder}</span>}
-                    </TableCell>
-                    <TableCell className="text-right tabular-nums">{formatMoney(s.price)}</TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      {formatMoney(
-                        s.price == null || p.purchasePrice == null ? null : round2(s.price - p.purchasePrice),
-                      )}
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
-          <QuickMarkup purchasePrice={p.purchasePrice} />
-        </section>
+        <SellingPricePicker
+          prices={p.sellingPrices}
+          defaultListId={p.defaultPriceListId}
+          purchasePrice={p.purchasePrice}
+          owner={p.canEdit}
+        />
 
         <section className="flex flex-col gap-3">
-          <h3 className="font-medium">Purchase price history</h3>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Date</TableHead>
-                <TableHead className="text-right">Price</TableHead>
-                <TableHead className="max-sm:hidden">Supplier / Bill</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {p.history.length === 0 ? (
+          <h3 className="font-medium">Recent sales</h3>
+          {p.sales.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Not sold yet.</p>
+          ) : (
+            <Table>
+              <TableHeader>
                 <TableRow>
-                  <TableCell colSpan={3} className="text-muted-foreground">
-                    No purchases yet
-                  </TableCell>
+                  <TableHead>Invoice</TableHead>
+                  <TableHead className="max-sm:hidden">Date</TableHead>
+                  <TableHead className="max-sm:hidden">Customer</TableHead>
+                  <TableHead className="text-right">Qty</TableHead>
+                  <TableHead className="text-right">Price</TableHead>
                 </TableRow>
-              ) : (
-                p.history.map((h) => {
-                  const from =
-                    [h.supplier, h.billRef].filter(Boolean).join(" · ") ||
-                    (h.source === "manual" ? "Typed in" : h.source?.replace(/^excel:/, "Imported from ")) ||
-                    "—";
-                  return (
-                    <TableRow key={h.id}>
-                      <TableCell className="max-sm:whitespace-normal">
-                        {formatDate(h.date)}
-                        <span className="block text-xs break-words text-muted-foreground sm:hidden">{from}</span>
-                      </TableCell>
-                      <TableCell className="text-right align-top tabular-nums sm:align-middle" title={`₹${h.price}`}>
-                        {formatMoney(h.price)}
-                      </TableCell>
-                      <TableCell className="text-muted-foreground max-sm:hidden">{from}</TableCell>
-                    </TableRow>
-                  );
-                })
-              )}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {p.sales.map((s) => (
+                  <TableRow key={s.lineId}>
+                    <TableCell className="max-sm:whitespace-normal">
+                      <Link href={`/invoices/${s.invoiceId}`} className="font-mono whitespace-nowrap underline-offset-4 hover:underline">
+                        {s.number}
+                      </Link>
+                      <span className="block text-xs break-words text-muted-foreground sm:hidden">
+                        {formatDate(s.date)} · {s.customer}
+                      </span>
+                    </TableCell>
+                    <TableCell className="max-sm:hidden">{formatDate(s.date)}</TableCell>
+                    <TableCell className="whitespace-normal text-muted-foreground max-sm:hidden">{s.customer}</TableCell>
+                    <TableCell className="text-right align-top tabular-nums sm:align-middle">{formatQty(s.qty)}</TableCell>
+                    <TableCell className="text-right align-top tabular-nums sm:align-middle">{formatMoney(s.price)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
+          {p.sales.length > 0 && (
+            <p className="text-xs text-muted-foreground">
+              {p.sales.length >= 20 ? "The latest 20 sales. " : ""}Price is per piece after discount, before GST.
+            </p>
+          )}
         </section>
+
+        {p.canEdit && (
+          <section className="flex flex-col gap-3">
+            <h3 className="font-medium">Purchase price history</h3>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Date</TableHead>
+                  <TableHead className="text-right">Price</TableHead>
+                  <TableHead className="max-sm:hidden">Supplier / Bill</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {p.history.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={3} className="text-muted-foreground">
+                      No purchases yet
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  p.history.map((h) => {
+                    const from =
+                      [h.supplier, h.billRef].filter(Boolean).join(" · ") ||
+                      (h.source === "manual" ? "Typed in" : h.source?.replace(/^excel:/, "Imported from ")) ||
+                      "—";
+                    return (
+                      <TableRow key={h.id}>
+                        <TableCell className="max-sm:whitespace-normal">
+                          {formatDate(h.date)}
+                          <span className="block text-xs break-words text-muted-foreground sm:hidden">{from}</span>
+                        </TableCell>
+                        <TableCell className="text-right align-top tabular-nums sm:align-middle" title={`₹${h.price}`}>
+                          {formatMoney(h.price)}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground max-sm:hidden">{from}</TableCell>
+                      </TableRow>
+                    );
+                  })
+                )}
+              </TableBody>
+            </Table>
+          </section>
+        )}
       </CardContent>
     </Card>
   );
