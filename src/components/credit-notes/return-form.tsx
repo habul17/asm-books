@@ -174,7 +174,7 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
 
       {invoice.customerId != null && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-medium">Money goes back as</legend>
+          <legend className="mb-2 text-sm font-medium">How does the customer get this money back?</legend>
           <label className="flex items-start gap-2 text-sm">
             <input
               type="radio"
@@ -184,8 +184,11 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
               className="mt-0.5"
             />
             <span>
-              <span className="font-medium">Credit to their account</span>
-              <span className="block text-muted-foreground">Taken off what they owe.</span>
+              <span className="font-medium">Take it off what they owe</span>
+              <span className="block text-muted-foreground">
+                No money changes hands. Their balance goes down by {formatMoney(totals.grandTotal)}. Pick this when they
+                buy on credit.
+              </span>
             </span>
           </label>
           <label className="flex items-start gap-2 text-sm">
@@ -197,8 +200,10 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
               className="mt-0.5"
             />
             <span>
-              <span className="font-medium">Cash refund</span>
-              <span className="block text-muted-foreground">You hand the money back now; their balance stays the same.</span>
+              <span className="font-medium">Give the money back now</span>
+              <span className="block text-muted-foreground">
+                You pay them {formatMoney(totals.grandTotal)} today (cash or UPI). What they owe does not change.
+              </span>
             </span>
           </label>
         </fieldset>
