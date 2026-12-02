@@ -40,6 +40,6 @@ describe("parseCreditNoteInput", () => {
   });
 
   it("rejects an unknown refund type", () => {
-    expect(parseCreditNoteInput({ ...ok, refundType: "card" }).error).toBe("Choose how the customer gets the money back");
+    expect(parseCreditNoteInput({ ...ok, refundType: "card" }).error).toBe("Choose how you will return the money");
   });
 });

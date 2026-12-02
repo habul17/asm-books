@@ -7,7 +7,7 @@ export const RETURN_REASONS = ["Returned by customer", "Wrong part supplied", "D
 export const creditNoteInputSchema = z.object({
   invoiceId: z.number().int().positive(),
   date: z.iso.date("Date is not valid"),
-  refundType: z.enum(["credit", "cash"], "Choose how the customer gets the money back"),
+  refundType: z.enum(["credit", "cash"], "Choose how you will return the money"),
   restock: z.boolean(),
   reason: z.string().trim().min(1, "Please give a reason for the return").max(200, "Reason can be at most 200 characters"),
   notes: z.string().trim().max(2000, "Notes can be at most 2000 characters"),

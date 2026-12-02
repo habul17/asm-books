@@ -45,7 +45,7 @@ async function CreditNote({ params }: { params: PageProps<"/credit-notes/[id]">[
             {note.invoiceNumber}
           </Link>
         </span>
-        <span>{note.refundType === "cash" ? "Money given back" : "Taken off what they owe"}</span>
+        <span>{note.refundType === "cash" ? "Money given back" : "Cut from pending amount"}</span>
         <span>{note.restocked ? "Parts put back in stock" : "Not put back in stock"}</span>
         {note.customerId != null && note.balanceNow != null && (
           <span>

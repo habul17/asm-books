@@ -174,7 +174,7 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
 
       {invoice.customerId != null && (
         <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-medium">How does the customer get this money back?</legend>
+          <legend className="mb-2 text-sm font-medium">How will you return this money to the customer?</legend>
           <label className="flex items-start gap-2 text-sm">
             <input
               type="radio"
@@ -184,10 +184,9 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
               className="mt-0.5"
             />
             <span>
-              <span className="font-medium">Take it off what they owe</span>
+              <span className="font-medium">Cut from their pending amount</span>
               <span className="block text-muted-foreground">
-                No money changes hands. Their balance goes down by {formatMoney(totals.grandTotal)}. Pick this when they
-                buy on credit.
+                Do not give money now. {formatMoney(totals.grandTotal)} is cut from the amount they have to pay you.
               </span>
             </span>
           </label>
@@ -200,9 +199,10 @@ export function ReturnForm({ invoice, today, scanReady }: { invoice: Returnable;
               className="mt-0.5"
             />
             <span>
-              <span className="font-medium">Give the money back now</span>
+              <span className="font-medium">Give money back now</span>
               <span className="block text-muted-foreground">
-                You pay them {formatMoney(totals.grandTotal)} today (cash or UPI). What they owe does not change.
+                Give {formatMoney(totals.grandTotal)} to the customer today, by cash or UPI. Their pending amount stays the
+                same.
               </span>
             </span>
           </label>
