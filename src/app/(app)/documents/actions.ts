@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -108,5 +108,6 @@ export async function deleteDocumentAction(id: number): Promise<ActionState> {
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   redirect("/documents");
 }

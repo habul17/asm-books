@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -32,6 +32,7 @@ export async function saveRecurring(_prev: ActionState, formData: FormData): Pro
   } catch (err) {
     return failure("save", err);
   }
+  revalidatePath("/", "layout");
   redirect("/recurring");
 }
 

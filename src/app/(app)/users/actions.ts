@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -36,6 +36,7 @@ export async function addUser(_prev: ActionState, formData: FormData): Promise<A
   } catch (err) {
     return failure("create", err);
   }
+  revalidatePath("/", "layout");
   redirect(`/users/${id}`);
 }
 

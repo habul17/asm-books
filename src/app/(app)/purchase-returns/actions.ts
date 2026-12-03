@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -42,6 +42,7 @@ export async function savePurchaseReturn(input: unknown): Promise<ActionState> {
   }
   // A scanned paper used to fill the form is attached to what was saved.
   await claimScan(scanIdOf(input), { purchaseReturnId: id }, user);
+  revalidatePath("/", "layout");
   redirect(`/purchase-returns/${id}`);
 }
 
@@ -75,6 +76,7 @@ export async function deletePurchaseReturnAction(id: number): Promise<ActionStat
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   return { href: "/purchase-returns" };
 }
 

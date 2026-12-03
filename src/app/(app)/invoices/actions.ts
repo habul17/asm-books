@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -44,6 +44,7 @@ export async function saveInvoice(id: number | null, input: unknown): Promise<Ac
     return failure("save", err);
   }
   for (const scanId of scanIdsOf(input)) await claimScan(scanId, { invoiceId: savedId }, user);
+  revalidatePath("/", "layout");
   redirect(`/invoices/${savedId}`);
 }
 
@@ -73,6 +74,7 @@ export async function deleteInvoiceAction(id: number): Promise<ActionState & { h
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   return { href: "/invoices" };
 }
 

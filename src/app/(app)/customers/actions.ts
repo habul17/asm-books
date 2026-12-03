@@ -1,7 +1,7 @@
 "use server";
 
 import { and, asc, count, eq, isNull, ne, sql } from "drizzle-orm";
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -110,6 +110,7 @@ export async function saveCustomer(id: number | null, _prev: ActionState, formDa
     logError("saveCustomer", err);
     return { error: FAILED };
   }
+  revalidatePath("/", "layout");
   redirect(customersHref({ id: savedId }));
 }
 
@@ -155,6 +156,7 @@ export async function deleteCustomer(id: number): Promise<DeleteCustomerState> {
     logError("deleteCustomer", err);
     return { error: FAILED };
   }
+  revalidatePath("/", "layout");
   redirect(customersHref({}));
 }
 

@@ -1,7 +1,7 @@
 "use server";
 
 import { and, count, eq, isNotNull, isNull } from "drizzle-orm";
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -74,6 +74,7 @@ export async function createFolder(parentId: number | null): Promise<ActionState
     logError("createFolder", err);
     return { error: FAILED };
   }
+  revalidatePath("/", "layout");
   redirect(priceListsHref({ folder: id, rename: true }));
 }
 
@@ -136,6 +137,7 @@ export async function deleteFolder(id: number): Promise<ActionState> {
     logError("deleteFolder", err);
     return { error: FAILED };
   }
+  revalidatePath("/", "layout");
   redirect(priceListsHref());
 }
 
@@ -159,6 +161,7 @@ export async function createPriceList(folderId: number | null): Promise<ActionSt
     logError("createPriceList", err);
     return { error: FAILED };
   }
+  revalidatePath("/", "layout");
   redirect(priceListsHref({ list: id, rename: true }));
 }
 
@@ -219,6 +222,7 @@ export async function deletePriceList(id: number): Promise<ActionState> {
     logError("deletePriceList", err);
     return { error: FAILED };
   }
+  revalidatePath("/", "layout");
   redirect(priceListsHref());
 }
 

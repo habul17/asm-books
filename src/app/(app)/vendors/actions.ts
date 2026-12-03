@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -44,6 +45,7 @@ export async function saveVendor(id: number | null, _prev: ActionState, formData
     console.error("[vendors] save failed:", err instanceof Error ? err.message : err);
     return { error: "Could not save. Please try again." };
   }
+  revalidatePath("/", "layout");
   redirect(`/vendors/${savedId}`);
 }
 

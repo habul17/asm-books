@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -35,6 +35,7 @@ export async function saveCreditNote(input: unknown): Promise<ActionState> {
   } catch (err) {
     return failure("save", err);
   }
+  revalidatePath("/", "layout"); // screens opened earlier (customer balances, invoice) must not show old figures
   redirect(`/credit-notes/${id}`);
 }
 
@@ -64,6 +65,7 @@ export async function deleteCreditNoteAction(id: number): Promise<ActionState & 
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   return { href: "/credit-notes" };
 }
 

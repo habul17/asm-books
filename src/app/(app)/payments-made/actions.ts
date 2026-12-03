@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -49,6 +49,7 @@ export async function saveVendorPayment(id: number | null, _prev: ActionState, f
   }
   // A scanned paper used to fill the form is attached to what was saved.
   await claimScan(scanIdOf(formData), { vendorPaymentId: savedId }, user);
+  revalidatePath("/", "layout");
   redirect(`/payments-made/${savedId}`);
 }
 
@@ -84,5 +85,6 @@ export async function deleteVendorPaymentAction(id: number): Promise<ActionState
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   return { href: "/payments-made" };
 }

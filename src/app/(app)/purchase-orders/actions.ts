@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -43,6 +43,7 @@ export async function savePurchaseOrder(id: number | null, input: unknown): Prom
     return failure("save", err);
   }
   await claimScan(scanIdOf(input), { purchaseOrderId: savedId }, user);
+  revalidatePath("/", "layout");
   redirect(`/purchase-orders/${savedId}`);
 }
 
@@ -77,5 +78,6 @@ export async function deletePurchaseOrderAction(id: number): Promise<ActionState
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   return { href: "/purchase-orders" };
 }

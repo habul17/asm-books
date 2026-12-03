@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -50,6 +50,7 @@ export async function saveSalesDoc(kind: SalesDocKind, id: number | null, input:
   } catch (err) {
     return failure("save", err);
   }
+  revalidatePath("/", "layout");
   redirect(salesDocHref(kind, savedId));
 }
 
@@ -107,5 +108,6 @@ export async function deleteSalesDocAction(kind: SalesDocKind, id: number): Prom
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   return { href: salesDocsHref(kind) };
 }

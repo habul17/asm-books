@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { randomUUID } from "node:crypto";
 
 import { and, eq, sql } from "drizzle-orm";
@@ -70,6 +71,7 @@ export async function saveShareExpense(_prev: ActionState, formData: FormData): 
     console.error("[profit-share] save failed:", err instanceof Error ? err.message : err);
     return { error: "Could not save. Please try again." };
   }
+  revalidatePath("/", "layout");
   redirect("/profit-share");
 }
 
@@ -91,5 +93,6 @@ export async function deleteShareExpense(id: string): Promise<ActionState> {
     console.error("[profit-share] delete failed:", err instanceof Error ? err.message : err);
     return { error: "Could not delete. Please try again." };
   }
+  revalidatePath("/", "layout");
   redirect("/profit-share");
 }

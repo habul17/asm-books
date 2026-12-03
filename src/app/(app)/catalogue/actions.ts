@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -70,6 +70,7 @@ export async function saveProduct(id: number | null, _prev: ActionState, formDat
     console.error("[catalogue] product save failed:", err instanceof Error ? err.message : err);
     return { error: "Could not save. Please try again." };
   }
+  revalidatePath("/", "layout");
   redirect(`/catalogue?q=${encodeURIComponent(parsed.value.partNo)}&id=${savedId}`);
 }
 

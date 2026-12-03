@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { refresh, revalidatePath } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 
@@ -54,6 +54,7 @@ export async function saveBill(id: number | null, input: unknown): Promise<Actio
   }
   // A scanned paper used to fill the form is attached to what was saved.
   await claimScan(scanIdOf(input), { billId: savedId }, user);
+  revalidatePath("/", "layout");
   redirect(`/bills/${savedId}`);
 }
 
@@ -172,6 +173,7 @@ export async function deleteBillAction(id: number): Promise<ActionState & { href
   } catch (err) {
     return failure("delete", err);
   }
+  revalidatePath("/", "layout");
   return { href: "/bills" };
 }
 
@@ -254,5 +256,6 @@ export async function applyBillCopyAction(billId: number, accepted: unknown): Pr
   } catch (err) {
     return failure("update from copy", err);
   }
+  revalidatePath("/", "layout");
   redirect(`/bills/${billId}?updated=copy`);
 }
