@@ -1,4 +1,4 @@
-import { PlusIcon } from "lucide-react";
+import { PlusIcon, Share2Icon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -33,9 +33,14 @@ export default function BillsPage({ searchParams }: PageProps<"/bills">) {
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Bills</h1>
-        <Link href="/bills/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>
-          <PlusIcon /> New bill
-        </Link>
+        <div className="flex gap-2 max-md:w-full max-md:*:grow">
+          <Link href="/bills/share" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "rounded-full")}>
+            <Share2Icon /> Share many
+          </Link>
+          <Link href="/bills/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
+            <PlusIcon /> New bill
+          </Link>
+        </div>
       </div>
       <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <ListToolbar

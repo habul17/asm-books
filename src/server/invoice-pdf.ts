@@ -9,6 +9,16 @@ import puppeteer from "puppeteer-core";
 const FONT_DIR = path.join(process.cwd(), "src/server/pdf-fonts");
 
 let fontCss: Promise<string> | null = null;
+let browserPath: Promise<string> | null = null;
+
+/** The headless browser is unpacked once; several PDFs asked for at the same moment would otherwise unpack it over each other. */
+function executablePath(): Promise<string> {
+  browserPath ??= chromium.executablePath().catch((error: unknown) => {
+    browserPath = null;
+    throw error;
+  });
+  return browserPath;
+}
 
 /**
  * The invoice prints in Courier New. The server has no such font, so the same
@@ -41,7 +51,7 @@ function invoiceFontCss(): Promise<string> {
 export async function printPageToPdf(origin: string, pathname: string, cookie: { name: string; value: string }) {
   const browser = await puppeteer.launch({
     args: chromium.args,
-    executablePath: await chromium.executablePath(),
+    executablePath: await executablePath(),
     headless: true,
     defaultViewport: { width: 1024, height: 1400 },
   });

@@ -1,4 +1,4 @@
-import { PlusIcon, SettingsIcon } from "lucide-react";
+import { PlusIcon, SettingsIcon, Share2Icon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -47,6 +47,9 @@ export default function InvoicesPage({ searchParams }: PageProps<"/invoices">) {
         <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Invoices</h1>
         <div className="flex flex-wrap gap-2 max-md:w-full max-md:*:grow">
           <FieldsLink className="max-md:hidden" />
+          <Link href="/invoices/share" className={cn(buttonVariants({ variant: "outline", size: "sm" }), "rounded-full")}>
+            <Share2Icon /> Share many
+          </Link>
           <Link
             href="/invoices/new"
             className={cn(buttonVariants({ size: "sm" }), "rounded-full shadow-[0_6px_20px_rgb(0_113_227/0.28)]")}
