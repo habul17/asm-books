@@ -1,0 +1,90 @@
+// Money a partner took out of the business as their profit. Marked by hand by the owner;
+// it does not move any bank or cash balance in the app, it only keeps the record.
+
+import { z } from "zod";
+
+import { PAYMENT_MAX } from "@/lib/payments/validation";
+
+import { PARTNER_NAMES, PARTNERS, type Parsed, type Partner } from "./share";
+
+export const PAID_BY = ["cash", "bank", "upi", "cheque"] as const;
+export type PaidBy = (typeof PAID_BY)[number];
+export const PAID_BY_LABELS: Record<PaidBy, string> = { cash: "Cash", bank: "Bank transfer", upi: "UPI", cheque: "Cheque" };
+
+/** Years of monthly withdrawals by both partners; it only keeps the saved list bounded. */
+export const MAX_WITHDRAWALS = 2000;
+export const MAX_NOTE = 200;
+
+export interface WithdrawalInput {
+  partner: Partner;
+  /** The day the money was taken. */
+  date: string;
+  amount: number;
+  paidBy: PaidBy;
+  /** What it was for, a cheque number, anything worth keeping. */
+  note: string;
+}
+
+export interface Withdrawal extends WithdrawalInput {
+  id: string;
+  /** When it was first marked, so the list shows the order it was entered in on the same day. */
+  createdAt: string;
+}
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+
+const inputSchema = z.object({
+  partner: z.enum(PARTNERS, { error: `Choose ${PARTNER_NAMES.ashi} or ${PARTNER_NAMES.dad}` }),
+  date: z.preprocess((v) => (typeof v === "string" ? v.trim() : ""), z.iso.date("Enter a valid date")),
+  amount: z.preprocess(
+    (v) => (typeof v === "string" ? (v.replace(/[,\s₹]/g, "") === "" ? undefined : Number(v.replace(/[,\s₹]/g, ""))) : v),
+    z
+      .number({ error: "Enter the amount taken" })
+      .positive("The amount must be more than 0")
+      .max(PAYMENT_MAX, "The amount is too large; please check it")
+      .refine((n) => Math.abs(Math.round(n * 100) - n * 100) < 1e-6, "The amount can have at most 2 decimals"),
+  ),
+  paidBy: z.enum(PAID_BY, { error: "Choose how it was taken" }),
+  note: z.preprocess(
+    (v) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ") : ""),
+    z.string().max(MAX_NOTE, `The note can be at most ${MAX_NOTE} characters`),
+  ),
+});
+
+/** Reads the withdrawal form. */
+export function parseWithdrawal(form: FormData | Record<string, unknown>): Parsed<WithdrawalInput> {
+  const raw = form instanceof FormData ? Object.fromEntries(form) : form;
+  const parsed = inputSchema.safeParse(raw);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Please check the details." };
+  const v = parsed.data;
+  return { value: { partner: v.partner, date: v.date, amount: round2(v.amount), paidBy: v.paidBy, note: v.note } };
+}
+
+const storedSchema = z.object({
+  id: z.string().min(1).max(64),
+  partner: z.enum(PARTNERS),
+  date: z.iso.date(),
+  amount: z.number().positive().max(PAYMENT_MAX),
+  paidBy: z.enum(PAID_BY),
+  note: z.string().max(MAX_NOTE),
+  createdAt: z.string().max(40),
+});
+
+/** The saved withdrawals, newest first. Anything malformed is skipped. */
+export function readWithdrawals(value: unknown): Withdrawal[] {
+  if (!Array.isArray(value)) return [];
+  const out: Withdrawal[] = [];
+  for (const item of value) {
+    const parsed = storedSchema.safeParse(item);
+    if (parsed.success) out.push(parsed.data);
+  }
+  return out.sort((a, b) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt));
+}
+
+/** The withdrawals between two dates (inclusive), and how much each partner took in them. */
+export function withdrawnIn(all: Withdrawal[], from: string, to: string) {
+  const list = all.filter((w) => w.date >= from && w.date <= to);
+  const taken: Record<Partner, number> = { ashi: 0, dad: 0 };
+  for (const w of list) taken[w.partner] += w.amount;
+  return { list, taken: { ashi: round2(taken.ashi), dad: round2(taken.dad) } };
+}

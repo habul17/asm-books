@@ -72,8 +72,11 @@ function ShareLine({ label, value, final = false, negative = false }: { label: s
   );
 }
 
-/** Each partner's half of the profit, the expenses taken off it, and what is left: one small card each. */
-export function ShareTable({ share }: { share: Record<Partner, PartnerShare> }) {
+/**
+ * Each partner's half of the profit, the expenses taken off it, and what is left: one small card each.
+ * With `withdrawn`, also what each took out in these dates and what they can still take.
+ */
+export function ShareTable({ share, withdrawn }: { share: Record<Partner, PartnerShare>; withdrawn?: Record<Partner, number> }) {
   return (
     <div className="grid grid-cols-2 gap-2 px-2 pb-2 sm:gap-3 sm:px-3 sm:pb-3">
       {PARTNERS.map((p) => {
@@ -90,6 +93,16 @@ export function ShareTable({ share }: { share: Record<Partner, PartnerShare> }) 
               <ShareLine label="50% of profit" value={formatMoney(s.share)} negative={s.share < 0} />
               <ShareLine label="Expenses" value={`${s.expenses !== 0 ? "− " : ""}${formatMoney(s.expenses)}`} />
               <ShareLine label="Final profit" value={formatMoney(s.final)} final negative={s.final < 0} />
+              {withdrawn && (
+                <>
+                  <ShareLine label="Withdrawn" value={`${withdrawn[p] !== 0 ? "− " : ""}${formatMoney(withdrawn[p])}`} />
+                  <ShareLine
+                    label={s.final - withdrawn[p] < 0 ? "Took more than profit" : "Still to take"}
+                    value={formatMoney(Math.round((s.final - withdrawn[p]) * 100) / 100)}
+                    negative={s.final - withdrawn[p] < 0}
+                  />
+                </>
+              )}
             </dl>
           </div>
         );
@@ -102,11 +115,14 @@ export function ShareTable({ share }: { share: Record<Partner, PartnerShare> }) 
 export function ShareCard({
   figures,
   share,
+  withdrawn,
   href,
   footer,
 }: {
   figures: ReceivedFigures;
   share: Record<Partner, PartnerShare>;
+  /** Each partner's withdrawals in these dates; shown only when given. */
+  withdrawn?: Record<Partner, number>;
   /** Makes the money figures open this page. */
   href?: string;
   /** Shown under the partners, e.g. a link to set expenses. */
@@ -134,7 +150,7 @@ export function ShareCard({
           href={href}
         />
       </div>
-      <ShareTable share={share} />
+      <ShareTable share={share} withdrawn={withdrawn} />
       {footer}
     </div>
   );

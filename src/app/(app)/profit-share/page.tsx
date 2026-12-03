@@ -11,8 +11,9 @@ import { ShareCard } from "@/components/profit-share/share-card";
 import { PeriodCaption } from "@/components/reports/period-caption";
 import { PeriodPicker, periodParams, ReportSkeleton } from "@/components/reports/report-parts";
 import { buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
-import { formatMoney } from "@/lib/format";
+import { formatDate, formatMoney } from "@/lib/format";
 import { hasEnded, PARTNER_NAMES, PARTNERS, scheduleLabel } from "@/lib/profit-share/share";
+import { PAID_BY_LABELS } from "@/lib/profit-share/withdrawals";
 import { PERIOD_PRESETS_WITH_6_MONTHS } from "@/lib/reports/period";
 import { todayInIndia } from "@/server/invoice-writes";
 import { getProfitShare, type ProfitShareData } from "@/server/profit-share";
@@ -132,6 +133,49 @@ function Expenses({ data, today }: { data: ProfitShareData; today: string }) {
   );
 }
 
+/** Money each partner took out in the dates on screen, newest first; each opens to change or delete it. */
+function Withdrawals({ data }: { data: ProfitShareData }) {
+  return (
+    <section id="withdrawals" className="flex scroll-mt-20 flex-col gap-2">
+      <ScrollHere id="withdrawals" />
+      <div className="flex items-center justify-between gap-3 px-1">
+        <h2 className="text-sm font-semibold text-muted-foreground">Withdrawals</h2>
+        <Link href={`${PATH}/withdrawals/new`} className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL)}>
+          <PlusIcon /> Mark withdrawal
+        </Link>
+      </div>
+      {data.withdrawals.length === 0 ? (
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-6 text-center text-sm text-muted-foreground">
+          No withdrawals in these dates. When {PARTNER_NAMES.ashi} or {PARTNER_NAMES.dad} takes out profit, mark it here.
+        </p>
+      ) : (
+        <ul className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
+          {data.withdrawals.map((w) => (
+            <li key={w.id}>
+              <Link
+                href={`${PATH}/withdrawals/${w.id}/edit`}
+                className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-foreground/[0.04] sm:px-6"
+              >
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-medium">{PARTNER_NAMES[w.partner]}</span>
+                    <span className="font-semibold tabular-nums">{formatMoney(w.amount)}</span>
+                  </span>
+                  <span className="text-xs text-muted-foreground">
+                    {formatDate(w.date)} · {PAID_BY_LABELS[w.paidBy]}
+                  </span>
+                  {w.note && <span className="text-sm break-words">{w.note}</span>}
+                </span>
+                <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 async function Body({ searchParams }: { searchParams: PageProps<"/profit-share">["searchParams"] }) {
   const period = await readPeriod(periodParams(await searchParams), PERIOD_PRESETS_WITH_6_MONTHS);
   const data = await getProfitShare(period);
@@ -139,8 +183,9 @@ async function Body({ searchParams }: { searchParams: PageProps<"/profit-share">
     <>
       <PeriodPicker path={PATH} period={period} presets={PERIOD_PRESETS_WITH_6_MONTHS} />
       <PeriodCaption period={period} />
-      <ShareCard figures={data} share={data} />
+      <ShareCard figures={data} share={data} withdrawn={data.withdrawn} />
       {data.months.length > 1 && <Months months={data.months} />}
+      <Withdrawals data={data} />
       <Expenses data={data} today={todayInIndia()} />
     </>
   );
