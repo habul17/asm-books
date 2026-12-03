@@ -16,6 +16,7 @@ import {
   products,
   users,
 } from "@/db/schema";
+import { sortByPartNo } from "@/lib/invoices/line-order";
 import { shownExtra } from "@/lib/custom-fields";
 import { computePrice, highest, type PriceRule } from "@/lib/pricing";
 import { priceSteps, rateForQty, type PriceStep } from "@/lib/stock/fifo";
@@ -169,12 +170,15 @@ export async function getInvoice(id: number) {
     shownExtra: shownExtra(fields, head.invoice.extra),
     // Costs stay on the server; only the profit total is shared, and only with the owner.
     // The price-list rate is worked out from the purchase price, so it is owner only too.
-    lines: lines.map(({ line, stockQty, photo, listRate }) => ({
-      ...line,
-      stockQty,
-      photo,
-      listRate: isOwner ? listRate : null,
-    })),
+    // Sorted here too, so invoices saved before rows were kept in order show and print in order.
+    lines: sortByPartNo(
+      lines.map(({ line, stockQty, photo, listRate }) => ({
+        ...line,
+        stockQty,
+        photo,
+        listRate: isOwner ? listRate : null,
+      })),
+    ),
     profit: isOwner && allCosted ? Math.round((head.invoice.taxableTotal - cost) * 100) / 100 : null,
     /** Owner only: the purchase bills each row's pieces came from (first in, first out). */
     batches,

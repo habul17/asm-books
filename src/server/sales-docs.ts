@@ -6,6 +6,7 @@ import { connection } from "next/server";
 
 import { getDb } from "@/db";
 import { invoices, products, salesDocLines, salesDocs, users } from "@/db/schema";
+import { sortByPartNo } from "@/lib/invoices/line-order";
 import type { SalesDocKind, SalesDocStatus } from "@/lib/sales-docs/kinds";
 import { EWAY_BILL_LIMIT } from "@/lib/transport";
 import { requireUser } from "@/server/auth";
@@ -102,7 +103,8 @@ export async function getSalesDoc(kind: SalesDocKind, id: number) {
         ? { id: head.doc.sourceId, kind: head.sourceKind, number: head.sourceNumber }
         : null,
     made,
-    lines,
+    // Documents saved before rows were kept in order still show and print in order.
+    lines: sortByPartNo(lines),
   };
 }
 
