@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, FileDiffIcon, PencilIcon, PlusIcon } from "lucide-react";
+import { ArrowLeftIcon, EyeIcon, FileDiffIcon, PencilIcon, PlusIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -57,7 +57,13 @@ async function Bill({
           {!final && <Badge variant="destructive">cancelled</Badge>}
         </h1>
         {attached.count > 0 && (
-          <SharePdfButton href={`/bills/${b.id}/pdf`} number={`${b.vendorName} bill ${b.billNo}`} title={`${b.vendorName} bill ${b.billNo}`} />
+          <>
+            {/* The vendor's bill, all its files as one PDF, in the phone's own viewer. */}
+            <a href={`/bills/${b.id}/pdf`} target="_blank" rel="noopener" className={buttonVariants({ variant: "outline", size: "sm" })}>
+              <EyeIcon /> View bill
+            </a>
+            <SharePdfButton href={`/bills/${b.id}/pdf`} number={`${b.vendorName} bill ${b.billNo}`} title={`${b.vendorName} bill ${b.billNo}`} />
+          </>
         )}
         {final && (
           <Link href={`/bills/${b.id}/edit`} className={buttonVariants({ variant: "outline", size: "sm" })}>
