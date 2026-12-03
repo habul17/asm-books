@@ -10,6 +10,7 @@ import { todayInIndia } from "@/server/invoice-writes";
 import { vendorOptions } from "@/server/vendors";
 
 import { ExpenseForm } from "./expense-form";
+import { dataKey } from "@/lib/data-key";
 
 export async function NewExpenseForm({ query }: { query: Promise<Record<string, string | string[] | undefined>> }) {
   await connection(); // Today's date must be read per request, not at build time.
@@ -45,6 +46,7 @@ export async function EditExpenseForm({ id }: { id: number }) {
   const vendors = await vendorOptions(expense.vendorId);
   return (
     <ExpenseForm
+      key={dataKey(expense)}
       id={expense.id}
       initial={{
         date: expense.date,

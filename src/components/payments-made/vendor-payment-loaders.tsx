@@ -9,6 +9,7 @@ import { getVendorPayment } from "@/server/vendor-payments";
 import { pickVendorById } from "@/server/vendors";
 
 import { VendorPaymentForm } from "./vendor-payment-form";
+import { dataKey } from "@/lib/data-key";
 
 export async function NewVendorPaymentForm({ vendorId, query = {} }: { vendorId: number | null; query?: Record<string, string | string[] | undefined> }) {
   await connection(); // Today's date must be read per request, not at build time.
@@ -32,6 +33,7 @@ export async function EditVendorPaymentForm({ id }: { id: number }) {
   const vendor = await pickVendorById(payment.vendorId);
   return (
     <VendorPaymentForm
+      key={dataKey(payment)}
       id={payment.id}
       initial={{
         vendor,

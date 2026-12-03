@@ -10,6 +10,7 @@ import { getSalesDoc, type SalesDocDetail } from "@/server/sales-docs";
 
 import { InvoiceEditor, type EditorInitial } from "./invoice-editor";
 import { staffEditLimit } from "@/lib/edit-window";
+import { dataKey } from "@/lib/data-key";
 
 type DocLine = SalesDocDetail["lines"][number];
 
@@ -177,7 +178,7 @@ export async function EditInvoiceEditor({ id }: { id: number }) {
     ),
     originalCredit: inv.paymentType === "credit" ? inv.grandTotal : 0,
   };
-  return <InvoiceEditor key={`edit-${inv.id}`} initial={initial} options={options} />;
+  return <InvoiceEditor key={`edit-${inv.id}-${dataKey(inv)}`} initial={initial} options={options} />;
 }
 
 /** A new quote, order or challan; `fromId` starts it from the quote or order it follows. */
@@ -228,7 +229,7 @@ export async function EditSalesDocEditor({ kind, id }: { kind: SalesDocKind; id:
     reason: doc.reason ?? "",
     ...(await fromSalesDoc(doc, options)),
   };
-  return <InvoiceEditor key={`${kind}-edit-${doc.id}`} kind={kind} initial={initial} options={{ ...options, fields: [] }} />;
+  return <InvoiceEditor key={`${kind}-edit-${doc.id}-${dataKey(doc)}`} kind={kind} initial={initial} options={{ ...options, fields: [] }} />;
 }
 
 export function EditorSkeleton() {

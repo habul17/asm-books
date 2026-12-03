@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -48,6 +48,6 @@ export async function changeRecurring(id: number, change: "skip" | "stop" | "sta
   } catch (err) {
     return failure(change, err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }

@@ -1,7 +1,7 @@
 "use server";
 
 import { and, asc, count, eq, isNull, ne, sql } from "drizzle-orm";
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -175,7 +175,7 @@ export async function deactivateCustomer(id: number): Promise<ActionState> {
     logError("deactivateCustomer", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -195,7 +195,7 @@ export async function createGroup(_prev: ActionState, formData: FormData): Promi
     logError("createGroup", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -217,7 +217,7 @@ export async function updateGroup(id: number, _prev: ActionState, formData: Form
     logError("updateGroup", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -238,7 +238,7 @@ export async function deleteGroup(id: number): Promise<ActionState> {
     logError("deleteGroup", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

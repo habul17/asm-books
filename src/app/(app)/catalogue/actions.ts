@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -34,7 +34,7 @@ export async function saveMinStock(productId: number, _prev: ActionState, formDa
     console.error("[catalogue] min stock save failed:", err instanceof Error ? err.message : err);
     return { error: "Could not save. Please try again." };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -83,7 +83,7 @@ export async function scanRateListAction(formData: FormData): Promise<ScanAnswer
 export async function applyRateListAction(input: unknown) {
   try {
     const result = await applyRateList(input);
-    if (!("error" in result)) refresh();
+    if (!("error" in result)) revalidatePath("/", "layout");
     return result;
   } catch (err) {
     console.error("[catalogue] rate list save failed:", err instanceof Error ? err.message : err);
@@ -118,7 +118,7 @@ export async function savePartPhoto(productId: number, formData: FormData): Prom
   try {
     const saved = await setPartPhoto(productId, bytes, mimeType, related);
     if (!saved) return { error: "Product not found." };
-    refresh();
+    revalidatePath("/", "layout");
     return { ok: true, shared: saved.shared };
   } catch (err) {
     console.error("[catalogue] photo save failed:", err instanceof Error ? err.message : err);
@@ -137,6 +137,6 @@ export async function removePartPhoto(productId: number): Promise<PhotoState> {
     console.error("[catalogue] photo remove failed:", err instanceof Error ? err.message : err);
     return { error: "Could not remove the photo. Please try again." };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }

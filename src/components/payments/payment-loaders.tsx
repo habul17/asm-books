@@ -11,6 +11,7 @@ import { moneyPrefill } from "@/lib/payments/prefill";
 
 import { PaymentForm } from "./payment-form";
 import { staffEditLimit } from "@/lib/edit-window";
+import { dataKey } from "@/lib/data-key";
 
 export async function NewPaymentForm({ customerId, query = {} }: { customerId: number | null; query?: Record<string, string | string[] | undefined> }) {
   await connection(); // Today's date must be read per request, not at build time.
@@ -41,6 +42,7 @@ export async function EditPaymentForm({ id }: { id: number }) {
   const customer = await pickCustomerById(payment.customerId);
   return (
     <PaymentForm
+      key={dataKey(payment)}
       id={payment.id}
       initial={{
         customer,

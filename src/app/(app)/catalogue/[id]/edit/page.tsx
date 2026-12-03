@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { getProduct, getProductFormOptions } from "@/server/catalogue";
 import { relatedPartsWithoutPhoto } from "@/server/product-photos";
 import { getBusiness } from "@/server/settings";
+import { dataKey } from "@/lib/data-key";
 
 export const metadata: Metadata = { title: "Edit part" };
 
@@ -28,7 +29,7 @@ async function Form({ params }: { params: PageProps<"/catalogue/[id]/edit">["par
   return (
     <>
       <PartPhotoEditor productId={product.id} partNo={product.partNo} photo={product.photo} related={related} />
-      <ProductForm product={product} options={options} defaultGstRate={business.defaultGstRate} cancelHref={back} />
+      <ProductForm key={dataKey(product)} product={product} options={options} defaultGstRate={business.defaultGstRate} cancelHref={back} />
     </>
   );
 }

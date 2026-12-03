@@ -9,6 +9,7 @@ import { pickVendorById } from "@/server/vendors";
 
 import { BillEditor, type BillLineDraft } from "./bill-editor";
 import { NewBillWorkspace } from "./new-bill-workspace";
+import { dataKey } from "@/lib/data-key";
 
 interface SavedLine {
   id: number;
@@ -106,6 +107,7 @@ export async function EditPurchaseOrderForm({ id }: { id: number }) {
   const vendor = await pickVendorById(order.vendorId);
   return (
     <BillEditor
+      key={dataKey(order)}
       kind="order"
       initial={{
         id: order.id,
@@ -131,6 +133,7 @@ export async function EditBillForm({ id }: { id: number }) {
   const vendor = await pickVendorById(bill.vendorId);
   return (
     <BillEditor
+      key={dataKey(bill)}
       initial={{
         id: bill.id,
         vendor,

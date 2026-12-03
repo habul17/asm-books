@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -61,7 +61,7 @@ export async function cancelAdjustmentAction(id: number, _prev: ActionState, for
   } catch (err) {
     return failure("cancel", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -119,6 +119,7 @@ export async function saveStockCheck(input: unknown): Promise<ActionState & { sa
         ),
       );
     }
+    revalidatePath("/", "layout");
     return { ok: true, saved, changed: chunks.reduce((n, c) => n + c.lines.length, 0) };
   } catch (err) {
     return failure("stock check", err);

@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -51,7 +51,7 @@ export async function saveUser(id: number, _prev: ActionState, formData: FormDat
   } catch (err) {
     return failure("update", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -69,7 +69,7 @@ export async function setUserPassword(id: number, _prev: ActionState, formData: 
   } catch (err) {
     return failure("reset password", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

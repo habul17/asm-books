@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { NOTE_FILE_ID, NOTE_FILE_MAX } from "@/lib/notes/notes";
@@ -44,7 +44,7 @@ async function run<T>(action: string, fn: (userId: number) => Promise<T>, { relo
   const user = await requireUser();
   try {
     const value = await fn(user.id);
-    if (reload) refresh();
+    if (reload) revalidatePath("/", "layout");
     return { ok: true, value };
   } catch (err) {
     if (err instanceof NoteConflictError) return { error: err.message, conflict: true };

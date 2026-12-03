@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect, unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 
@@ -70,7 +70,7 @@ export async function cancelBillAction(id: number, _prev: ActionState, formData:
   } catch (err) {
     return failure("cancel", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

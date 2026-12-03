@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -71,7 +71,7 @@ export async function setSalesDocStatusAction(
   } catch (err) {
     return failure("status", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -94,7 +94,7 @@ export async function saveTransport(
   } catch (err) {
     return failure("transport", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

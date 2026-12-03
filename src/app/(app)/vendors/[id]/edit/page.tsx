@@ -6,6 +6,7 @@ import { FreshOnShow } from "@/components/forms/fresh-on-show";
 import { Skeleton } from "@/components/ui/skeleton";
 import { VendorForm } from "@/components/vendors/vendor-form";
 import { getVendor } from "@/server/vendors";
+import { dataKey } from "@/lib/data-key";
 
 export const metadata: Metadata = { title: "Edit vendor" };
 
@@ -13,7 +14,7 @@ async function Form({ params }: { params: PageProps<"/vendors/[id]/edit">["param
   const id = Number((await params).id);
   const vendor = await getVendor(id);
   if (!vendor) notFound();
-  return <VendorForm vendor={vendor} cancelHref={`/vendors/${vendor.id}`} />;
+  return <VendorForm key={dataKey(vendor)} vendor={vendor} cancelHref={`/vendors/${vendor.id}`} />;
 }
 
 export default function EditVendorPage({ params }: PageProps<"/vendors/[id]/edit">) {

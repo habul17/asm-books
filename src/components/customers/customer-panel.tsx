@@ -23,6 +23,7 @@ import { getBusiness } from "@/server/settings";
 import { customerPending, getWhatsappTemplates } from "@/server/whatsapp-templates";
 import { WhatsAppButton } from "@/components/whatsapp/whatsapp-button";
 import { billScanReady } from "@/server/bill-scan";
+import { dataKey } from "@/lib/data-key";
 
 /**
  * The glass card every panel sits in. `data-customer-panel` lets the page hide its header and
@@ -91,7 +92,7 @@ export async function EditCustomerPanel({ id, backHref, viewHref }: { id: number
         <BackLink href={viewHref} label="Back" />
         <h2 className="text-2xl font-semibold tracking-tight break-words">Edit {customer.name}</h2>
       </div>
-      <CustomerForm key={customer.id} customer={customer} options={options} cancelHref={viewHref} />
+      <CustomerForm key={dataKey(customer)} customer={customer} options={options} cancelHref={viewHref} />
     </section>
   );
 }

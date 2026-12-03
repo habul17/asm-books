@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq, max } from "drizzle-orm";
-import { refresh } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
 import { getDb } from "@/db";
@@ -39,7 +39,7 @@ export async function createField(entity: unknown, _prev: ActionState, formData:
     logError("createField", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -66,6 +66,6 @@ export async function updateField(
     logError("updateField", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }

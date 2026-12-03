@@ -9,6 +9,7 @@ import { BackTitle, formatDateTime, OwnerOnly } from "@/components/users/user-bi
 import { EditUserForm, ResetPasswordForm } from "@/components/users/user-forms";
 import { ROLE_LABELS } from "@/lib/auth/user-validation";
 import { getUser } from "@/server/users";
+import { dataKey } from "@/lib/data-key";
 
 export const metadata: Metadata = { title: "User" };
 
@@ -42,7 +43,7 @@ async function User({ params }: { params: PageProps<"/users/[id]">["params"] }) 
           <CardTitle>Details</CardTitle>
         </CardHeader>
         <CardContent>
-          <EditUserForm user={user} />
+          <EditUserForm key={dataKey(user)} user={user} />
         </CardContent>
       </Card>
       {!user.isMe && (

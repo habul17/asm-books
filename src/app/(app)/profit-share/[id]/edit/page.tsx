@@ -10,6 +10,7 @@ import { ShareExpenseForm } from "@/components/profit-share/expense-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { todayInIndia } from "@/server/invoice-writes";
 import { getShareExpense } from "@/server/profit-share";
+import { dataKey } from "@/lib/data-key";
 
 export const metadata: Metadata = { title: "Change expense from profit" };
 
@@ -20,7 +21,7 @@ async function Form({ params }: { params: PageProps<"/profit-share/[id]/edit">["
   if (!expense) notFound();
   return (
     <>
-      <ShareExpenseForm expense={expense} today={todayInIndia()} />
+      <ShareExpenseForm key={dataKey(expense)} expense={expense} today={todayInIndia()} />
       <div className="border-t pt-4">
         <DeleteShareExpenseButton id={expense.id} />
       </div>

@@ -1,7 +1,7 @@
 "use server";
 
 import { and, eq, isNull, sql } from "drizzle-orm";
-import { refresh } from "next/cache";
+import { revalidatePath } from "next/cache";
 
 import { getDb } from "@/db";
 import { priceLists, settings } from "@/db/schema";
@@ -46,6 +46,6 @@ export async function saveBusinessSection(section: string, _prev: ActionState, f
     console.error("[business] save failed:", section, err instanceof Error ? err.message : err);
     return { error: "Could not save. Please try again." };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }

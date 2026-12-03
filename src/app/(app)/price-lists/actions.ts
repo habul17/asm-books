@@ -1,7 +1,7 @@
 "use server";
 
 import { and, count, eq, isNotNull, isNull } from "drizzle-orm";
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -102,7 +102,7 @@ export async function updateFolder(id: number, _prev: ActionState, formData: For
     logError("updateFolder", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -183,7 +183,7 @@ export async function updatePriceList(id: number, _prev: ActionState, formData: 
     logError("updatePriceList", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -262,6 +262,6 @@ export async function setManualPrice(listId: number, productId: number, value: s
     logError("setManualPrice", err);
     return { error: FAILED };
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }

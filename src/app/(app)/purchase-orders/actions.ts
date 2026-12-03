@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -64,7 +64,7 @@ export async function setPurchaseOrderStatusAction(id: number, to: PurchaseOrder
   } catch (err) {
     return failure("status", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 

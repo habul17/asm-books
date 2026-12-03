@@ -6,6 +6,7 @@ import { FreshOnShow } from "@/components/forms/fresh-on-show";
 import { AdjustmentForm } from "@/components/adjustments/adjustment-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getAdjustment } from "@/server/adjustments";
+import { dataKey } from "@/lib/data-key";
 
 export const metadata: Metadata = { title: "Edit adjustment" };
 
@@ -20,6 +21,7 @@ async function Form({ params }: { params: PageProps<"/inventory-adjustments/[id]
     <>
       <p className="font-mono text-sm text-muted-foreground">{adj.number}</p>
       <AdjustmentForm
+        key={dataKey(adj)}
         initial={{
           id: adj.id,
           date: adj.date,

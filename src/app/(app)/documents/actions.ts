@@ -1,6 +1,6 @@
 "use server";
 
-import { refresh, revalidatePath } from "next/cache";
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
@@ -59,7 +59,7 @@ export async function uploadDocument(formData: FormData): Promise<ActionState> {
   } catch (err) {
     return failure("upload", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -73,7 +73,7 @@ export async function saveDocumentDetails(id: number, _prev: ActionState, formDa
   } catch (err) {
     return failure("save", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
@@ -94,7 +94,7 @@ export async function replaceDocumentAction(id: number, formData: FormData): Pro
   } catch (err) {
     return failure("replace", err);
   }
-  refresh();
+  revalidatePath("/", "layout");
   return { ok: true };
 }
 
