@@ -63,11 +63,6 @@ export function ItemsTabs({ query, show }: { query: string; show: ItemsShow }) {
   );
 }
 
-/** Every row shares the list's columns, so stock and price line up down the page. */
-// The first column is the photo (2.75rem) plus the row's side padding: in a subgrid, a row's
-// padding comes out of its edge columns, and without it the photo was squeezed to a sliver.
-const ROW = "col-span-4 grid grid-cols-subgrid";
-
 export async function ProductResults({
   query,
   selectedId,
@@ -81,14 +76,14 @@ export async function ProductResults({
   const searched = query.trim() !== "";
 
   return (
-    <section aria-label="Search results" className="grid grid-cols-[3.75rem_minmax(0,1fr)_auto_auto] gap-x-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto_auto]">
+    <section aria-label="Search results" className="flex flex-col">
       {items.length === 0 ? (
-        <p className="col-span-4 rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
+        <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {EMPTY[show]}
           {query ? ` “${query}”` : ""}.
         </p>
       ) : (
-        <ul className={cn(ROW, "glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl")}>
+        <ul className={cn("glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl")}>
           {items.map((p) => {
             const selected = p.id === selectedId;
             const rowClass = cn(
@@ -98,7 +93,7 @@ export async function ProductResults({
             if (searched) {
               // A search finds a few parts, so each gets room: big photo, the whole name, stock and price.
               return (
-                <li key={p.id} className="col-span-4">
+                <li key={p.id}>
                   <Link
                     href={href(query, p.id, show)}
                     scroll={false}
@@ -138,37 +133,31 @@ export async function ProductResults({
               );
             }
             return (
-              <li key={p.id} className={ROW}>
+              <li key={p.id}>
+                {/* Before a search the list is for finding a part: photo, part number and the full
+                    name. Stock and price show once you search or open the part. */}
                 <Link
                   href={href(query, p.id, show)}
                   scroll={false}
                   data-product-result
                   aria-current={selected ? "true" : undefined}
-                  className={cn(ROW, rowClass, "min-h-18 items-center px-4 py-3.5 sm:px-5")}
+                  className={cn(rowClass, "flex min-h-16 items-center gap-4 px-4 py-3 sm:px-5")}
                 >
                   <PartPhoto photo={p.photo} className="size-11" />
                   <span className="flex min-w-0 flex-col gap-0.5">
                     <span
                       className={cn(
-                        "truncate text-sm font-medium",
+                        "line-clamp-2 text-sm font-medium",
                         selected && "text-tint dark:text-foreground",
                         !p.active && "text-muted-foreground line-through",
                       )}
                     >
-                      {shortName(p.description, p.category)}
+                      {shortName(p.description, null)}
                     </span>
                     <span className="truncate text-xs text-muted-foreground">
                       {!p.active && <span className="font-medium text-destructive">Switched off · </span>}
-                      {[p.partNo, p.category].filter(Boolean).join(" · ")}
+                      {p.partNo}
                     </span>
-                  </span>
-                  <span className={cn("text-sm font-semibold whitespace-nowrap tabular-nums", STATUS_COLOR[p.status])}>
-                    {formatQty(p.stockQty)}
-                    <span className="sr-only">{STATUS_SR[p.status]}</span>
-                  </span>
-                  <span className="flex flex-col items-end whitespace-nowrap tabular-nums">
-                    <span className="text-sm font-medium">{formatMoney(p.price)}</span>
-                    {p.cost != null && <span className="text-xs text-muted-foreground">cost {formatMoney(p.cost)}</span>}
                   </span>
                 </Link>
               </li>
@@ -177,7 +166,7 @@ export async function ProductResults({
         </ul>
       )}
       {total > items.length && (
-        <p className="col-span-4 pt-3 text-center text-xs text-muted-foreground" aria-live="polite">
+        <p className="pt-3 text-center text-xs text-muted-foreground" aria-live="polite">
           Showing {items.length} of {total.toLocaleString("en-IN")}. Type to narrow down.
         </p>
       )}
@@ -195,14 +184,12 @@ export function ProductResultsSkeleton() {
       </div>
       <div className="glass flex flex-col divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
         {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="flex min-h-18 items-center gap-4 px-4 py-3.5 sm:px-5">
+          <div key={i} className="flex min-h-16 items-center gap-4 px-4 py-3 sm:px-5">
             <Skeleton className="size-11 rounded-full" />
             <div className="flex flex-1 flex-col gap-1.5">
               <Skeleton className="h-4 w-3/4" />
               <Skeleton className="h-3 w-1/3" />
             </div>
-            <Skeleton className="h-8 w-10" />
-            <Skeleton className="h-8 w-16" />
           </div>
         ))}
       </div>
