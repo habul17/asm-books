@@ -18,10 +18,9 @@ import { viewerIsOwner } from "@/server/auth";
 
 const Brand = () => (
   <Link href="/" aria-label="Home" className="shrink-0 text-foreground">
-    {/* The letter A from the app icon, drawn in the text colour so it suits light and dark. */}
-    <svg viewBox="0 0 32 32" className="size-8" fill="currentColor" aria-hidden>
-      <path d="M15 4h2.4l7.6 20h-3.6L15.6 7.6 8.9 24H7.6z" />
-      <path d="M10.8 16.6h8.8V18h-8.8zM6 24h5v1.2H6zm13.5 0H27v1.2h-7.5zM9 28h14v1H9z" />
+    {/* The spark from the app icon, in the text colour: black in light mode, white in dark. */}
+    <svg viewBox="0 0 64 64" className="size-7" fill="currentColor" aria-hidden>
+      <path d="M32 4C33.5 20 37 27 54 30 37 33 33.5 38 32 60 30.5 38 27 33 10 30 27 27 30.5 20 32 4Z" />
     </svg>
   </Link>
 );
