@@ -30,7 +30,7 @@ async function List({ searchParams }: { searchParams: Promise<Params> }) {
 
 export default function PaymentsPage({ searchParams }: PageProps<"/payments">) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 md:gap-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Payments received</h1>
         <Link href="/payments/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>

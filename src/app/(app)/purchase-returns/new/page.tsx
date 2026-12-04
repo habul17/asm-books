@@ -22,7 +22,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/purchase-retur
 
 export default function NewPurchaseReturnPage({ searchParams }: PageProps<"/purchase-returns/new">) {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 md:gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 md:gap-8">
       <div>
         <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
           New purchase return{" "}

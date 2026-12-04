@@ -103,7 +103,7 @@ async function Order({ params }: { params: PageProps<"/purchase-orders/[id]">["p
 
 export default function PurchaseOrderPage({ params }: PageProps<"/purchase-orders/[id]">) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6 print:max-w-none print:gap-0">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 md:gap-8 print:max-w-none print:gap-0">
       <Link
         href="/purchase-orders"
         className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0 print:hidden"

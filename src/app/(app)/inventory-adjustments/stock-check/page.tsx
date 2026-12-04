@@ -13,7 +13,7 @@ async function Body() {
 
 export default function StockCheckPage() {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 md:gap-8">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Stock check</h1>
       <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <Body />

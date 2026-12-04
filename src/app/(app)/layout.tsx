@@ -75,7 +75,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
             <MobileHeader title={<TopBarTitle />} />
           </MobileHeaderGate>
         </Suspense>
-        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-5 pb-28 md:px-6 md:pt-6 md:pb-8 lg:px-10 lg:pt-8 print:p-0">
+        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-6 pb-28 md:px-8 md:pt-8 md:pb-10 lg:px-12 lg:pt-10 print:p-0">
           {children}
         </main>
       </div>

@@ -34,7 +34,7 @@ async function Editor({ params, searchParams }: Props) {
 
 export default function NewSalesDocPage(props: Props) {
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-5 md:gap-6">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 md:gap-8">
       <Suspense fallback={<EditorSkeleton />}>
         <Editor {...props} />
       </Suspense>

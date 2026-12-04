@@ -12,7 +12,7 @@ import { isActive, isFormPage, moduleGroupsFor, TAB_MODULES } from "./modules";
 /** Pages reached from the "More" tab, so that tab lights up on them. */
 const MORE_PATHS = ["/more", "/reminders", "/notes", "/banking", "/profit-share", "/reports", "/business", "/settings", "/price-lists", "/payments", "/recurring", "/credit-notes", "/sales", "/eway-bills", "/vendors", "/purchase-orders", "/bills", "/payments-made", "/purchase-returns", "/expenses", "/stock", "/fast-slow", "/inventory-adjustments", "/users", "/documents", "/backup", "/account"];
 
-const sideLink = "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors";
+const sideLink = "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors";
 const sideLinkIdle = "hover:bg-white/55 dark:hover:bg-white/[0.07] plain:hover:bg-foreground/[0.05]";
 /** The current page: a raised white pill with blue text, like the selected row in a Mac sidebar. */
 // The plain look has a white sidebar, so there it is a light blue pill.

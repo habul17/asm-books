@@ -15,7 +15,7 @@ async function Form({ params }: { params: PageProps<"/purchase-orders/[id]/edit"
 
 export default function EditPurchaseOrderPage({ params }: PageProps<"/purchase-orders/[id]/edit">) {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 md:gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 md:gap-8">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Edit purchase order</h1>
       <FreshOnShow>
         <Suspense fallback={<BillEditorSkeleton />}>

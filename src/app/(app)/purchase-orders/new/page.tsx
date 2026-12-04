@@ -13,7 +13,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/purchase-order
 
 export default function NewPurchaseOrderPage({ searchParams }: PageProps<"/purchase-orders/new">) {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 md:gap-6">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-6 md:gap-8">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">New purchase order</h1>
       <Suspense fallback={<BillEditorSkeleton />}>
         <Form searchParams={searchParams} />
