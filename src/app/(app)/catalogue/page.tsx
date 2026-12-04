@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { cn } from "cn";
 
 import { ProductDetailPanel, ProductDetailSkeleton } from "@/components/catalogue/product-detail";
-import { ItemsTabs, ProductResults, ProductResultsSkeleton } from "@/components/catalogue/product-results";
+import { ItemsSummary, ItemsTabs, ProductResults, ProductResultsSkeleton } from "@/components/catalogue/product-results";
 import { SearchBox } from "@/components/catalogue/search-box";
 import { PRIMARY_PILL } from "@/components/ui/button";
 import { readShow } from "@/lib/stock/item-status";
@@ -23,6 +23,7 @@ async function Results({ searchParams }: { searchParams: Promise<Params> }) {
   const show = readShow(first(params.show));
   return (
     <div className={id ? "hidden lg:flex lg:flex-col lg:gap-5" : "flex flex-col gap-5"}>
+      {!q.trim() && <ItemsSummary />}
       <ItemsTabs query={q} show={show} />
       <ProductResults query={q} selectedId={id} show={show} />
     </div>

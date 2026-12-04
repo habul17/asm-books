@@ -2,10 +2,11 @@ import Link from "next/link";
 import { cn } from "cn";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { calmCase } from "@/lib/catalogue/calm-case";
 import { shortName } from "@/lib/catalogue/short-name";
 import { formatMoney, formatQty } from "@/lib/format";
 import { ITEMS_SHOWS, type ItemStatus, type ItemsShow } from "@/lib/stock/item-status";
-import { searchProducts } from "@/server/catalogue";
+import { itemCounts, searchProducts } from "@/server/catalogue";
 
 import { PartPhoto } from "./part-photo";
 
@@ -63,6 +64,95 @@ export function ItemsTabs({ query, show }: { query: string; show: ItemsShow }) {
   );
 }
 
+type Item = Awaited<ReturnType<typeof searchProducts>>["items"][number];
+
+/**
+ * Before a search: parts in their categories, each group in its own card under a small
+ * heading, like a printed catalogue. Each row is the photo, the name and part no, and the
+ * stock count on the right in the status colour (red out, yellow buy soon).
+ */
+function GroupedList({ items, query, selectedId, show }: { items: Item[]; query: string; selectedId: number | null; show: ItemsShow }) {
+  const groups: { name: string; items: Item[] }[] = [];
+  for (const p of items) {
+    const name = p.category ? calmCase(p.category) : "Other parts";
+    const last = groups.at(-1);
+    if (last && last.name === name) last.items.push(p);
+    else groups.push({ name, items: [p] });
+  }
+  return (
+    <div className="flex flex-col gap-6">
+      {groups.map((g, gi) => (
+        <section key={`${g.name}-${gi}`} className="flex flex-col gap-2" aria-label={g.name}>
+          <h2 className="px-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">{g.name}</h2>
+          <ul className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
+            {g.items.map((p) => {
+              const selected = p.id === selectedId;
+              return (
+                <li key={p.id}>
+                  <Link
+                    href={href(query, p.id, show)}
+                    scroll={false}
+                    data-product-result
+                    aria-current={selected ? "true" : undefined}
+                    className={cn(
+                      "flex min-h-16 items-center gap-4 px-4 py-3 transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] sm:px-5",
+                      selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
+                    )}
+                  >
+                    <PartPhoto photo={p.photo} className="size-11" />
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span
+                        className={cn(
+                          "line-clamp-2 text-sm font-medium",
+                          selected && "text-tint dark:text-foreground",
+                          !p.active && "text-muted-foreground line-through",
+                        )}
+                      >
+                        {shortName(p.description, null)}
+                      </span>
+                      <span className="truncate text-xs text-muted-foreground">
+                        {!p.active && <span className="font-medium text-destructive">Switched off · </span>}
+                        {p.partNo}
+                      </span>
+                    </span>
+                    <span className={cn("shrink-0 text-sm font-semibold tabular-nums", STATUS_COLOR[p.status])}>
+                      {formatQty(p.stockQty)}
+                      <span className="sr-only"> in stock{STATUS_SR[p.status]}</span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+/** Before a search: how many parts, and how many need buying soon or are out. Tapping opens that list. */
+export async function ItemsSummary() {
+  const c = await itemCounts();
+  const cell = (label: string, n: number, show: ItemsShow, color: string) => (
+    <Link
+      href={href("", undefined, show)}
+      scroll={false}
+      replace
+      className="flex flex-col gap-1 rounded-2xl px-3 py-2 transition-colors hover:bg-foreground/[0.04]"
+    >
+      <span className="text-xs text-muted-foreground">{label}</span>
+      <span className={cn("text-xl font-semibold tabular-nums", n > 0 && color)}>{n.toLocaleString("en-IN")}</span>
+    </Link>
+  );
+  return (
+    <div className="glass grid grid-cols-3 gap-1 rounded-3xl p-2">
+      {cell("Parts", c.total, "all", "")}
+      {cell("Buy soon", c.buy, "buy", STATUS_COLOR.buy)}
+      {cell("Out", c.out, "out", STATUS_COLOR.out)}
+    </div>
+  );
+}
+
 export async function ProductResults({
   query,
   selectedId,
@@ -77,7 +167,9 @@ export async function ProductResults({
 
   return (
     <section aria-label="Search results" className="flex flex-col">
-      {items.length === 0 ? (
+      {items.length > 0 && !searched ? (
+        <GroupedList items={items} query={query} selectedId={selectedId} show={show} />
+      ) : items.length === 0 ? (
         <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {EMPTY[show]}
           {query ? ` “${query}”` : ""}.
@@ -132,36 +224,7 @@ export async function ProductResults({
                 </li>
               );
             }
-            return (
-              <li key={p.id}>
-                {/* Before a search the list is for finding a part: photo, part number and the full
-                    name. Stock and price show once you search or open the part. */}
-                <Link
-                  href={href(query, p.id, show)}
-                  scroll={false}
-                  data-product-result
-                  aria-current={selected ? "true" : undefined}
-                  className={cn(rowClass, "flex min-h-16 items-center gap-4 px-4 py-3 sm:px-5")}
-                >
-                  <PartPhoto photo={p.photo} className="size-11" />
-                  <span className="flex min-w-0 flex-col gap-1">
-                    <span
-                      className={cn(
-                        "line-clamp-2 text-sm font-medium",
-                        selected && "text-tint dark:text-foreground",
-                        !p.active && "text-muted-foreground line-through",
-                      )}
-                    >
-                      {shortName(p.description, null)}
-                    </span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      {!p.active && <span className="font-medium text-destructive">Switched off · </span>}
-                      {p.partNo}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
+            return null;
           })}
         </ul>
       )}

@@ -67,6 +67,26 @@ export interface ProductSearchResult {
  * Products matching the search box; see `productSearch` for the rules. The owner also sees switched-off parts.
  * `show` narrows to parts to buy soon, out of stock, or slow.
  */
+/** How many parts are in use, and how many need buying soon or are out: the Items summary. */
+export async function itemCounts(): Promise<{ total: number; buy: number; out: number }> {
+  await connection();
+  await requireUser();
+  const today = todayInIndia();
+  const sold = soldBetween(shift(today, -(PACE_DAYS - 1)), today);
+  // Same rules as the Buy soon and Out chips, over the parts staff can see.
+  const { where } = productSearch("", [], { includeOff: false });
+  const [row] = await getDb()
+    .select({
+      total: sql<number>`count(*)`.mapWith(Number),
+      out: sql<number>`count(*) filter (where ${products.stockQty} <= 0)`.mapWith(Number),
+      buy: sql<number>`count(*) filter (where ${products.stockQty} > 0 and ${sold} > 0 and ${products.stockQty} * ${PACE_DAYS} < ${BUY_SOON_DAYS} * ${sold})`.mapWith(Number),
+    })
+    .from(products)
+    .leftJoin(categories, eq(categories.id, products.categoryId))
+    .where(where);
+  return { total: row?.total ?? 0, buy: row?.buy ?? 0, out: row?.out ?? 0 };
+}
+
 export async function searchProducts(query: string, limit = SEARCH_LIMIT, show: ItemsShow = "all"): Promise<ProductSearchResult> {
   await connection(); // Always read live data; never prerender at build time.
   const user = await requireUser();

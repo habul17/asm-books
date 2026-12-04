@@ -12,13 +12,26 @@ export function SearchBox() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const [value, setValue] = useState(searchParams.get("q") ?? "");
+  const urlQ = searchParams.get("q") ?? "";
+  const [value, setValue] = useState(urlQ);
+  // The search the box last sent. When the address changes to anything else (the Items tab,
+  // Back, a chip), the box follows it, so it never shows words the list is not using.
+  const [sent, setSent] = useState(urlQ);
+  const [seen, setSeen] = useState(urlQ);
+  if (urlQ !== seen) {
+    setSeen(urlQ);
+    if (urlQ !== sent.trim()) {
+      setValue(urlQ);
+      setSent(urlQ);
+    }
+  }
   const [pending, startTransition] = useTransition();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function navigate(q: string) {
+    setSent(q);
     const params = new URLSearchParams(searchParams.toString());
     if (q.trim()) params.set("q", q.trim());
     else params.delete("q");
