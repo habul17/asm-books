@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { connection } from "next/server";
 import { Suspense } from "react";
 import { cn } from "cn";
 
@@ -30,14 +29,6 @@ const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** Space between the sections, and between two sections that sit side by side on a laptop. */
 const PAIR = "grid grid-cols-1 gap-x-6 gap-y-8 sm:gap-y-10 lg:grid-cols-2";
-
-const DAY = new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
-
-/** Today's date under the title, e.g. "Thursday, 26 November". */
-async function DateLine() {
-  await connection();
-  return <>{DAY.format(new Date())}</>;
-}
 
 interface Reminder {
   icon: LucideIcon;
@@ -410,15 +401,8 @@ function DashboardSkeleton() {
 export default function HomePage() {
   return (
     <div className="mx-auto flex w-full max-w-5xl flex-col gap-8 sm:gap-10">
-      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-4">
-        <div className="flex flex-col gap-0.5 px-1">
-          <h1 className="text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Home</h1>
-          <p className="text-sm text-muted-foreground">
-            <Suspense fallback={<span className="invisible">Today</span>}>
-              <DateLine />
-            </Suspense>
-          </p>
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-4">
+        <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Home</h1>
         <div className="flex flex-wrap gap-2 max-md:w-full max-md:*:grow">
           <Link
             href={customersHref({ id: "new" })}
