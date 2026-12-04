@@ -141,9 +141,11 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
         <dl className="mt-6 flex flex-col gap-6 sm:grid sm:grid-cols-3 sm:gap-6">
           <Fact label="Brand">{p.brand ?? "—"}</Fact>
           <Fact label="Category">
-            {/* The part's own category first; the long group it sits in goes small underneath. */}
-            <span>{p.category ?? p.categoryGroup ?? "—"}</span>
-            {p.category && p.categoryGroup && <span className="text-xs text-muted-foreground">in {p.categoryGroup}</span>}
+            {/* The part's own category; the long group it sits in is behind the (i). */}
+            <span className="flex items-center gap-1">
+              {p.category ?? p.categoryGroup ?? "—"}
+              {p.category && p.categoryGroup && <InfoTip label="Category group">In {p.categoryGroup}</InfoTip>}
+            </span>
           </Fact>
           <Fact label="HSN code">{p.hsn ?? "—"}</Fact>
           <Fact label="GST">{p.gstRate != null ? `${p.gstRate}%` : "Default"}</Fact>
