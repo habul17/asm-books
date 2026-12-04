@@ -56,12 +56,12 @@ function PartTotals({ stats, unit }: { stats: ProductDetail["stats"]; unit: stri
     </div>
   );
   return (
-    <section className="flex flex-col gap-3" aria-label="Totals">
+    <section className="flex flex-col gap-4" aria-label="Totals">
       <h3 className="flex items-center gap-1 font-medium">
         Totals
         {stats.spent != null && <InfoTip label="About the totals">Amounts are before GST. Returns are taken off.</InfoTip>}
       </h3>
-      <dl className="grid grid-cols-3 gap-2">
+      <dl className="grid grid-cols-3 gap-2.5">
         {tile("Bought", stats.bought, stats.spent, "Cost")}
         {tile("Sold", stats.sold, stats.earned, "Sales")}
         {tile("In stock", stats.left, stats.stockValue, "Worth")}
@@ -91,7 +91,8 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
   }
 
   return (
-    <Card className="lg:sticky lg:top-6">
+    // Phones: no outer box, so the part's details use the whole width. Laptops keep the card beside the list.
+    <Card className="max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:shadow-none max-lg:backdrop-filter-none max-lg:[--card-spacing:--spacing(1)] lg:sticky lg:top-6">
       <CardHeader className="gap-4">
         {/* Back on the left, Edit on the right, so the name below gets the full width. */}
         <div className="flex min-h-8 items-center justify-between gap-3">
@@ -136,8 +137,8 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           </p>
         )}
       </CardHeader>
-      <CardContent className="flex flex-col gap-6">
-        <dl className="mt-2 flex flex-col gap-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
+      <CardContent className="flex flex-col gap-10 lg:gap-8">
+        <dl className="mt-6 flex flex-col gap-5 sm:grid sm:grid-cols-3 sm:gap-6">
           <Fact label="Brand">{p.brand ?? "—"}</Fact>
           <Fact label="Category">
             {/* The part's own category first; the long group it sits in goes small underneath. */}
@@ -166,7 +167,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
         <PartTotals stats={p.stats} unit={p.unit} />
 
         {p.lots.length > 0 && (
-          <section className="flex flex-col gap-3">
+          <section className="flex flex-col gap-4">
             <h3 className="flex items-center gap-1 font-medium">
               Stock by purchase bill
               <InfoTip label="About stock by purchase bill">
@@ -225,8 +226,15 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           owner={p.canEdit}
         />
 
-        <section className="flex flex-col gap-3">
-          <h3 className="font-medium">Recent sales</h3>
+        <section className="flex flex-col gap-4">
+          <h3 className="flex items-center gap-1 font-medium">
+            Recent sales
+            {p.sales.length > 0 && (
+              <InfoTip label="About recent sales">
+                {p.sales.length >= 20 ? "The latest 20 sales. " : ""}Price is per piece after discount, before GST.
+              </InfoTip>
+            )}
+          </h3>
           {p.sales.length === 0 ? (
             <p className="text-sm text-muted-foreground">Not sold yet.</p>
           ) : (
@@ -260,15 +268,10 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
               </TableBody>
             </Table>
           )}
-          {p.sales.length > 0 && (
-            <p className="text-xs text-muted-foreground">
-              {p.sales.length >= 20 ? "The latest 20 sales. " : ""}Price is per piece after discount, before GST.
-            </p>
-          )}
         </section>
 
         {p.canEdit && (
-          <section className="flex flex-col gap-3">
+          <section className="flex flex-col gap-4">
             <h3 className="font-medium">Purchase price history</h3>
             <Table>
               <TableHeader>
