@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, useState } from "react";
 
 import { saveMinStock } from "@/app/(app)/catalogue/actions";
 import { useSaveForm } from "@/components/forms/save-form";
@@ -11,8 +11,27 @@ import { Input } from "@/components/ui/input";
 export function MinStockForm({ productId, minStock, unit }: { productId: number; minStock: number | null; unit: string }) {
   const id = useId();
   const { state, pending, onSubmit, onChange, dirty } = useSaveForm(saveMinStock.bind(null, productId));
+  // The save result seen when Change was pressed; a newer good save closes the box again.
+  const [openedAt, setOpenedAt] = useState<typeof state | null>(null);
+  const open = openedAt !== null && !(state.ok && state !== openedAt);
+  // Closed: one quiet line. The box opens only when someone wants to change it.
+  if (!open) {
+    return (
+      <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+        {minStock != null ? `Warns when stock falls to ${minStock} ${unit}` : "No low-stock warning set"}
+        {state.ok && !pending && <span className="text-emerald-600 dark:text-emerald-400">Saved ✓</span>}
+        <Button type="button" size="sm" variant="ghost" className="-ml-2 text-foreground" onClick={() => setOpenedAt(state)}>
+          Change
+        </Button>
+      </p>
+    );
+  }
   return (
-    <form onSubmit={onSubmit} onChange={onChange} className="flex flex-wrap items-center gap-2 text-sm">
+    <form
+      onSubmit={onSubmit}
+      onChange={onChange}
+      className="flex flex-wrap items-center gap-2 text-sm"
+    >
       <label htmlFor={id} className="text-muted-foreground">
         Warn when stock falls to
       </label>
