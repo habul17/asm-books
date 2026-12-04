@@ -29,7 +29,7 @@ import { dataKey } from "@/lib/data-key";
  * The glass card every panel sits in. `data-customer-panel` lets the page hide its header and
  * search on a phone while a customer is open. On a laptop it lines up with the list's card.
  */
-const PANEL = "glass flex flex-col gap-6 rounded-3xl p-4 sm:p-6 md:mt-8";
+const PANEL = "glass flex flex-col gap-6 rounded-3xl p-4 sm:p-6 lg:mt-8";
 
 /** A white inset group inside the card, like an iPhone settings group. */
 const GROUP = "overflow-hidden rounded-2xl border border-foreground/5 bg-white/70 dark:bg-white/[0.06] plain:bg-foreground/[0.035]";
@@ -52,7 +52,7 @@ function BackLink({ href, label }: { href: string; label: string }) {
     <Link
       href={href}
       scroll={false}
-      className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm font-medium text-tint md:hidden"
+      className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm font-medium text-tint lg:hidden"
     >
       <ArrowLeftIcon className="size-4" /> {label}
     </Link>
@@ -61,7 +61,7 @@ function BackLink({ href, label }: { href: string; label: string }) {
 
 function NotFound({ backHref }: { backHref: string }) {
   return (
-    <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground md:mt-8">
+    <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground lg:mt-8">
       This customer could not be found.{" "}
       <Link href={backHref} className="underline underline-offset-4">
         Back to customers
@@ -137,7 +137,7 @@ export async function CustomerPanel({ id, backHref, editHref }: { id: number; ba
   ].filter((f) => f.value != null && f.value !== "");
 
   return (
-    <section data-customer-panel aria-label={c.name} className={cn(PANEL, "md:sticky md:top-6")}>
+    <section data-customer-panel aria-label={c.name} className={cn(PANEL, "lg:sticky lg:top-6")}>
       <div className="flex flex-col gap-3">
         <BackLink href={backHref} label="Customers" />
         <div className="flex flex-wrap items-start justify-between gap-3">
@@ -363,7 +363,7 @@ function CustomerReturns({ customerId }: { customerId: number }) {
 
 export function CustomerPanelSkeleton() {
   return (
-    <div className="flex flex-col gap-4 rounded-3xl border border-foreground/5 p-6 md:mt-8">
+    <div className="flex flex-col gap-4 rounded-3xl border border-foreground/5 p-6 lg:mt-8">
       <Skeleton className="h-7 w-1/2" />
       <Skeleton className="h-36 rounded-3xl" />
       <Skeleton className="h-40 rounded-3xl" />

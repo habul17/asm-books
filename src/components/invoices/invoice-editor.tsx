@@ -458,7 +458,7 @@ export function InvoiceEditor({
       )}
 
       <Card>
-        <CardContent className="grid gap-4 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <CardContent className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between gap-2">
               <Label>Bill to</Label>
@@ -768,7 +768,7 @@ export function InvoiceEditor({
         <CardContent className="flex flex-col gap-3">
           <ItemPicker priceListId={priceListId} estimate={estimate} onPick={addItem} inputRef={itemSearchRef} />
 
-          <div className="hidden border-b pb-2 text-xs font-medium text-muted-foreground md:grid md:grid-cols-[minmax(0,1fr)_5rem_6.5rem_4.5rem_5.5rem_7rem_2.25rem] md:gap-2">
+          <div className="hidden border-b pb-2 text-xs font-medium text-muted-foreground lg:grid lg:grid-cols-[minmax(0,1fr)_5rem_6.5rem_4.5rem_5.5rem_7rem_2.25rem] lg:gap-2">
             <span>Item</span>
             <span>Qty</span>
             <span>Rate ₹</span>
@@ -798,11 +798,11 @@ export function InvoiceEditor({
                   <li
                     key={l.key}
                     className={cn(
-                      "grid grid-cols-4 items-end gap-2 border-b py-3 transition-colors duration-700 last:border-b-0 md:grid-cols-[minmax(0,1fr)_5rem_6.5rem_4.5rem_5.5rem_7rem_2.25rem] md:items-center md:py-2",
+                      "grid grid-cols-4 items-end gap-2 border-b py-3 transition-colors duration-700 last:border-b-0 lg:grid-cols-[minmax(0,1fr)_5rem_6.5rem_4.5rem_5.5rem_7rem_2.25rem] lg:items-center lg:py-2",
                       l.key === justAdded && "rounded-xl bg-primary/10",
                     )}
                   >
-                    <div className="col-span-3 flex min-w-0 items-start gap-2 md:col-span-1">
+                    <div className="col-span-3 flex min-w-0 items-start gap-2 lg:col-span-1">
                       {l.productId != null && <PartPhoto photo={l.photo} />}
                       <div className="flex min-w-0 flex-1 flex-col gap-1">
                       <Input
@@ -834,7 +834,7 @@ export function InvoiceEditor({
                       </span>
                       </div>
                     </div>
-                    <div className="flex justify-end md:order-last">
+                    <div className="flex justify-end lg:order-last">
                       <Button
                         type="button"
                         variant="ghost"
@@ -869,7 +869,7 @@ export function InvoiceEditor({
                       onChange={(v) => updateLine(l.key, { discountPct: v })}
                     />
                     <div className="flex flex-col gap-1">
-                      <span className="text-xs text-muted-foreground md:sr-only">GST</span>
+                      <span className="text-xs text-muted-foreground lg:sr-only">GST</span>
                       <NativeSelect
                         aria-label={`Item ${i + 1} GST`}
                         className="w-full"
@@ -885,7 +885,7 @@ export function InvoiceEditor({
                         ))}
                       </NativeSelect>
                     </div>
-                    <span className="col-span-4 text-right text-sm font-medium tabular-nums md:col-span-1">
+                    <span className="col-span-4 text-right text-sm font-medium tabular-nums lg:col-span-1">
                       {formatMoney(amount)}
                     </span>
                   </li>
@@ -993,7 +993,7 @@ function LineNumber({
 }) {
   return (
     <label className="flex flex-col gap-1">
-      <span className="text-xs text-muted-foreground md:sr-only">{label}</span>
+      <span className="text-xs text-muted-foreground lg:sr-only">{label}</span>
       <Input
         inputMode="decimal"
         value={value}

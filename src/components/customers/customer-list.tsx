@@ -79,7 +79,7 @@ export async function CustomerList({
                     {!c.active && <Badge variant="outline">inactive</Badge>}
                   </span>
                   <RowBalance amount={c.balance} />
-                  <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground/70 md:hidden" aria-hidden />
+                  <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground/70 lg:hidden" aria-hidden />
                 </Link>
               </li>
             );

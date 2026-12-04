@@ -49,7 +49,7 @@ async function Toolbar() {
 async function List({ searchParams }: { searchParams: Promise<Params> }) {
   const { filters, id } = readParams(await searchParams);
   return (
-    <div className={id ? "hidden md:block" : undefined}>
+    <div className={id ? "hidden lg:block" : undefined}>
       <CustomerList filters={filters} selectedId={id} />
     </div>
   );
@@ -63,7 +63,7 @@ async function Panel({ searchParams }: { searchParams: Promise<Params> }) {
   if (id === "new") return <NewCustomerPanel backHref={backHref} />;
   if (id == null) {
     return (
-      <p className="mt-8 hidden rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground md:block">
+      <p className="mt-8 hidden rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground lg:block">
         Select a customer to see their details and balance.
       </p>
     );
@@ -89,7 +89,7 @@ function SetupLinks({ className }: { className?: string }) {
 }
 
 /** On a phone, everything above the list hides while one customer is open (the panel carries data-customer-panel). */
-const HIDE_WHILE_OPEN = "max-md:group-has-[[data-customer-panel]]/customers:hidden";
+const HIDE_WHILE_OPEN = "max-lg:group-has-[[data-customer-panel]]/customers:hidden";
 
 export default function CustomersPage({ searchParams }: PageProps<"/customers">) {
   return (
@@ -112,7 +112,7 @@ export default function CustomersPage({ searchParams }: PageProps<"/customers">)
           <Toolbar />
         </Suspense>
       </div>
-      <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <Suspense fallback={<CustomerListSkeleton />}>
           <List searchParams={searchParams} />
         </Suspense>

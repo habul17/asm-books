@@ -23,7 +23,7 @@ async function Results({ searchParams }: { searchParams: Promise<Params> }) {
   const id = Number(first(params.id)) || null;
   const show = readShow(first(params.show));
   return (
-    <div className={id ? "hidden md:flex md:flex-col md:gap-3" : "flex flex-col gap-3"}>
+    <div className={id ? "hidden lg:flex lg:flex-col lg:gap-3" : "flex flex-col gap-3"}>
       <ItemsTabs query={q} show={show} />
       <ProductResults query={q} selectedId={id} show={show} />
     </div>
@@ -35,7 +35,7 @@ async function Detail({ searchParams }: { searchParams: Promise<Params> }) {
   const id = Number(first(params.id)) || null;
   if (!id) {
     return (
-      <p className="hidden rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground md:block">
+      <p className="hidden rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground lg:block">
         Select a product to see its prices and history.
       </p>
     );
@@ -76,7 +76,7 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
       <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <SearchBox />
       </Suspense>
-      <div className="grid items-start gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <Suspense fallback={<ProductResultsSkeleton />}>
           <Results searchParams={searchParams} />
         </Suspense>

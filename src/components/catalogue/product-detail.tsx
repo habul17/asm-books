@@ -87,12 +87,12 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
   }
 
   return (
-    <Card className="md:sticky md:top-6">
+    <Card className="lg:sticky lg:top-6">
       <CardHeader className="gap-2">
         <Link
           href={catalogueHref(query)}
           scroll={false}
-          className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0 md:hidden"
+          className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground lg:my-0 lg:py-0 lg:hidden"
         >
           <ArrowLeftIcon className="size-4" /> Back to results
         </Link>

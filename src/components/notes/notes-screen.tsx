@@ -97,9 +97,9 @@ export function NotesScreen({
 
   return (
     <div className="-mx-4 -mt-4 flex min-h-[calc(100svh-3.5rem)] md:mx-0 md:mt-0 md:h-[calc(100svh-2.5rem)] md:min-h-0 md:overflow-hidden md:rounded-xl md:border">
-      <FolderPane className={view === "folders" ? "flex" : "hidden md:flex"} folderKey={folderKey} folders={folders} phoneHome={view === "folders"} />
+      <FolderPane className={view === "folders" ? "flex" : "hidden lg:flex"} folderKey={folderKey} folders={folders} phoneHome={view === "folders"} />
       <ListPane
-        className={view === "list" ? "flex" : "hidden md:flex"}
+        className={view === "list" ? "flex" : "hidden lg:flex"}
         folderKey={folderKey}
         folderName={folderName}
         folders={folders}
@@ -107,7 +107,7 @@ export function NotesScreen({
         openId={note?.id ?? null}
         query={query}
       />
-      <div className={cn("min-w-0 flex-1 flex-col md:overflow-y-auto", view === "note" ? "flex" : "hidden md:flex")}>
+      <div className={cn("min-w-0 flex-1 flex-col md:overflow-y-auto", view === "note" ? "flex" : "hidden lg:flex")}>
         {note ? (
           <NotePane
             key={`${note.id}-${note.locked}`}
@@ -120,7 +120,7 @@ export function NotesScreen({
             onSummary={onSummary}
           />
         ) : (
-          <div className="hidden flex-1 items-center justify-center text-sm text-muted-foreground md:flex">
+          <div className="hidden flex-1 items-center justify-center text-sm text-muted-foreground lg:flex">
             {rows.length ? "Choose a note" : "No notes"}
           </div>
         )}
@@ -183,7 +183,7 @@ function FolderPane({
   const [deleting, setDeleting] = useState<{ id: number; name: string } | null>(null);
 
   return (
-    <nav aria-label="Folders" className={cn("w-full shrink-0 flex-col border-r md:w-56 md:bg-muted/20", className)}>
+    <nav aria-label="Folders" className={cn("w-full shrink-0 flex-col border-r lg:w-56 md:bg-muted/20", className)}>
       <div className="flex items-center justify-between px-4 pt-4 pb-2 md:px-3">
         <h1 className="text-3xl font-bold md:text-lg">Folders</h1>
       </div>
@@ -343,10 +343,10 @@ function ListPane({
   const suffix = query ? `?q=${encodeURIComponent(query)}` : "";
 
   return (
-    <section aria-label={folderName} className={cn("w-full shrink-0 flex-col border-r md:w-80", className)}>
+    <section aria-label={folderName} className={cn("w-full shrink-0 flex-col border-r lg:w-80", className)}>
       <div className="flex flex-col gap-2 px-4 pt-3 pb-2">
         <div className="flex items-center justify-between">
-          <Link href="/notes" className={cn("-ml-2 flex items-center text-base md:invisible", accent)}>
+          <Link href="/notes" className={cn("-ml-2 flex items-center text-base lg:invisible", accent)}>
             <ChevronLeftIcon className="size-6" /> Folders
           </Link>
           {!deleted && (
@@ -676,7 +676,7 @@ function NotePane({
 
   const header = (
     <div className="flex h-12 items-center gap-2 px-2">
-      <Link href={backHref} className={cn("mr-auto flex min-w-0 items-center text-base md:hidden", accent)}>
+      <Link href={backHref} className={cn("mr-auto flex min-w-0 items-center text-base lg:hidden", accent)}>
         <ChevronLeftIcon className="size-6 shrink-0" />
         <span className="truncate">{query ? "Search" : folderName}</span>
       </Link>
