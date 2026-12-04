@@ -55,7 +55,7 @@ async function Content({ params, searchParams }: Props) {
 
 export default function SalesDocsPage(props: Props) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6">
       <Suspense fallback={<Skeleton className="h-64 rounded-3xl" />}>
         <Content {...props} />
       </Suspense>

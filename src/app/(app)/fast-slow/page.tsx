@@ -16,7 +16,7 @@ async function Body({ searchParams }: { searchParams: PageProps<"/fast-slow">["s
 
 export default function FastSlowPage({ searchParams }: PageProps<"/fast-slow">) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6">
       <div className="flex flex-col gap-1">
         <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Fast &amp; Slow</h1>
         <p className="text-sm text-muted-foreground">Which parts sell fast and which sit on the shelf, to decide what to buy.</p>

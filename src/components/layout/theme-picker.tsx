@@ -44,19 +44,19 @@ const THEMES = [
 
 const LOOKS = [
   { value: "glass", label: "Colourful glass", icon: SparklesIcon },
-  { value: "plain", label: "Plain", icon: SquareIcon },
+  { value: "plain", label: "Calm glass", icon: SquareIcon },
 ] satisfies { value: Look; label: string; icon: unknown }[];
 
 const readTheme = () => read<ThemeChoice>(THEME_KEY, ["light", "dark"], "system");
 const readLook = () => read<Look>(LOOK_KEY, ["plain"], "glass");
 
-/** Colourful glass or plain. Remembered on this device. */
+/** Colourful glass or calm glass. Remembered on this device. */
 export function LookPicker() {
   const current = useSyncExternalStore(subscribe, readLook, () => null) ?? "glass";
   return (
     <ChoiceList
       title="Look"
-      note="Colourful glass has soft colours behind see-through cards. Plain has solid cards on a calm background, easier to read in bright light. Both work in light and dark."
+      note="Both have see-through glass cards. Colourful glass has soft colours behind them; calm glass has quiet greys. Both work in light and dark."
       choices={LOOKS}
       value={current}
       onChange={(v) => save(LOOK_KEY, v, "glass")}

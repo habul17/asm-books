@@ -49,7 +49,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/recurring/new"
 
 export default function NewRecurringPage({ searchParams }: PageProps<"/recurring/new">) {
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 md:gap-6">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Repeat an invoice</h1>
       <Suspense fallback={<Skeleton className="h-72 rounded-3xl" />}>
         <Form searchParams={searchParams} />

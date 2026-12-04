@@ -33,7 +33,7 @@ async function Update({ params }: { params: PageProps<"/bills/[id]/new-copy">["p
 
 export default function BillNewCopyPage({ params }: PageProps<"/bills/[id]/new-copy">) {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 md:gap-6">
       <OwnerGate what="Updating a bill from a new copy" fallback={<Skeleton className="h-64 rounded-3xl" />}>
         <Suspense fallback={<Skeleton className="h-64 rounded-3xl" />}>
           <Update params={params} />

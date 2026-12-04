@@ -30,7 +30,7 @@ async function List({ searchParams }: { searchParams: Promise<Params> }) {
 
 export default function PurchaseOrdersPage({ searchParams }: PageProps<"/purchase-orders">) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Purchase orders</h1>
         <Link href="/purchase-orders/new" className={cn(buttonVariants({ size: "sm" }), PRIMARY_PILL, "max-md:w-full")}>

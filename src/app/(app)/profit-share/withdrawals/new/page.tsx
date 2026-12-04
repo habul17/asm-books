@@ -19,7 +19,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/profit-share/w
 
 export default function NewWithdrawalPage({ searchParams }: PageProps<"/profit-share/withdrawals/new">) {
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 md:gap-6">
       <Link
         href="/profit-share#withdrawals"
         className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0"

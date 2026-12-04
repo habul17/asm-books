@@ -259,7 +259,9 @@ Depth comes from translucency, not stacked shadows. Glass panels blur and satura
 ### Named Rules
 **The One Material Rule.** A surface is either the backdrop or glass. Don't add bordered opaque cards inside glass screens.
 
-**The Plain Look.** Settings → Look offers Colourful glass (default) or Plain, each in light or dark. Plain is a `.plain` class on `<html>` that only swaps tokens: no glows, solid `--glass` cards (white on #f2f2f7, or #1c1c1e on black), no card blur. Build every screen with `glass`, `glass-bar` and the tokens, never hard-coded colours, so it works in all four. A white highlight that sits on a card needs a `plain:` fill (selected rows and the sidebar use `plain:bg-tint/10`).
+**The Calm Look.** Settings → Look offers Colourful glass (default) or Calm glass, each in light or dark. Calm glass is a `.plain` class on `<html>` that only swaps tokens: the same frosted cards and blur, over soft grey glows instead of colours. Build every screen with `glass`, `glass-bar` and the tokens, never hard-coded colours, so it works in all four. A white highlight that sits on a card needs a `plain:` fill (selected rows and the sidebar use `plain:bg-tint/10`).
+
+**Breathing Space.** Cards pad 16px on phones and 20px from 640px up; page sections sit 20px apart (24px from 768px); the page edge is 16px on phones, 24px on tablets and 40px on laptops.
 
 ## Shapes
 

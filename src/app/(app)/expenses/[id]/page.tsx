@@ -73,7 +73,7 @@ async function Expense({ params }: { params: PageProps<"/expenses/[id]">["params
 
 export default function ExpensePage({ params }: PageProps<"/expenses/[id]">) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 print:max-w-none">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6 print:max-w-none">
       <Link
         href="/expenses"
         className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground md:my-0 md:py-0 print:hidden"

@@ -144,7 +144,7 @@ async function Doc({ params }: { params: Props["params"] }) {
 
 export default function SalesDocPage({ params }: Props) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 print:max-w-none print:gap-0">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6 print:max-w-none print:gap-0">
       <Suspense fallback={<Skeleton className="h-[600px] rounded-3xl" />}>
         <Doc params={params} />
       </Suspense>

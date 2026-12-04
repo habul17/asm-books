@@ -19,7 +19,7 @@ async function Form({ searchParams }: { searchParams: PageProps<"/bills/new">["s
 
 export default function NewBillPage({ searchParams }: PageProps<"/bills/new">) {
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 md:gap-6">
       <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">New bill</h1>
       <Suspense fallback={<BillEditorSkeleton />}>
         <Form searchParams={searchParams} />

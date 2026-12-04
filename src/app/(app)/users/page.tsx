@@ -73,7 +73,7 @@ async function Users() {
 
 export default function UsersPage() {
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-5 md:gap-6">
       <Suspense
         fallback={
           <>

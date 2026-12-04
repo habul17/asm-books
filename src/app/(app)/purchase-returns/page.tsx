@@ -31,7 +31,7 @@ async function List({ searchParams }: { searchParams: Promise<Params> }) {
 
 export default function PurchaseReturnsPage({ searchParams }: PageProps<"/purchase-returns">) {
   return (
-    <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-4xl flex-col gap-5 md:gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="max-md:sr-only">
           <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">

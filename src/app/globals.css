@@ -192,37 +192,31 @@
 }
 
 /*
- * The plain look: no colour glows, solid cards on a calm grey (light) or black (dark) page,
- * like the iPhone's own Settings. Same layout and blue; only the surfaces change.
+ * The calm look (stored as "plain"): the same frosted glass, but over soft grey glows instead
+ * of colours, for a quieter page that still reads as glass. Same layout and blue.
  */
 .plain {
-  --canvas: #f2f2f7;
-  --glow-1: transparent;
-  --glow-2: transparent;
-  --glow-3: transparent;
-  --glow-4: transparent;
-  --backdrop-top: linear-gradient(transparent, transparent);
-  --glass: #ffffff;
-  --glass-hover: #f7f7fa;
-  --glass-border: rgb(15 23 42 / 0.07);
-  --glass-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
-  --bar: rgb(249 249 251 / 0.9);
-  /* Fields have no fill; with no glow behind them they need a clearer edge on the grey page. */
+  --canvas: #eceef3;
+  --glow-1: rgb(206 216 232 / 0.75);
+  --glow-2: rgb(226 226 236 / 0.7);
+  --glow-3: rgb(214 224 230 / 0.65);
+  --glow-4: rgb(232 228 224 / 0.6);
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-hover: rgb(255 255 255 / 0.85);
+  --glass-border: rgb(255 255 255 / 0.85);
+  /* Fields have no fill; on the quieter page they need a clearer edge. */
   --input: oklch(0.85 0 0);
 }
 .plain.dark {
-  --canvas: #000000;
-  --glass: #1c1c1e;
-  --glass-hover: #2c2c2e;
-  --glass-border: rgb(255 255 255 / 0.07);
-  --glass-shadow: none;
-  --bar: rgb(22 22 24 / 0.9);
+  --canvas: #050507;
+  --glow-1: rgb(71 85 105 / 0.4);
+  --glow-2: rgb(82 82 91 / 0.35);
+  --glow-3: rgb(64 80 90 / 0.35);
+  --glow-4: rgb(87 83 78 / 0.3);
+  --glass: rgb(30 30 34 / 0.58);
+  --glass-hover: rgb(46 46 52 / 0.72);
+  --glass-border: rgb(255 255 255 / 0.08);
   --input: oklch(1 0 0 / 15%);
-}
-/* Solid cards have nothing behind them to blur; skipping it also keeps scrolling smooth. */
-.plain .glass {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
 }
 
 /* A frosted-glass card: see-through, blurring the soft colours behind it. */
