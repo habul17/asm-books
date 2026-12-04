@@ -18,7 +18,7 @@ const sideLinkIdle = "hover:bg-white/55 dark:hover:bg-white/[0.07] plain:hover:b
 // The plain look has a white sidebar, so there it is a light blue pill.
 // In dark mode the words are white (blue on the grey highlight is too faint); the icon stays blue.
 const sideLinkActive =
-  "bg-white text-tint shadow-[0_1px_3px_rgb(15_23_42/0.08)] dark:bg-white/10 dark:text-foreground dark:shadow-none plain:bg-tint/10 plain:shadow-none";
+  "bg-white text-tint shadow-[0_1px_3px_rgb(15_23_42/0.08)] dark:bg-white/10 dark:text-foreground dark:shadow-none plain:bg-tint/10 plain:shadow-none plain:dark:bg-tint/25";
 
 /**
  * Desktop sidebar: the built modules, grouped. `pathname` marks the current
