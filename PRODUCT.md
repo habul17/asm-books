@@ -30,7 +30,7 @@ Built for one real shop rather than for every business: its own invoice template
 ## Brand Commitments
 - Product name: ASM Books.
 - Invoice and receipt print layouts are fixed to the shop's existing template and are out of scope for screen redesigns.
-- An established on-screen look (glass panels on a soft glow background, system font, iOS-style blue accent, light and dark) already ships on the app frame, Home and Customers; later pages extend it.
+- An established on-screen look (glass panels on a soft glow background, system font, near-black accent with no blue, light and dark) already ships on the app frame, Home and Customers; later pages extend it.
 
 ## Evidence on Hand
 Real usage data exists only in the private live database and must not be copied into designs. No testimonials, logos or marketing claims exist; none should be invented.

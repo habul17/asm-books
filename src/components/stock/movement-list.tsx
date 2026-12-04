@@ -74,7 +74,7 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
 
   return (
     <div className="flex flex-col gap-3">
-      {/* What to look at: the main switch, so it is the one blue control on the screen. */}
+      {/* What to look at: the main switch, so it is the one dark control on the screen. */}
       <div role="group" aria-label="Show" className="-mx-4 -my-3 flex scroll-px-4 gap-2 overflow-x-auto px-4 py-3 [scrollbar-width:none] md:mx-0 md:px-0">
         {VIEWS.map((v) => {
           const on = view === v.value;

@@ -214,7 +214,7 @@ export async function CustomerPanel({ id, backHref, editHref }: { id: number; ba
           {c.active && (
             <Link
               href={`/invoices/new?customer=${c.id}`}
-              className={cn(PILL("default"), "shadow-[0_6px_20px_rgb(0_113_227/0.28)]")}
+              className={cn(PILL("default"), "shadow-[0_6px_20px_rgb(0_0_0/0.22)]")}
             >
               <PlusIcon /> New invoice
             </Link>

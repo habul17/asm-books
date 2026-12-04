@@ -2,10 +2,11 @@
 name: ASM Books
 description: Phone-first books for one spare-parts shop, in frosted glass over a soft glow.
 colors:
-  primary: "#0071e3"
+  primary: "#1d1d1f"
+  primary-dark: "#f5f5f7"
   primary-foreground: "#ffffff"
-  tint: "#0066cc"
-  tint-dark: "#2997ff"
+  tint: "#1d1d1f"
+  tint-dark: "#f5f5f7"
   good: "#1b7a35"
   good-dark: "#30d158"
   destructive: "#d70015"
@@ -14,8 +15,8 @@ colors:
   foreground-dark: "oklch(0.985 0 0)"
   muted-foreground: "oklch(0.5 0 0)"
   muted-foreground-dark: "oklch(0.708 0 0)"
-  canvas: "#f2f3f7"
-  canvas-dark: "#050507"
+  canvas: "#ececee"
+  canvas-dark: "#050506"
   glass: "rgb(255 255 255 / 0.62)"
   glass-hover: "rgb(255 255 255 / 0.82)"
   glass-border: "rgb(255 255 255 / 0.8)"
@@ -24,10 +25,10 @@ colors:
   glass-border-dark: "rgb(255 255 255 / 0.09)"
   bar: "rgb(250 250 252 / 0.72)"
   bar-dark: "rgb(24 24 28 / 0.72)"
-  glow-blue: "rgb(191 213 255 / 0.8)"
-  glow-purple: "rgb(227 214 255 / 0.75)"
-  glow-green: "rgb(205 239 226 / 0.7)"
-  glow-peach: "rgb(255 224 204 / 0.65)"
+  glow-silver: "rgb(170 170 178 / 0.8)"
+  glow-stone: "rgb(214 204 192 / 0.8)"
+  glow-sage: "rgb(186 200 188 / 0.65)"
+  glow-peach: "rgb(255 184 146 / 0.6)"
   border: "oklch(0.922 0 0)"
   ring: "oklch(0.708 0 0)"
 typography:
@@ -169,7 +170,7 @@ components:
 
 **Creative North Star: "The Frosted Day Book"**
 
-ASM Books looks like a native iPhone and Mac app that happens to keep a shop's books. Content sits in frosted glass panels over a soft wash of four pastel glows (blue, purple, green, peach) that repeat down the page, so the shade drifts as the owner scrolls. Everything else is quiet: the system font, one blue accent, plain-word status, and generous thumb-sized rows. The glass is the only material; there is no second card style.
+ASM Books looks like a native iPhone and Mac app that happens to keep a shop's books. Content sits in frosted glass panels over a soft wash of four soft glows (silver, stone, sage, peach) that repeat down the page, so the shade drifts as the owner scrolls. Everything else is quiet: the system font, one near-black accent (white in the dark), plain-word status, and generous thumb-sized rows. The glass is the only material; there is no second card style.
 
 Density is list-first. A screen is a title, one or two pill actions, a pill search, an optional row of filter chips, a one-line summary in muted text, then grouped glass lists (by day on Invoices, flat on Customers). Each row answers one question at a glance: who, how much, and the state in words. Detail and form pages follow one shape too: a muted back link, a Display small title, glass boxes, and on forms a floating glass Save bar.
 
@@ -178,7 +179,7 @@ Printed documents (invoices, receipts, vouchers, challans) are outside this syst
 **Key Characteristics:**
 - Frosted glass groups (rounded-3xl, 30px blur, 180% saturate) over a repeating four-glow backdrop.
 - System font stack (SF Pro on Apple devices, Inter elsewhere); no display face.
-- One blue accent for actions and the selected chip; a deeper link blue for current-page and small blue text.
+- One near-black accent for actions and the selected chip (white in dark mode). No blue anywhere.
 - Status always in words; red, green and full-weight foreground only back the word up.
 - Every button is a full pill, as are search and chips; 44px tall on a phone, 36px on a laptop.
 - Every size in rem so the in-app Text size picker (87.5% to 125%) scales the whole screen.
@@ -186,11 +187,11 @@ Printed documents (invoices, receipts, vouchers, challans) are outside this syst
 
 ## Colors
 
-A near-neutral, see-through palette carried by one Apple-style blue and two signal colours.
+A near-neutral, see-through palette carried by near-black (white in the dark) and two signal colours. No blue anywhere.
 
 ### Primary
-- **Counter Blue** (`primary`): Primary buttons, the selected filter chip, each page's main action pill (New invoice, New bill) and every form's Save, both with a soft blue glow beneath. Same value in light and dark; white text on it reads at 4.7:1.
-- **Link Blue** (`tint`, `tint-dark`): The current page in the sidebar and tab bar, text links on glass, the sidebar's active icon. A shade deeper than Counter Blue in light mode so small blue text stays legible over the blue glow.
+- **Counter Black** (`primary`): Primary buttons, the selected filter chip, each page's main action pill (New invoice, New bill) and every form's Save, with a soft shadow beneath. Near-black with white text in light mode; in dark mode it flips to near-white with black text so it still stands out.
+- **Link Ink** (`tint`, `tint-dark`): The current page in the sidebar and tab bar, text links on glass, the sidebar's active icon. The same ink as the text; weight and the raised pill mark them, not colour.
 
 ### Secondary
 - **Paid Green** (`good`, `good-dark`): Good news only: "Paid", "To pay" (money the shop owes a customer back), upward-good change pills on Home.
@@ -200,7 +201,7 @@ A near-neutral, see-through palette carried by one Apple-style blue and two sign
 - **Ink** (`foreground`, `foreground-dark`): Names, amounts, and "Unpaid" / "Partly paid" status (full weight, so money still owed stands out without colour).
 - **Pencil Grey** (`muted-foreground`, `muted-foreground-dark`): Summary lines, day headings, invoice numbers, "Cash", "Settled", chevrons (at 70%). Darkened to L 0.5 in light mode so it holds on see-through glass.
 - **Shop Floor** (`canvas`, `canvas-dark`): The page colour under the glows.
-- **Glow Wash** (`glow-blue`, `glow-purple`, `glow-green`, `glow-peach`): Only inside the app backdrop. Dark mode uses deeper versions (blue-700, violet-700, teal-700, orange-800 at 35-45%).
+- **Glow Wash** (`glow-silver`, `glow-stone`, `glow-sage`, `glow-peach`): Only inside the app backdrop. Dark mode is frosted black: graphite, smoke and a faint ember glow at 35-55% under dark smoked glass.
 - **Frost** (`glass`, `glass-hover`, `glass-border` and dark twins): Every card, list group, chip at rest and the sidebar panel.
 - **Bar Frost** (`bar`, `bar-dark`): The phone top bar and bottom tab bar; a little more solid than a card.
 - **Hairline**: Row dividers are foreground at 7%; dashed empty states are foreground at 15%; the top bar's bottom edge is foreground at 5%.
@@ -208,7 +209,7 @@ A near-neutral, see-through palette carried by one Apple-style blue and two sign
 ### Named Rules
 **The Word First Rule.** Every status is a word ("Paid", "Overdue · ₹1,200.00 due", "Cancelled", "Cash"). Colour only reinforces it; never a dot, stripe or badge colour alone.
 
-**The One Blue Rule.** Counter Blue marks the one main action and the selected chip on a screen; on a form that action is Save. Secondary actions are outline pills on glass; Cancel is a ghost pill.
+**The One Dark Rule.** Counter Black marks the one main action and the selected chip on a screen; on a form that action is Save. Secondary actions are outline pills on glass; Cancel is a ghost pill.
 
 ## Typography
 
@@ -252,7 +253,7 @@ Depth comes from translucency, not stacked shadows. Glass panels blur and satura
 
 ### Shadow Vocabulary
 - **Glass ambient** (light: `0 1px 2px rgb(15 23 42 / 0.04), 0 10px 40px rgb(15 23 42 / 0.06)`; dark: `inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 40px rgb(0 0 0 / 0.45)`): Every glass surface.
-- **Primary glow** (`0 6px 20px rgb(0 113 227 / 0.28)`): Under the one main blue pill on every page (the list's New action, a form's Save, Go to Home on the not-found card).
+- **Primary shadow** (`0 6px 20px rgb(0 0 0 / 0.22)`): Under the one main pill on every page (the list's New action, a form's Save, Go to Home on the not-found card).
 - **Tab bar float** (light `0 10px 30px rgb(15 23 42 / 0.12)`, dark `0 10px 30px rgb(0 0 0 / 0.5)`): The phone's floating tab bar.
 - **Sidebar selection** (`0 1px 3px rgb(15 23 42 / 0.08)`): The raised white current-page pill in the light sidebar.
 
@@ -272,7 +273,7 @@ Soft and continuous. Groups, cards, the Save bar and empty states use rounded-3x
 ### Buttons
 Calm, round, thumb-sized.
 - **Shape:** Full pill, always; the base Button is rounded-full.
-- **Primary pill:** Counter Blue, white text, primary glow (the shared `PRIMARY_PILL` class). One per screen. In a list header it is the small size (control-h-sm, 0.75rem sides) with a leading icon, full width on a phone. On a form's Save bar it is the default size (control-h, 1rem sides).
+- **Primary pill:** Counter Black, white text (inverted in the dark), primary shadow (the shared `PRIMARY_PILL` class). One per screen. In a list header it is the small size (control-h-sm, 0.75rem sides) with a leading icon, full width on a phone. On a form's Save bar it is the default size (control-h, 1rem sides).
 - **Outline:** Hairline border on the page fill; for set-up links like Custom fields.
 - **Ghost:** No fill until hover (muted wash); Cancel on every Save bar.
 - **Hover / Focus:** Primary dims to 80%; outline shifts to the muted fill. Focus is a 3px ring at ring/50. Pressed nudges down 1px.
@@ -281,7 +282,7 @@ Calm, round, thumb-sized.
 ### Chips
 Tap chips are the default filter on every list; a dropdown appears only where a list opts out of chips.
 - **Style:** Full pill, glass at rest with foreground text, 0.9375rem medium, 1rem side padding.
-- **State:** Selected is Counter Blue with white text (`aria-pressed`). Hover at rest brightens the glass.
+- **State:** Selected is Counter Black with white text (`aria-pressed`). Hover at rest brightens the glass.
 
 ### Cards / Containers
 Every Card and every boxed section on a detail or form page is glass; there is no opaque card left in the base components.
@@ -296,10 +297,10 @@ Every Card and every boxed section on a detail or form page is glass; there is n
 - **Error / Disabled:** Red border with a 20% red ring; disabled at 50% opacity.
 
 ### Navigation
-- **Laptop sidebar:** A glass rounded-3xl panel inset 0.75rem from the window. Links are 0.9375rem medium with a muted icon; the current page is a raised white pill with Link Blue text and icon (dark: white at 10%, white text, blue icon). Small muted group titles sit above each group, as in a Mac sidebar.
-- **Phone top bar:** Sticky Bar Frost, 3.5rem tall, section name in Title on the left, refresh and reminders on the right.
+- **Laptop sidebar:** A glass rounded-3xl panel inset 0.75rem from the window. Links are 0.9375rem medium with a muted icon; the current page is a raised white pill with Link Ink text and icon (dark: white at 10%, white text and icon). Small muted group titles sit above each group, as in a Mac sidebar.
+- **Phone top bar:** Sticky Bar Frost, 3.5rem tall, section name in Title on the left, reminders on the right. No refresh button: in the installed app, pull down from the top of a page to reload.
 - **Back link:** One pattern everywhere: muted Body small text with a leading 1rem left arrow, above the title, naming the destination ("← All bills", "← Reports", "← Users"). It turns Ink on hover and keeps a taller tap area on a phone. Never a chevron icon button.
-- **Phone tab bar:** A floating Bar Frost pill inset 0.75rem from the sides and safe-area bottom, five equal tabs with a 1.25rem icon over a Label; the current tab is Link Blue and semibold.
+- **Phone tab bar:** A floating Bar Frost pill inset 0.75rem from the sides and safe-area bottom, five equal tabs with a 1.25rem icon over a Label; the current tab is Link Ink and semibold.
 
 ### Glass List Group (signature)
 A rounded-3xl glass `ul` with 7% hairline dividers. Each row is a full-width link, min 4rem tall: name (500, truncates) left and amount (600, tabular) right on the first line; a muted Label meta line below (mono number · status word · extra tags). A muted chevron shows on a phone only. Cancelled rows grey the name and strike the amount. On Invoices, groups fall under muted semibold day headings ("Today", "Yesterday", a date); a one-line muted summary with bold figures sits above all groups. Row hover is a 4% foreground wash.
@@ -318,7 +319,7 @@ A centred glass rounded-3xl card (max 28rem): "Page not found" in Display small,
 ### Do:
 - **Do** put lists in glass groups (rounded-3xl, 7% dividers) over the app backdrop.
 - **Do** write status as a word and back it with colour: red overdue/cancelled, green paid, full-weight Ink for unpaid and partly paid, muted for cash.
-- **Do** use pills for actions, search and filters, with one Counter Blue main action carrying the primary glow.
+- **Do** use pills for actions, search and filters, with one Counter Black main action carrying the primary shadow.
 - **Do** size all screen text in rem so it follows the Text size setting.
 - **Do** use tabular numerals and Indian money formatting for every figure; use example figures in any design board or doc.
 - **Do** keep the phone's main job reachable with one thumb: full-width primary pill, sideways-scrolling chips, rows at least 4rem tall.

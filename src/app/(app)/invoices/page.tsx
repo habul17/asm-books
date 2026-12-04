@@ -52,7 +52,7 @@ export default function InvoicesPage({ searchParams }: PageProps<"/invoices">) {
           </Link>
           <Link
             href="/invoices/new"
-            className={cn(buttonVariants({ size: "sm" }), "rounded-full shadow-[0_6px_20px_rgb(0_113_227/0.28)]")}
+            className={cn(buttonVariants({ size: "sm" }), "rounded-full shadow-[0_6px_20px_rgb(0_0_0/0.22)]")}
           >
             <PlusIcon /> New invoice
           </Link>

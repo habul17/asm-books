@@ -212,7 +212,7 @@ function shortMoney(n: number): string {
   return `₹${Math.round(n)}`;
 }
 
-/** Sales in blue, purchases in orange; they differ in lightness too, so they stay apart for everyone. */
+/** Sales in black (white in the dark), purchases in orange; they differ in lightness too, so they stay apart for everyone. */
 const SERIES = [
   { key: "sales", label: "Sales", color: "bg-tint" },
   { key: "purchases", label: "Purchases", color: "bg-[#f0a35e] dark:bg-[#ff9f0a]" },

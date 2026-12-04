@@ -62,7 +62,7 @@ function Button({
   )
 }
 
-/** The page's main action (New invoice, New bill…): a pill with a soft blue glow under it. */
-const PRIMARY_PILL = "rounded-full shadow-[0_6px_20px_rgb(0_113_227/0.28)]"
+/** The page's main action (New invoice, New bill…): a pill with a soft shadow under it. */
+const PRIMARY_PILL = "rounded-full shadow-[0_6px_20px_rgb(0_0_0/0.22)]"
 
 export { Button, buttonVariants, PRIMARY_PILL }

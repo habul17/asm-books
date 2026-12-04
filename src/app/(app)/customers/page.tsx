@@ -101,7 +101,7 @@ export default function CustomersPage({ searchParams }: PageProps<"/customers">)
           <Link
             href={customersHref({ id: "new" })}
             scroll={false}
-            className={cn(buttonVariants({ size: "sm" }), "rounded-full shadow-[0_6px_20px_rgb(0_113_227/0.28)]")}
+            className={cn(buttonVariants({ size: "sm" }), "rounded-full shadow-[0_6px_20px_rgb(0_0_0/0.22)]")}
           >
             <PlusIcon /> New customer
           </Link>

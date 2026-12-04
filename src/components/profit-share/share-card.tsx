@@ -156,7 +156,7 @@ export function ShareCard({
   );
 }
 
-/** A full-width blue link at the bottom of a card. */
+/** A full-width link at the bottom of a card. */
 export function CardLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Link
