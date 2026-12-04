@@ -7,7 +7,6 @@ import { cn } from "cn";
 import { ProductDetailPanel, ProductDetailSkeleton } from "@/components/catalogue/product-detail";
 import { ItemsTabs, ProductResults, ProductResultsSkeleton } from "@/components/catalogue/product-results";
 import { SearchBox } from "@/components/catalogue/search-box";
-import { RefreshButton } from "@/components/layout/refresh-button";
 import { PRIMARY_PILL } from "@/components/ui/button";
 import { readShow } from "@/lib/stock/item-status";
 
@@ -23,7 +22,7 @@ async function Results({ searchParams }: { searchParams: Promise<Params> }) {
   const id = Number(first(params.id)) || null;
   const show = readShow(first(params.show));
   return (
-    <div className={id ? "hidden lg:flex lg:flex-col lg:gap-3" : "flex flex-col gap-3"}>
+    <div className={id ? "hidden lg:flex lg:flex-col lg:gap-5" : "flex flex-col gap-5"}>
       <ItemsTabs query={q} show={show} />
       <ProductResults query={q} selectedId={id} show={show} />
     </div>
@@ -45,13 +44,11 @@ async function Detail({ searchParams }: { searchParams: Promise<Params> }) {
 
 export default function CataloguePage({ searchParams }: PageProps<"/catalogue">) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-5 md:gap-6">
       {/* On the phone this row stands in for the top bar, so the title sits where every other screen has it. */}
       <div className="flex items-center justify-between gap-2 max-md:-mt-4 max-md:h-14">
         <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Items</h1>
         <div className="flex items-center gap-2">
-          {/* The phone has no top bar here, so its refresh button sits with the others. */}
-          <RefreshButton className="glass size-9 rounded-full md:hidden [&_svg]:size-4" />
           <Link
             href="/catalogue/rate-list"
             aria-label="Read a rate list"
@@ -76,7 +73,7 @@ export default function CataloguePage({ searchParams }: PageProps<"/catalogue">)
       <Suspense fallback={<div className="h-(--control-h) rounded-full bg-muted" />}>
         <SearchBox />
       </Suspense>
-      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
         <Suspense fallback={<ProductResultsSkeleton />}>
           <Results searchParams={searchParams} />
         </Suspense>

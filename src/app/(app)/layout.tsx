@@ -8,7 +8,7 @@ import {
   SidebarLinks,
 } from "@/components/layout/app-nav";
 import { MobileHeaderGate } from "@/components/layout/mobile-header-gate";
-import { RefreshButton } from "@/components/layout/refresh-button";
+import { PullToRefresh } from "@/components/layout/pull-to-refresh";
 import { TopBarTitle } from "@/components/layout/top-bar-title";
 import {
   ReminderBell,
@@ -25,13 +25,12 @@ const Brand = () => (
   </Link>
 );
 
-/** The phone's top bar: the screen's name, refresh and the reminders bell. */
+/** The phone's top bar: the screen's name and the reminders bell. Pull down to refresh. */
 const MobileHeader = ({ title }: { title?: ReactNode }) => (
   <header className="glass-bar sticky top-0 z-30 border-b border-foreground/5 md:hidden print:hidden">
     <div className="flex h-14 items-center gap-3 px-4">
       <div className="min-w-0 flex-1">{title}</div>
       <div className="flex shrink-0 items-center gap-1">
-        <RefreshButton />
         <Suspense fallback={<ReminderBellView count={0} />}>
           <ReminderBell />
         </Suspense>
@@ -55,12 +54,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         <div className="glass flex min-h-0 flex-1 flex-col gap-6 overflow-x-hidden overflow-y-auto rounded-3xl px-3 py-4">
           <div className="flex items-center justify-between gap-2 pr-1 pl-3">
             <Brand />
-            <div className="flex items-center gap-1">
-              <RefreshButton />
-              <Suspense fallback={<ReminderBellView count={0} />}>
-                <ReminderBell />
-              </Suspense>
-            </div>
+            <Suspense fallback={<ReminderBellView count={0} />}>
+              <ReminderBell />
+            </Suspense>
           </div>
           <Suspense fallback={<SidebarLinks pathname={null} isOwner={false} />}>
             <SidebarForViewer />
@@ -79,6 +75,7 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         </main>
       </div>
 
+      <PullToRefresh />
       <Suspense fallback={<BottomTabsView pathname={null} />}>
         <BottomTabs />
       </Suspense>

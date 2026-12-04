@@ -76,12 +76,6 @@ export async function ProductResults({
 
   return (
     <section aria-label="Search results" className="grid grid-cols-[2.75rem_minmax(0,1fr)_auto_auto] gap-x-3">
-      <div className={cn(ROW, "px-4 pb-1.5 text-xs font-medium text-muted-foreground sm:px-5")}>
-        <span />
-        <span>Part</span>
-        <span className="text-right">Stock</span>
-        <span className="text-right">Price</span>
-      </div>
       {items.length === 0 ? (
         <p className="col-span-4 rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {EMPTY[show]}
@@ -101,7 +95,7 @@ export async function ProductResults({
                   aria-current={selected ? "true" : undefined}
                   className={cn(
                     ROW,
-                    "min-h-16 items-center px-4 py-2.5 transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] sm:px-5",
+                    "min-h-18 items-center px-4 py-3.5 transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] sm:px-5",
                     selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
                   )}
                 >
@@ -125,9 +119,8 @@ export async function ProductResults({
                     <span className={cn("text-sm", tag ? "font-semibold" : "font-medium", STATUS_COLOR[p.status])}>
                       {formatQty(p.stockQty)}
                     </span>
-                    <span className={cn("text-xs", tag ? cn("font-medium", STATUS_COLOR[p.status]) : "text-muted-foreground")}>
-                      {tag ?? p.unit}
-                    </span>
+                    {/* Only a warning goes under the count; the unit (Nos) is left out to keep rows calm. */}
+                    {tag && <span className={cn("text-xs font-medium", STATUS_COLOR[p.status])}>{tag}</span>}
                   </span>
                   <span className="flex flex-col items-end whitespace-nowrap tabular-nums">
                     <span className="text-sm font-medium">{formatMoney(p.price)}</span>
@@ -150,16 +143,15 @@ export async function ProductResults({
 
 export function ProductResultsSkeleton() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-5">
       <div className="flex gap-2">
         {[12, 20, 12, 13].map((w, i) => (
           <Skeleton key={i} className="h-(--control-h-sm) rounded-full" style={{ width: `${w * 0.25}rem` }} />
         ))}
       </div>
-      <Skeleton className="mx-4 h-3 w-1/2" />
       <div className="glass flex flex-col divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
         {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="flex min-h-16 items-center gap-3 px-4 py-2.5 sm:px-5">
+          <div key={i} className="flex min-h-18 items-center gap-4 px-4 py-3.5 sm:px-5">
             <Skeleton className="size-11 rounded-lg" />
             <div className="flex flex-1 flex-col gap-1.5">
               <Skeleton className="h-4 w-3/4" />
