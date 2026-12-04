@@ -57,7 +57,10 @@ async function Payment({ params }: { params: PageProps<"/payments-made/[id]">["p
         {!final && payment.cancelReason && <span>Cancelled: {payment.cancelReason}</span>}
       </p>
 
-      <PaymentVoucher payment={payment} business={business} />
+      {/* Clips the tilted CANCELLED stamp on narrow screens so the page never scrolls sideways; print is untouched. */}
+      <div className="overflow-x-clip print:overflow-visible">
+        <PaymentVoucher payment={payment} business={business} />
+      </div>
 
       <DocumentAttachments link={{ vendorPaymentId: payment.id }} folder="payments" hint="Keep a photo of the payment screenshot or receipt here." />
       <OwnerOnlyBlock>

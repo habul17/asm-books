@@ -6,10 +6,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { readPeriod } from "@/lib/stock/movement";
 import { stockMovement } from "@/server/movement";
 import { SectionTip } from "@/components/layout/section-tips";
+import { OwnerOnly } from "@/components/users/user-bits";
+import { isOwner, requireUser } from "@/server/auth";
 
 export const metadata: Metadata = { title: "Fast & Slow" };
 
 async function Body({ searchParams }: { searchParams: PageProps<"/fast-slow">["searchParams"] }) {
+  // Staff never see it in the menu; an opened link gets a plain message instead of an error.
+  if (!isOwner(await requireUser())) return <OwnerOnly what="see Fast & Slow" />;
   const days = readPeriod((await searchParams).days);
   const { rows } = await stockMovement(days);
   return <MovementList key={days} rows={rows} days={days} />;

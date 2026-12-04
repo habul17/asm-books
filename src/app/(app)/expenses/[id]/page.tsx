@@ -53,7 +53,10 @@ async function Expense({ params }: { params: PageProps<"/expenses/[id]">["params
         </p>
       )}
 
-      <ExpenseVoucher expense={expense} business={business} />
+      {/* Clips the tilted CANCELLED stamp on narrow screens so the page never scrolls sideways; print is untouched. */}
+      <div className="overflow-x-clip print:overflow-visible">
+        <ExpenseVoucher expense={expense} business={business} />
+      </div>
 
       <DocumentAttachments
         link={{ expenseId: expense.id }}
