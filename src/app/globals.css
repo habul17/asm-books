@@ -272,6 +272,20 @@
   html {
     @apply font-sans;
   }
+  /* Browser-drawn controls (checkboxes, radios, sliders) use the ink colour, never the default blue. */
+  :root {
+    accent-color: var(--foreground);
+  }
+  /* The browser's own clear (×) in search boxes is blue; draw it in the muted ink instead. */
+  input[type="search"]::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    cursor: pointer;
+    background-color: var(--muted-foreground);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
   /* No scroll bars anywhere: pages and lists still scroll with the mouse wheel, trackpad or finger. */
   * {
     scrollbar-width: none;

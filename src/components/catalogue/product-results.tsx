@@ -75,6 +75,7 @@ export async function ProductResults({
   show: ItemsShow;
 }) {
   const { total, items } = await searchProducts(query, undefined, show);
+  const searched = query.trim() !== "";
 
   return (
     <section aria-label="Search results" className="grid grid-cols-[3.75rem_minmax(0,1fr)_auto_auto] gap-x-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto_auto]">
@@ -88,6 +89,51 @@ export async function ProductResults({
           {items.map((p) => {
             const selected = p.id === selectedId;
             const tag = STATUS_TEXT[p.status];
+            const rowClass = cn(
+              "transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06]",
+              selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
+            );
+            if (searched) {
+              // A search finds a few parts, so each gets room: big photo, the whole name, stock and price.
+              return (
+                <li key={p.id} className="col-span-4">
+                  <Link
+                    href={href(query, p.id, show)}
+                    scroll={false}
+                    data-product-result
+                    aria-current={selected ? "true" : undefined}
+                    className={cn(rowClass, "flex items-start gap-4 px-4 py-4 sm:px-5")}
+                  >
+                    <PartPhoto photo={p.photo} className="size-20" />
+                    <span className="flex min-w-0 flex-1 flex-col gap-1">
+                      <span
+                        className={cn(
+                          "text-[0.9375rem] leading-snug font-semibold break-words",
+                          !p.active && "text-muted-foreground line-through",
+                        )}
+                      >
+                        {p.description}
+                      </span>
+                      <span className="text-sm break-words text-muted-foreground">
+                        {!p.active && <span className="font-medium text-destructive">Switched off · </span>}
+                        {p.partNo && <span className="font-medium text-foreground">{p.partNo}</span>}
+                        {p.partNo && p.category ? " · " : ""}
+                        {p.category}
+                      </span>
+                      <span className="mt-1 flex items-end justify-between gap-3 tabular-nums">
+                        <span className={cn("text-sm font-medium", tag ? STATUS_COLOR[p.status] : "text-muted-foreground")}>
+                          {formatQty(p.stockQty)} in stock{tag && tag !== "out" ? ` · ${tag}` : ""}
+                        </span>
+                        <span className="flex flex-col items-end whitespace-nowrap">
+                          <span className="text-base font-semibold">{formatMoney(p.price)}</span>
+                          {p.cost != null && <span className="text-xs text-muted-foreground">cost {formatMoney(p.cost)}</span>}
+                        </span>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            }
             return (
               <li key={p.id} className={ROW}>
                 <Link
@@ -95,11 +141,7 @@ export async function ProductResults({
                   scroll={false}
                   data-product-result
                   aria-current={selected ? "true" : undefined}
-                  className={cn(
-                    ROW,
-                    "min-h-18 items-center px-4 py-3.5 transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] sm:px-5",
-                    selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
-                  )}
+                  className={cn(ROW, rowClass, "min-h-18 items-center px-4 py-3.5 sm:px-5")}
                 >
                   <PartPhoto photo={p.photo} className="size-11" />
                   <span className="flex min-w-0 flex-col gap-0.5">
