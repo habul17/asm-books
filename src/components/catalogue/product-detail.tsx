@@ -18,9 +18,10 @@ import { SellingPricePicker } from "./selling-price-picker";
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-1">
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="text-sm">{children}</dd>
+    // Phone: label on the left, value on the right, one row each. Wider screens: a grid of label-over-value.
+    <div className="flex items-baseline justify-between gap-4 sm:flex-col sm:justify-start sm:gap-1">
+      <dt className="text-sm text-muted-foreground sm:text-xs">{label}</dt>
+      <dd className="flex min-w-0 flex-col items-end gap-0.5 text-right text-sm sm:items-start sm:text-left">{children}</dd>
     </div>
   );
 }
@@ -129,9 +130,13 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
             <span className="sr-only">Open the photo of {p.partNo}</span>
           </a>
         )}
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <dl className="flex flex-col gap-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
           <Fact label="Brand">{p.brand ?? "—"}</Fact>
-          <Fact label="Category">{[p.categoryGroup, p.category].filter(Boolean).join(" › ") || "—"}</Fact>
+          <Fact label="Category">
+            {/* The part's own category first; the long group it sits in goes small underneath. */}
+            <span>{p.category ?? p.categoryGroup ?? "—"}</span>
+            {p.category && p.categoryGroup && <span className="text-xs text-muted-foreground">in {p.categoryGroup}</span>}
+          </Fact>
           <Fact label="HSN code">{p.hsn ?? "—"}</Fact>
           <Fact label="GST">{p.gstRate != null ? `${p.gstRate}%` : "Default"}</Fact>
           {p.canEdit && (
@@ -139,8 +144,10 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
               <Fact label="Purchase price (sells next)">
                 <strong className="tabular-nums" title={p.purchasePrice != null ? `₹${p.purchasePrice}` : undefined}>
                   {formatMoney(p.purchasePrice)}
-                </strong>{" "}
-                <PriceChange change={p.sellsNextChange} against="price list" />
+                </strong>
+                <span className="text-xs whitespace-nowrap">
+                  <PriceChange change={p.sellsNextChange} against="price list" />
+                </span>
               </Fact>
               <Fact label="Reference price list">
                 <span className="tabular-nums">{formatMoney(p.referencePrice)}</span>
