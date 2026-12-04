@@ -102,7 +102,7 @@ export async function ProductResults({
                   className={cn(
                     ROW,
                     "min-h-16 items-center px-4 py-2.5 transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06] sm:px-5",
-                    selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10",
+                    selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
                   )}
                 >
                   <PartPhoto photo={p.photo} className="size-11 rounded-lg" />

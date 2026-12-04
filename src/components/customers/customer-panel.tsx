@@ -32,7 +32,7 @@ import { dataKey } from "@/lib/data-key";
 const PANEL = "glass flex flex-col gap-6 rounded-3xl p-4 sm:p-6 md:mt-8";
 
 /** A white inset group inside the card, like an iPhone settings group. */
-const GROUP = "overflow-hidden rounded-2xl border border-foreground/5 bg-white/70 dark:bg-white/[0.06]";
+const GROUP = "overflow-hidden rounded-2xl border border-foreground/5 bg-white/70 dark:bg-white/[0.06] plain:bg-foreground/[0.035]";
 
 const PILL = (variant: "outline" | "default" = "outline") =>
   cn(buttonVariants({ variant, size: "sm" }), "rounded-full");

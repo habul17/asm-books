@@ -3,6 +3,8 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* The plain look (Settings → Look): solid cards instead of frosted glass. */
+@custom-variant plain (&:is(.plain *));
 
 /*
  * Text sizes on screen. Small print is 13px and body text 15px, so lists stay easy to read
@@ -187,6 +189,37 @@
   --bar: rgb(24 24 28 / 0.72);
   --tint: #2997ff;
   --good: #30d158;
+}
+
+/*
+ * The plain look: no colour glows, solid cards on a calm grey (light) or black (dark) page,
+ * like the iPhone's own Settings. Same layout and blue; only the surfaces change.
+ */
+.plain {
+  --canvas: #f2f2f7;
+  --glow-1: transparent;
+  --glow-2: transparent;
+  --glow-3: transparent;
+  --glow-4: transparent;
+  --backdrop-top: linear-gradient(transparent, transparent);
+  --glass: #ffffff;
+  --glass-hover: #f7f7fa;
+  --glass-border: rgb(15 23 42 / 0.07);
+  --glass-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+  --bar: rgb(249 249 251 / 0.9);
+}
+.plain.dark {
+  --canvas: #000000;
+  --glass: #1c1c1e;
+  --glass-hover: #2c2c2e;
+  --glass-border: rgb(255 255 255 / 0.07);
+  --glass-shadow: none;
+  --bar: rgb(22 22 24 / 0.9);
+}
+/* Solid cards have nothing behind them to blur; skipping it also keeps scrolling smooth. */
+.plain .glass {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* A frosted-glass card: see-through, blurring the soft colours behind it. */

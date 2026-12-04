@@ -13,11 +13,12 @@ import { isActive, isFormPage, moduleGroupsFor, TAB_MODULES } from "./modules";
 const MORE_PATHS = ["/more", "/reminders", "/notes", "/banking", "/profit-share", "/reports", "/business", "/settings", "/price-lists", "/payments", "/recurring", "/credit-notes", "/sales", "/eway-bills", "/vendors", "/purchase-orders", "/bills", "/payments-made", "/purchase-returns", "/expenses", "/stock", "/fast-slow", "/inventory-adjustments", "/users", "/documents", "/backup", "/account"];
 
 const sideLink = "flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-colors";
-const sideLinkIdle = "hover:bg-white/55 dark:hover:bg-white/[0.07]";
+const sideLinkIdle = "hover:bg-white/55 dark:hover:bg-white/[0.07] plain:hover:bg-foreground/[0.05]";
 /** The current page: a raised white pill with blue text, like the selected row in a Mac sidebar. */
+// The plain look has a white sidebar, so there it is a light blue pill.
 // In dark mode the words are white (blue on the grey highlight is too faint); the icon stays blue.
 const sideLinkActive =
-  "bg-white text-tint shadow-[0_1px_3px_rgb(15_23_42/0.08)] dark:bg-white/10 dark:text-foreground dark:shadow-none";
+  "bg-white text-tint shadow-[0_1px_3px_rgb(15_23_42/0.08)] dark:bg-white/10 dark:text-foreground dark:shadow-none plain:bg-tint/10 plain:shadow-none";
 
 /**
  * Desktop sidebar: the built modules, grouped. `pathname` marks the current

@@ -86,7 +86,7 @@ export function ShareTable({ share, withdrawn }: { share: Record<Partner, Partne
             key={p}
             role="group"
             aria-label={`${PARTNER_NAMES[p]}'s share`}
-            className="flex flex-col gap-2 rounded-2xl border border-foreground/5 bg-white/70 p-3.5 sm:gap-2.5 sm:p-5 dark:bg-white/[0.06]"
+            className="flex flex-col gap-2 rounded-2xl border border-foreground/5 bg-white/70 p-3.5 sm:gap-2.5 sm:p-5 dark:bg-white/[0.06] plain:bg-foreground/[0.035]"
           >
             <h3 className="font-semibold">{PARTNER_NAMES[p]}</h3>
             <dl className="flex flex-col gap-1.5">

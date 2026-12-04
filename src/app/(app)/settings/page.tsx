@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { TextSizePicker } from "@/components/layout/text-size";
-import { ThemePicker } from "@/components/layout/theme-picker";
+import { LookPicker, ThemePicker } from "@/components/layout/theme-picker";
 import { SectionTip } from "@/components/layout/section-tips";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -16,6 +16,7 @@ export default function SettingsPage() {
         </h1>
       </div>
       <TextSizePicker />
+      <LookPicker />
       <ThemePicker />
     </div>
   );

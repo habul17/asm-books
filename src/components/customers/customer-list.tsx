@@ -63,7 +63,7 @@ export async function CustomerList({
                   aria-current={selected ? "true" : undefined}
                   className={cn(
                     "flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-foreground/[0.04] sm:px-5",
-                    selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10",
+                    selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
                   )}
                 >
                   <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">

@@ -259,6 +259,8 @@ Depth comes from translucency, not stacked shadows. Glass panels blur and satura
 ### Named Rules
 **The One Material Rule.** A surface is either the backdrop or glass. Don't add bordered opaque cards inside glass screens.
 
+**The Plain Look.** Settings → Look offers Colourful glass (default) or Plain, each in light or dark. Plain is a `.plain` class on `<html>` that only swaps tokens: no glows, solid `--glass` cards (white on #f2f2f7, or #1c1c1e on black), no card blur. Build every screen with `glass`, `glass-bar` and the tokens, never hard-coded colours, so it works in all four. A white highlight that sits on a card needs a `plain:` fill (selected rows and the sidebar use `plain:bg-tint/10`).
+
 ## Shapes
 
 Soft and continuous. Groups, cards, the Save bar and empty states use rounded-3xl (1.375rem); sidebar links use rounded-xl; every button (the base Button is a full pill), search field, chip and the tab bar is a full pill. Row hover is a 4% foreground wash clipped by the group's radius. Empty states are dashed rounded-3xl outlines. The base radius is 0.625rem with the scale derived from it.

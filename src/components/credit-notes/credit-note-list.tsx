@@ -39,7 +39,7 @@ export async function CreditNoteList({
           className={cn(
             "flex flex-col divide-y",
             compact
-              ? "overflow-hidden rounded-2xl border border-foreground/5 bg-white/70 text-sm divide-foreground/[0.07] dark:bg-white/[0.06]"
+              ? "overflow-hidden rounded-2xl border border-foreground/5 bg-white/70 text-sm divide-foreground/[0.07] dark:bg-white/[0.06] plain:bg-foreground/[0.035]"
               : "glass divide-foreground/[0.07] overflow-hidden rounded-3xl",
           )}
         >
