@@ -62,7 +62,7 @@ export async function CustomerList({
                   data-customer-result
                   aria-current={selected ? "true" : undefined}
                   className={cn(
-                    "flex min-h-14 items-center gap-3 px-4 py-3 transition-colors hover:bg-foreground/[0.04] sm:px-5",
+                    "flex min-h-14 items-center gap-4 px-4 py-4 transition-colors hover:bg-foreground/[0.04] sm:px-5",
                     selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
                   )}
                 >

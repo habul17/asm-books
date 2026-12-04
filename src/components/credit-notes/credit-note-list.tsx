@@ -49,17 +49,17 @@ export async function CreditNoteList({
                 href={`/credit-notes/${note.id}`}
                 className={cn(
                   "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 hover:bg-foreground/[0.04]",
-                  "px-4 py-3",
+                  "px-4 py-4 sm:px-5",
                   note.status === "cancelled" && "opacity-60",
                 )}
               >
-                <span className="truncate font-medium">{compact ? <span className="font-mono text-xs">{note.number}</span> : note.customerName}</span>
+                <span className="font-medium break-words">{compact ? <span className="font-mono text-xs">{note.number}</span> : note.customerName}</span>
                 <span className={cn("text-right font-medium tabular-nums", note.status === "cancelled" && "line-through")}>
                   {formatMoney(note.grandTotal)}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
+                <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
                   {!compact && <span className="font-mono">{note.number} · </span>}
-                  {formatDate(note.date)} · against {note.invoiceNumber}
+                  <span className="whitespace-nowrap">{formatDate(note.date)}</span> · against {note.invoiceNumber}
                 </span>
                 <span className="flex justify-end">
                   {note.status === "cancelled" ? (

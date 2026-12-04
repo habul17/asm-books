@@ -24,13 +24,13 @@ function Rows({ rows, today, empty }: { rows: EwayRow[]; today: string; empty: s
         <li key={`${r.type}-${r.id}`}>
           <Link
             href={hrefFor(r)}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]"
           >
-            <span className="truncate font-medium">{r.customerName}</span>
+            <span className="font-medium break-words">{r.customerName}</span>
             <span className="text-right font-medium tabular-nums">{formatMoney(r.grandTotal)}</span>
-            <span className="truncate text-xs text-muted-foreground">
+            <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
               {r.type === "invoice" ? "Invoice" : "Challan"} <span className="font-mono">{r.number}</span> ·{" "}
-              {formatDate(r.date)}
+              <span className="whitespace-nowrap">{formatDate(r.date)}</span>
             </span>
             <span className="flex justify-end gap-1 text-xs">
               {r.ewayBillNo ? (
@@ -38,9 +38,9 @@ function Rows({ rows, today, empty }: { rows: EwayRow[]; today: string; empty: s
                   <span className="font-mono">{r.ewayBillNo}</span>
                   {r.ewayValidUntil &&
                     (r.ewayValidUntil < today ? (
-                      <Badge variant="secondary">expired {formatDate(r.ewayValidUntil)}</Badge>
+                      <Badge variant="secondary">expired <span className="whitespace-nowrap">{formatDate(r.ewayValidUntil)}</span></Badge>
                     ) : (
-                      <Badge variant="outline">till {formatDate(r.ewayValidUntil)}</Badge>
+                      <Badge variant="outline">till <span className="whitespace-nowrap">{formatDate(r.ewayValidUntil)}</span></Badge>
                     ))}
                 </>
               ) : (

@@ -24,17 +24,17 @@ export async function AdjustmentList({ filters }: { filters: AdjustmentFilters }
               <Link
                 href={`/inventory-adjustments/${a.id}`}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]",
                   a.status === "cancelled" && "opacity-60",
                 )}
               >
-                <span className="truncate font-medium">{a.reason}</span>
+                <span className="font-medium break-words">{a.reason}</span>
                 <span className={cn("text-right font-medium tabular-nums", a.status === "cancelled" && "line-through")}>
                   {a.netQty > 0 ? "+" : a.netQty < 0 ? "−" : ""}
                   {formatQty(Math.abs(a.netQty))}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  <span className="font-mono">{a.number}</span> · {formatDate(a.date)} · {a.lineCount} item
+                <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
+                  <span className="font-mono">{a.number}</span> · <span className="whitespace-nowrap">{formatDate(a.date)}</span> · {a.lineCount} item
                   {a.lineCount === 1 ? "" : "s"}
                 </span>
                 <span className="flex justify-end">

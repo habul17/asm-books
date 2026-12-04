@@ -33,17 +33,17 @@ export async function MoneyEntryList({ filters }: { filters: MoneyEntryFilters }
                 <Link
                   href={`/banking/${e.id}`}
                   className={cn(
-                    "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
+                    "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]",
                     cancelled && "opacity-60",
                   )}
                 >
-                  <span className="truncate font-medium">{info.label}</span>
+                  <span className="font-medium break-words">{info.label}</span>
                   <span className={cn("text-right font-medium tabular-nums", cancelled && "line-through")}>
                     {SIGN[info.flow]}
                     {formatMoney(e.amount)}
                   </span>
-                  <span className="truncate text-xs text-muted-foreground">
-                    {formatDate(e.date)}
+                  <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
+                    <span className="whitespace-nowrap">{formatDate(e.date)}</span>
                     {e.party && <> · {e.party}</>}
                   </span>
                   <span className="flex justify-end">

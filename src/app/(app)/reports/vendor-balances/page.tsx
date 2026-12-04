@@ -27,13 +27,13 @@ async function Body() {
             <li key={v.id}>
               <Link
                 href={`/vendors/${v.id}`}
-                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 hover:bg-foreground/[0.04]"
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]"
               >
-                <span className="truncate font-medium">{v.name}</span>
+                <span className="font-medium break-words">{v.name}</span>
                 <span className={`text-right font-medium tabular-nums ${v.balance < 0 ? "text-emerald-600 dark:text-emerald-400" : ""}`}>
                   {formatMoney(Math.abs(v.balance))}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
+                <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
                   {[v.mobile, v.city].filter(Boolean).join(" · ") || "—"}
                   {" · "}
                   {v.lastPaid ? `last paid ${formatDate(v.lastPaid)}` : "never paid"}

@@ -21,16 +21,16 @@ export function DocumentRows({ items, open = false }: { items: DocumentListItem[
           <li key={d.id} className="flex items-center">
             <Link
               href={`/documents/${d.id}`}
-              className="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]"
+              className="grid min-w-0 flex-1 grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]"
             >
               <Icon className="row-span-2 size-5 text-muted-foreground" aria-hidden />
               <span className="flex min-w-0 items-center gap-1.5 font-medium">
-                <span className="truncate">{d.title}</span>
+                <span className="break-words">{d.title}</span>
                 {d.ownerOnly && <LockIcon className="size-3.5 shrink-0 text-muted-foreground" aria-label="Owner only" />}
               </span>
               <span className="text-right text-xs text-muted-foreground tabular-nums">{formatBytes(d.size)}</span>
-              <span className="truncate text-xs text-muted-foreground">
-                {folderName(d.folder)} · {formatDate(d.docDate ?? addedOn(d.createdAt))}
+              <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
+                {folderName(d.folder)} · <span className="whitespace-nowrap">{formatDate(d.docDate ?? addedOn(d.createdAt))}</span>
                 {d.billNo && <> · bill {d.billNo}</>}
                 {d.expenseNumber && <> · expense {d.expenseNumber}</>}
                 {d.paymentNumber && <> · payment {d.paymentNumber}</>}

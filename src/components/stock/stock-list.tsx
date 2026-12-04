@@ -118,21 +118,21 @@ export function StockList({ items, owner }: { items: StockRow[]; owner: boolean 
             <li key={r.id}>
               <Link
                 href={`/catalogue?id=${r.id}`}
-                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-3 py-2.5 text-sm transition-colors hover:bg-foreground/[0.04]"
+                className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 px-4 py-4 text-sm sm:px-5 transition-colors hover:bg-foreground/[0.04]"
               >
-                <PartPhoto photo={r.photo} />
-                <span className="min-w-0">
-                  <span className="line-clamp-2 break-words">
-                    <span className="font-mono font-semibold">{r.partNo}</span> {r.description}
-                  </span>
-                  <span className={`block text-xs tabular-nums ${r.stockQty < 0 ? "text-destructive" : "text-muted-foreground"}`}>
+                <PartPhoto photo={r.photo} size="md" />
+                {/* Like Fast & Slow: part no, the name, then how many, each on its own line. */}
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span className="text-[0.9375rem] font-semibold tabular-nums">{r.partNo}</span>
+                  <span className="line-clamp-2 leading-snug break-words">{r.description}</span>
+                  <span className={`text-[0.8125rem] tabular-nums ${r.stockQty < 0 ? "text-destructive" : "text-muted-foreground"}`}>
                     {formatQty(r.stockQty)} {r.unit}
                     {owner && r.lots && r.lots.length > 0 && (r.lots.length === 1 ? ` ${lotsText(r.lots)}` : ` · ${lotsText(r.lots)}`)}
                   </span>
                 </span>
                 <span className="text-right tabular-nums">
                   {owner ? (
-                    <span className="font-medium">{formatMoney(r.value)}</span>
+                    <span className="font-semibold">{formatMoney(r.value)}</span>
                   ) : (
                     <span className="font-medium">
                       {formatQty(r.stockQty)} <span className="text-xs text-muted-foreground">{r.unit}</span>

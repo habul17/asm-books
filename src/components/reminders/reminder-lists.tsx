@@ -39,20 +39,20 @@ export function LatePayerList({
           ),
         );
         return (
-          <li key={p.id} className="flex flex-col gap-2 px-4 py-3">
+          <li key={p.id} className="flex flex-col gap-2.5 px-4 py-4 sm:px-5">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
               <Link
                 href={customersHref({ id: p.id })}
-                className="truncate font-medium hover:underline"
+                className="font-medium break-words hover:underline"
               >
                 {p.name}
               </Link>
               <span className="text-right font-semibold tabular-nums">
                 {formatMoney(p.lateAmount)}
               </span>
-              <span className="truncate text-xs text-muted-foreground">
+              <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
                 Not paid for {plural(p.days, "day")} · oldest bill{" "}
-                {formatDate(p.oldestDate)} · {plural(p.bills.length, "bill")}
+                <span className="whitespace-nowrap">{formatDate(p.oldestDate)}</span> · {plural(p.bills.length, "bill")}
               </span>
               <span className="text-right text-xs text-muted-foreground">
                 {p.balance > p.lateAmount
@@ -110,9 +110,9 @@ export function LowStockRows({ items }: { items: LowStockRow[] }) {
         <li key={p.id}>
           <Link
             href={`/catalogue?id=${p.id}`}
-            className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 hover:bg-foreground/[0.04]"
+            className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]"
           >
-            <span className="truncate font-medium">{p.description}</span>
+            <span className="font-medium break-words">{p.description}</span>
             <span
               className={`text-right font-medium tabular-nums ${p.stockQty < 0 ? "text-destructive" : ""}`}
             >
@@ -121,7 +121,7 @@ export function LowStockRows({ items }: { items: LowStockRow[] }) {
                 {p.unit}
               </span>
             </span>
-            <span className="truncate font-mono text-xs text-muted-foreground">
+            <span className="font-mono text-xs leading-snug break-words text-muted-foreground">
               {p.partNo}
             </span>
             <span className="flex justify-end">

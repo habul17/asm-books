@@ -47,11 +47,11 @@ async function Users() {
             <Link
               href={`/users/${u.id}`}
               className={cn(
-                "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
+                "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]",
                 !u.active && "opacity-60",
               )}
             >
-              <span className="truncate font-medium">
+              <span className="font-medium break-words">
                 {u.name}
                 {u.id === data.me.id && <span className="font-normal text-muted-foreground"> (you)</span>}
               </span>
@@ -60,8 +60,8 @@ async function Users() {
                 {u.lockedUntil && u.lockedUntil > new Date() && <Badge variant="destructive">locked</Badge>}
                 <Badge variant={u.role === "owner" ? "default" : "secondary"}>{ROLE_LABELS[u.role]}</Badge>
               </span>
-              <span className="col-span-2 truncate text-xs text-muted-foreground">
-                <span className="font-mono">{u.username}</span> · last signed in {formatDateTime(u.lastLoginAt)}
+              <span className="col-span-2 text-[0.8125rem] leading-snug break-words text-muted-foreground">
+                <span className="font-mono">{u.username}</span> · last signed in <span className="whitespace-nowrap">{formatDateTime(u.lastLoginAt)}</span>
               </span>
             </Link>
           </li>

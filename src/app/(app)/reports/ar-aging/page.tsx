@@ -15,7 +15,7 @@ async function Body() {
   if (rows.length === 0) return <EmptyReport>Nobody owes you anything right now.</EmptyReport>;
   return (
     <>
-      <p className="text-sm font-medium">As on {formatDate(today)}</p>
+      <p className="text-sm font-medium">As on <span className="whitespace-nowrap">{formatDate(today)}</span></p>
       <Figures
         title="All customers"
         rows={[
@@ -30,11 +30,11 @@ async function Body() {
         <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {rows.map((r) => (
             <li key={r.id}>
-              <Link href={customersHref({ id: r.id })} className="flex flex-col gap-2 px-4 py-3 hover:bg-foreground/[0.04]">
+              <Link href={customersHref({ id: r.id })} className="flex flex-col gap-2.5 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]">
                 <span className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3">
-                  <span className="truncate font-medium">{r.name}</span>
+                  <span className="font-medium break-words">{r.name}</span>
                   <span className="text-right font-semibold tabular-nums">{formatMoney(r.total)}</span>
-                  <span className="truncate text-xs text-muted-foreground">
+                  <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
                     {[r.mobile, r.city].filter(Boolean).join(" · ") || "—"}
                   </span>
                   <span className="text-right text-xs text-muted-foreground">

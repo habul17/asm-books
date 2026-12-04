@@ -25,16 +25,16 @@ export async function PurchaseReturnList({ filters }: { filters: PurchaseReturnF
               <Link
                 href={`/purchase-returns/${r.id}`}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]",
                   r.status === "cancelled" && "opacity-60",
                 )}
               >
-                <span className="truncate font-medium">{r.vendorName}</span>
+                <span className="font-medium break-words">{r.vendorName}</span>
                 <span className={cn("text-right font-medium tabular-nums", r.status === "cancelled" && "line-through")}>
                   {formatMoney(r.grandTotal)}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  <span className="font-mono">{r.number}</span> · {formatDate(r.date)} · {r.reason}
+                <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
+                  <span className="font-mono">{r.number}</span> · <span className="whitespace-nowrap">{formatDate(r.date)}</span> · {r.reason}
                   {r.billRef && <> · bill {r.billRef}</>}
                 </span>
                 <span className="flex justify-end">

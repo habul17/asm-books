@@ -23,11 +23,11 @@ async function Body() {
           <li key={p.id}>
             <Link
               href={`/catalogue?id=${p.id}`}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 hover:bg-foreground/[0.04]"
+              className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]"
             >
-              <span className="truncate font-medium">{p.description}</span>
+              <span className="font-medium break-words">{p.description}</span>
               <span className="text-right font-medium tabular-nums">{formatMoney(p.value)}</span>
-              <span className="truncate text-xs text-muted-foreground">
+              <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
                 <span className="font-mono">{p.partNo}</span> · {p.lastSold ? `Last sold ${formatDate(p.lastSold)}` : "Never sold"}
               </span>
               <span className="text-right text-xs text-muted-foreground tabular-nums">

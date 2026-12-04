@@ -26,16 +26,16 @@ export async function VendorPaymentList({ filters, limit }: { filters: VendorPay
               <Link
                 href={`/payments-made/${p.id}`}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]",
                   p.status === "cancelled" && "opacity-60",
                 )}
               >
-                <span className="truncate font-medium">{p.vendorName}</span>
+                <span className="font-medium break-words">{p.vendorName}</span>
                 <span className={cn("text-right font-medium tabular-nums", p.status === "cancelled" && "line-through")}>
                   {formatMoney(p.amount)}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  <span className="font-mono">{p.number}</span> · {formatDate(p.date)}
+                <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
+                  <span className="font-mono">{p.number}</span> · <span className="whitespace-nowrap">{formatDate(p.date)}</span>
                   {p.reference && <> · {p.reference}</>}
                 </span>
                 <span className="flex justify-end">

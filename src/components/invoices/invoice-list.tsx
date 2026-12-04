@@ -87,11 +87,11 @@ export async function InvoiceList({ filters, pickForReturn }: { filters: Invoice
                   <li key={inv.id}>
                     <Link
                       href={pickForReturn ? `/credit-notes/new?invoice=${inv.id}` : `/invoices/${inv.id}`}
-                      className="flex min-h-16 items-center gap-3 px-4 py-3 transition-colors hover:bg-foreground/[0.04] sm:px-5"
+                      className="flex min-h-16 items-center gap-4 px-4 py-4 transition-colors hover:bg-foreground/[0.04] sm:px-5"
                     >
-                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                      <span className="flex min-w-0 flex-1 flex-col gap-1">
                         <span className="flex items-baseline justify-between gap-3">
-                          <span className={cn("truncate font-medium", cancelled && "text-muted-foreground")}>
+                          <span className={cn("font-medium break-words", cancelled && "text-muted-foreground")}>
                             {inv.customerName}
                           </span>
                           <span
@@ -103,7 +103,7 @@ export async function InvoiceList({ filters, pickForReturn }: { filters: Invoice
                             {formatMoney(inv.grandTotal)}
                           </span>
                         </span>
-                        <span className="flex flex-wrap items-baseline gap-x-1.5 text-xs text-muted-foreground">
+                        <span className="flex flex-wrap items-baseline gap-x-1.5 text-[0.8125rem] text-muted-foreground">
                           <span className="font-mono">{inv.number}</span>
                           <span aria-hidden>·</span>
                           <Status inv={inv} />

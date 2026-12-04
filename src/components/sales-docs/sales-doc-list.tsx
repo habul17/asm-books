@@ -32,16 +32,16 @@ export async function SalesDocList({ kind, filters }: { kind: SalesDocKind; filt
               <Link
                 href={salesDocHref(kind, d.id)}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 px-4 py-3 hover:bg-foreground/[0.04]",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]",
                   d.status === "cancelled" && "opacity-60",
                 )}
               >
-                <span className="truncate font-medium">{d.customerName}</span>
+                <span className="font-medium break-words">{d.customerName}</span>
                 <span className={cn("text-right font-medium tabular-nums", d.status === "cancelled" && "line-through")}>
                   {formatMoney(d.grandTotal)}
                 </span>
-                <span className="truncate text-xs text-muted-foreground">
-                  <span className="font-mono">{d.number}</span> · {formatDate(d.date)}
+                <span className="text-[0.8125rem] leading-snug break-words text-muted-foreground">
+                  <span className="font-mono">{d.number}</span> · <span className="whitespace-nowrap">{formatDate(d.date)}</span>
                 </span>
                 <span className="flex justify-end">
                   <SalesDocStatusBadge status={d.status} />
