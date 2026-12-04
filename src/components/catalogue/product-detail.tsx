@@ -7,6 +7,7 @@ import { InfoTip } from "@/components/ui/info-tip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { calmCase } from "@/lib/catalogue/calm-case";
 import { shortName } from "@/lib/catalogue/short-name";
 import { formatDate, formatMoney, formatQty } from "@/lib/format";
 import { getProduct, type ProductDetail } from "@/server/catalogue";
@@ -16,7 +17,7 @@ import { PartPhoto } from "./part-photo";
 import { catalogueHref } from "./product-results";
 import { SellingPricePicker } from "./selling-price-picker";
 
-function Fact({ label, children }: { label: string; children: React.ReactNode }) {
+function Fact({ label, children }: { label: React.ReactNode; children: React.ReactNode }) {
   return (
     // Phone: label on the left, value on the right, one row each. Wider screens: a grid of label-over-value.
     <div className="flex items-baseline justify-between gap-4 sm:flex-col sm:justify-start sm:gap-1">
@@ -143,15 +144,24 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           <Fact label="Category">
             {/* The part's own category; the long group it sits in is behind the (i). */}
             <span className="flex items-center gap-1">
-              {p.category ?? p.categoryGroup ?? "—"}
-              {p.category && p.categoryGroup && <InfoTip label="Category group">In {p.categoryGroup}</InfoTip>}
+              {calmCase(p.category ?? p.categoryGroup ?? "—")}
+              {p.category && p.categoryGroup && <InfoTip label="Category group">In {calmCase(p.categoryGroup)}</InfoTip>}
             </span>
           </Fact>
           <Fact label="HSN code">{p.hsn ?? "—"}</Fact>
           <Fact label="GST">{p.gstRate != null ? `${p.gstRate}%` : "Default"}</Fact>
           {p.canEdit && (
             <>
-              <Fact label="Purchase price (sells next)">
+              <Fact
+                label={
+                  <span className="flex items-center gap-1">
+                    Purchase price
+                    <InfoTip label="About the purchase price">
+                      What was paid for the stock that sells next: the top row in Stock by purchase bill.
+                    </InfoTip>
+                  </span>
+                }
+              >
                 <strong className="tabular-nums" title={p.purchasePrice != null ? `₹${p.purchasePrice}` : undefined}>
                   {formatMoney(p.purchasePrice)}
                 </strong>
@@ -194,7 +204,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
                         {l.billId != null ? (
                           <Link
                             href={`/bills/${l.billId}`}
-                            className="font-mono break-all underline-offset-4 hover:underline"
+                            className="break-all underline-offset-4 hover:underline"
                           >
                             {l.billNo}
                           </Link>
@@ -254,7 +264,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
                 {p.sales.map((s) => (
                   <TableRow key={s.lineId}>
                     <TableCell className="max-sm:whitespace-normal">
-                      <Link href={`/invoices/${s.invoiceId}`} className="font-mono whitespace-nowrap underline-offset-4 hover:underline">
+                      <Link href={`/invoices/${s.invoiceId}`} className="whitespace-nowrap underline-offset-4 hover:underline">
                         {s.number}
                       </Link>
                       <span className="block text-xs break-words text-muted-foreground sm:hidden">
