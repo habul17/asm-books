@@ -4,9 +4,9 @@ import { cn } from "cn";
 const SIZES = { sm: "size-9", md: "size-12", lg: "size-40" } as const;
 
 /**
- * A part's photo in a small white square, or a faint placeholder when it has none.
- * Photos come from the catalogue on a white background, so the square stays white
- * in both themes.
+ * A part's photo in a small white circle (a rounded square when large), or a faint
+ * placeholder when it has none. Photos come from the catalogue on a white background,
+ * so the shape stays white in both themes.
  */
 export function PartPhoto({
   photo,
@@ -17,10 +17,10 @@ export function PartPhoto({
   size?: keyof typeof SIZES;
   className?: string;
 }) {
-  const box = cn("shrink-0 overflow-hidden rounded-md border", SIZES[size], className);
+  const box = cn("shrink-0 overflow-hidden", size === "lg" ? "rounded-2xl border" : "rounded-full", SIZES[size], className);
   if (!photo) {
     return (
-      <span className={cn(box, "flex items-center justify-center border-dashed text-muted-foreground/50")} aria-hidden>
+      <span className={cn(box, "flex items-center justify-center bg-foreground/[0.05] text-muted-foreground/50")} aria-hidden>
         <ImageIcon className={size === "lg" ? "size-8" : "size-4"} />
       </span>
     );
@@ -32,7 +32,7 @@ export function PartPhoto({
       alt=""
       loading="lazy"
       decoding="async"
-      className={cn(box, "bg-white object-contain p-0.5")}
+      className={cn(box, "bg-white object-contain shadow-[0_1px_3px_rgb(0_0_0/0.12)]", size === "lg" ? "p-0.5" : "p-1.5")}
     />
   );
 }

@@ -61,6 +61,8 @@ export function ItemsTabs({ query, show }: { query: string; show: ItemsShow }) {
 }
 
 /** Every row shares the list's columns, so stock and price line up down the page. */
+// The first column is the photo (2.75rem) plus the row's side padding: in a subgrid, a row's
+// padding comes out of its edge columns, and without it the photo was squeezed to a sliver.
 const ROW = "col-span-4 grid grid-cols-subgrid";
 
 export async function ProductResults({
@@ -75,7 +77,7 @@ export async function ProductResults({
   const { total, items } = await searchProducts(query, undefined, show);
 
   return (
-    <section aria-label="Search results" className="grid grid-cols-[2.75rem_minmax(0,1fr)_auto_auto] gap-x-3">
+    <section aria-label="Search results" className="grid grid-cols-[3.75rem_minmax(0,1fr)_auto_auto] gap-x-3 sm:grid-cols-[4rem_minmax(0,1fr)_auto_auto]">
       {items.length === 0 ? (
         <p className="col-span-4 rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {EMPTY[show]}
@@ -99,7 +101,7 @@ export async function ProductResults({
                     selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
                   )}
                 >
-                  <PartPhoto photo={p.photo} className="size-11 rounded-lg" />
+                  <PartPhoto photo={p.photo} className="size-11" />
                   <span className="flex min-w-0 flex-col gap-0.5">
                     <span
                       className={cn(
@@ -152,7 +154,7 @@ export function ProductResultsSkeleton() {
       <div className="glass flex flex-col divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
         {Array.from({ length: 8 }, (_, i) => (
           <div key={i} className="flex min-h-18 items-center gap-4 px-4 py-3.5 sm:px-5">
-            <Skeleton className="size-11 rounded-lg" />
+            <Skeleton className="size-11 rounded-full" />
             <div className="flex flex-1 flex-col gap-1.5">
               <Skeleton className="h-4 w-3/4" />
               <Skeleton className="h-3 w-1/3" />
