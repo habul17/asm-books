@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { InfoTip } from "@/components/ui/info-tip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { shortName } from "@/lib/catalogue/short-name";
 import { formatDate, formatMoney, formatQty } from "@/lib/format";
 import { getProduct, type ProductDetail } from "@/server/catalogue";
@@ -25,32 +26,6 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
   );
 }
 
-/** One airy list row: a title with a small line under it, and a value on the right. No lines or table headers. */
-function Row({
-  title,
-  sub,
-  value,
-  valueSub,
-}: {
-  title: React.ReactNode;
-  sub?: React.ReactNode;
-  value: React.ReactNode;
-  valueSub?: React.ReactNode;
-}) {
-  return (
-    <li className="flex items-start justify-between gap-4 text-sm">
-      <span className="flex min-w-0 flex-col gap-1">
-        <span className="font-medium tabular-nums">{title}</span>
-        {sub && <span className="text-xs break-words text-muted-foreground">{sub}</span>}
-      </span>
-      <span className="flex shrink-0 flex-col items-end gap-1 tabular-nums">
-        <span className="font-semibold">{value}</span>
-        {valueSub && <span className="text-xs text-muted-foreground">{valueSub}</span>}
-      </span>
-    </li>
-  );
-}
-
 function PriceChange({ change, against = "previous" }: { change: number | null; against?: string }) {
   if (change == null || Math.abs(change) < 0.005) return null;
   const up = change > 0;
@@ -66,7 +41,7 @@ function PriceChange({ change, against = "previous" }: { change: number | null; 
 /** Pieces bought, sold and left, with amounts for the owner. */
 function PartTotals({ stats, unit }: { stats: ProductDetail["stats"]; unit: string }) {
   const tile = (label: string, qty: number, amount: number | null, amountLabel: string) => (
-    <div className="flex flex-col gap-1 rounded-2xl border border-foreground/[0.07] px-3 py-2.5">
+    <div className="flex flex-col gap-1 rounded-2xl border border-foreground/[0.07] px-3.5 py-3.5">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="flex flex-col">
         <span className="text-lg font-semibold tabular-nums">
@@ -81,7 +56,7 @@ function PartTotals({ stats, unit }: { stats: ProductDetail["stats"]; unit: stri
     </div>
   );
   return (
-    <section className="flex flex-col gap-4" aria-label="Totals">
+    <section className="flex flex-col gap-5" aria-label="Totals">
       <h3 className="flex items-center gap-1 font-medium">
         Totals
         {stats.spent != null && <InfoTip label="About the totals">Amounts are before GST. Returns are taken off.</InfoTip>}
@@ -118,7 +93,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
   return (
     // Phones: no outer box, so the part's details use the whole width. Laptops keep the card beside the list.
     <Card className="max-lg:rounded-none max-lg:border-0 max-lg:bg-transparent max-lg:shadow-none max-lg:backdrop-filter-none max-lg:[--card-spacing:--spacing(1)] lg:sticky lg:top-6">
-      <CardHeader className="gap-4">
+      <CardHeader className="gap-6">
         {/* Back on the left, Edit on the right, so the name below gets the full width. */}
         <div className="flex min-h-8 items-center justify-between gap-3">
           <Link
@@ -154,9 +129,6 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           <div className="flex min-w-0 flex-col gap-1">
             <span className="text-sm font-medium text-muted-foreground tabular-nums">{p.partNo}</span>
             <CardTitle className="text-lg leading-snug break-words">{shortName(p.description, p.category)}</CardTitle>
-            <span className={`mt-1 text-sm font-semibold tabular-nums ${p.stats.left <= 0 ? "text-destructive" : ""}`}>
-              {formatQty(p.stats.left)} {p.unit} in stock
-            </span>
           </div>
         </div>
         {!p.active && (
@@ -165,8 +137,88 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           </p>
         )}
       </CardHeader>
-      <CardContent className="flex flex-col gap-10 max-lg:pt-8 lg:gap-8">
-        {/* What is asked most comes first: the price and the stock. Rarely-needed details go last. */}
+      <CardContent className="flex flex-col gap-12 max-lg:pt-4 lg:gap-8">
+        <dl className="mt-6 flex flex-col gap-6 sm:grid sm:grid-cols-3 sm:gap-6">
+          <Fact label="Brand">{p.brand ?? "—"}</Fact>
+          <Fact label="Category">
+            {/* The part's own category first; the long group it sits in goes small underneath. */}
+            <span>{p.category ?? p.categoryGroup ?? "—"}</span>
+            {p.category && p.categoryGroup && <span className="text-xs text-muted-foreground">in {p.categoryGroup}</span>}
+          </Fact>
+          <Fact label="HSN code">{p.hsn ?? "—"}</Fact>
+          <Fact label="GST">{p.gstRate != null ? `${p.gstRate}%` : "Default"}</Fact>
+          {p.canEdit && (
+            <>
+              <Fact label="Purchase price (sells next)">
+                <strong className="tabular-nums" title={p.purchasePrice != null ? `₹${p.purchasePrice}` : undefined}>
+                  {formatMoney(p.purchasePrice)}
+                </strong>
+                <span className="text-xs whitespace-nowrap">
+                  <PriceChange change={p.sellsNextChange} against="price list" />
+                </span>
+              </Fact>
+              <Fact label="Reference price list">
+                <span className="tabular-nums">{formatMoney(p.referencePrice)}</span>
+              </Fact>
+            </>
+          )}
+        </dl>
+
+        <PartTotals stats={p.stats} unit={p.unit} />
+
+        {p.lots.length > 0 && (
+          <section className="flex flex-col gap-5">
+            <h3 className="flex items-center gap-1 font-medium">
+              Stock by purchase bill
+              <InfoTip label="About stock by purchase bill">
+                First in, first out: the top row sells first. A sale that runs into the next row is priced at the
+                higher row&apos;s price.
+              </InfoTip>
+            </h3>
+            <Table className="max-lg:[&_td]:py-4 max-lg:[&_th]:pb-3">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Bill</TableHead>
+                  <TableHead className="max-sm:hidden">Date</TableHead>
+                  <TableHead className="text-right">Left</TableHead>
+                  <TableHead className="text-right">Bought at</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {p.lots.map((l, i) => (
+                  <TableRow key={`${l.billId ?? "older"}-${i}`}>
+                    <TableCell className="whitespace-normal">
+                      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {l.billId != null ? (
+                          <Link
+                            href={`/bills/${l.billId}`}
+                            className="font-mono break-all underline-offset-4 hover:underline"
+                          >
+                            {l.billNo}
+                          </Link>
+                        ) : (
+                          <span className="text-muted-foreground">Older stock</span>
+                        )}
+                        {i === 0 && <Badge variant="secondary">sells next</Badge>}
+                      </span>
+                      {l.date && (
+                        <span className="block text-xs text-muted-foreground sm:hidden">{formatDate(l.date)}</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="max-sm:hidden">{l.date ? formatDate(l.date) : "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">
+                      {formatQty(l.left)} {p.unit}
+                    </TableCell>
+                    <TableCell className="text-right tabular-nums">{formatMoney(l.cost)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </section>
+        )}
+
+        <MinStockForm productId={p.id} minStock={p.minStock} unit={p.unit} />
+
         <SellingPricePicker
           prices={p.sellingPrices}
           defaultListId={p.defaultPriceListId}
@@ -174,48 +226,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           owner={p.canEdit}
         />
 
-        <section className="flex flex-col gap-4">
-          <h3 className="flex items-center gap-1 font-medium">
-            Stock by purchase bill
-            {p.lots.length > 0 && (
-              <InfoTip label="About stock by purchase bill">
-                First in, first out: the top row sells first. A sale that runs into the next row is priced at the
-                higher row&apos;s price.
-              </InfoTip>
-            )}
-          </h3>
-          {p.lots.length === 0 ? (
-            <p className="text-sm text-muted-foreground">None in stock.</p>
-          ) : (
-            <ul className="flex flex-col gap-5">
-              {p.lots.map((l, i) => (
-                <Row
-                  key={`${l.billId ?? "older"}-${i}`}
-                  title={
-                    <span className="flex flex-wrap items-center gap-2">
-                      {l.billId != null ? (
-                        <Link href={`/bills/${l.billId}`} className="break-all underline-offset-4 hover:underline">
-                          {l.billNo}
-                        </Link>
-                      ) : (
-                        <span className="text-muted-foreground">Older stock</span>
-                      )}
-                      {i === 0 && <Badge variant="secondary">sells next</Badge>}
-                    </span>
-                  }
-                  sub={l.date ? formatDate(l.date) : null}
-                  value={`${formatQty(l.left)} ${p.unit}`}
-                  valueSub={`at ${formatMoney(l.cost)}`}
-                />
-              ))}
-            </ul>
-          )}
-          <MinStockForm productId={p.id} minStock={p.minStock} unit={p.unit} />
-        </section>
-
-        <PartTotals stats={p.stats} unit={p.unit} />
-
-        <section className="flex flex-col gap-4">
+        <section className="flex flex-col gap-5">
           <h3 className="flex items-center gap-1 font-medium">
             Recent sales
             {p.sales.length > 0 && (
@@ -227,80 +238,80 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
           {p.sales.length === 0 ? (
             <p className="text-sm text-muted-foreground">Not sold yet.</p>
           ) : (
-            <ul className="flex flex-col gap-5">
-              {p.sales.map((sale) => (
-                <Row
-                  key={sale.lineId}
-                  title={
-                    <Link href={`/invoices/${sale.invoiceId}`} className="underline-offset-4 hover:underline">
-                      {sale.number}
-                    </Link>
-                  }
-                  sub={
-                    <>
-                      <span className="whitespace-nowrap">{formatDate(sale.date)}</span> · {sale.customer}
-                    </>
-                  }
-                  value={formatMoney(sale.price)}
-                  valueSub={`${formatQty(sale.qty)} ${p.unit}`}
-                />
-              ))}
-            </ul>
+            <Table className="max-lg:[&_td]:py-4 max-lg:[&_th]:pb-3">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Invoice</TableHead>
+                  <TableHead className="max-sm:hidden">Date</TableHead>
+                  <TableHead className="max-sm:hidden">Customer</TableHead>
+                  <TableHead className="text-right">Qty</TableHead>
+                  <TableHead className="text-right">Price</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {p.sales.map((s) => (
+                  <TableRow key={s.lineId}>
+                    <TableCell className="max-sm:whitespace-normal">
+                      <Link href={`/invoices/${s.invoiceId}`} className="font-mono whitespace-nowrap underline-offset-4 hover:underline">
+                        {s.number}
+                      </Link>
+                      <span className="block text-xs break-words text-muted-foreground sm:hidden">
+                        {formatDate(s.date)} · {s.customer}
+                      </span>
+                    </TableCell>
+                    <TableCell className="max-sm:hidden">{formatDate(s.date)}</TableCell>
+                    <TableCell className="whitespace-normal text-muted-foreground max-sm:hidden">{s.customer}</TableCell>
+                    <TableCell className="text-right align-top tabular-nums sm:align-middle">{formatQty(s.qty)}</TableCell>
+                    <TableCell className="text-right align-top tabular-nums sm:align-middle">{formatMoney(s.price)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
           )}
         </section>
 
         {p.canEdit && (
-          <section className="flex flex-col gap-4">
+          <section className="flex flex-col gap-5">
             <h3 className="font-medium">Purchase price history</h3>
-            {p.history.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No purchases yet.</p>
-            ) : (
-              <ul className="flex flex-col gap-5">
-                {p.history.map((h) => (
-                  <Row
-                    key={h.id}
-                    title={formatDate(h.date)}
-                    sub={
+            <Table className="max-lg:[&_td]:py-4 max-lg:[&_th]:pb-3">
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Date</TableHead>
+                  <TableHead className="text-right">Price</TableHead>
+                  <TableHead className="max-sm:hidden">Supplier / Bill</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {p.history.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={3} className="text-muted-foreground">
+                      No purchases yet
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  p.history.map((h) => {
+                    const from =
                       [h.supplier, h.billRef].filter(Boolean).join(" · ") ||
                       (h.source === "manual" ? "Typed in" : h.source?.replace(/^excel:/, "Imported from ")) ||
-                      null
-                    }
-                    value={<span title={`₹${h.price}`}>{formatMoney(h.price)}</span>}
-                  />
-                ))}
-              </ul>
-            )}
+                      "—";
+                    return (
+                      <TableRow key={h.id}>
+                        <TableCell className="max-sm:whitespace-normal">
+                          {formatDate(h.date)}
+                          <span className="block text-xs break-words text-muted-foreground sm:hidden">{from}</span>
+                        </TableCell>
+                        <TableCell className="text-right align-top tabular-nums sm:align-middle" title={`₹${h.price}`}>
+                          {formatMoney(h.price)}
+                        </TableCell>
+                        <TableCell className="text-muted-foreground max-sm:hidden">{from}</TableCell>
+                      </TableRow>
+                    );
+                  })
+                )}
+              </TableBody>
+            </Table>
           </section>
         )}
-
-        <section className="flex flex-col gap-5">
-          <h3 className="font-medium">Details</h3>
-          <dl className="flex flex-col gap-5 sm:grid sm:grid-cols-3 sm:gap-6">
-            <Fact label="Brand">{p.brand ?? "—"}</Fact>
-            <Fact label="Category">
-              {/* The part's own category first; the long group it sits in goes small underneath. */}
-              <span>{p.category ?? p.categoryGroup ?? "—"}</span>
-              {p.category && p.categoryGroup && <span className="text-xs text-muted-foreground">in {p.categoryGroup}</span>}
-            </Fact>
-            <Fact label="HSN code">{p.hsn ?? "—"}</Fact>
-            <Fact label="GST">{p.gstRate != null ? `${p.gstRate}%` : "Default"}</Fact>
-            {p.canEdit && (
-              <>
-                <Fact label="Purchase price (sells next)">
-                  <strong className="tabular-nums" title={p.purchasePrice != null ? `₹${p.purchasePrice}` : undefined}>
-                    {formatMoney(p.purchasePrice)}
-                  </strong>
-                  <span className="text-xs whitespace-nowrap">
-                    <PriceChange change={p.sellsNextChange} against="price list" />
-                  </span>
-                </Fact>
-                <Fact label="Reference price list">
-                  <span className="tabular-nums">{formatMoney(p.referencePrice)}</span>
-                </Fact>
-              </>
-            )}
-          </dl>
-        </section>
       </CardContent>
     </Card>
   );
