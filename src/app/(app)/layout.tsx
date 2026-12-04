@@ -17,15 +17,12 @@ import {
 import { viewerIsOwner } from "@/server/auth";
 
 const Brand = () => (
-  <Link href="/" aria-label="Home" className="shrink-0">
-    {/* eslint-disable-next-line @next/next/no-img-element -- a fixed 32px icon; no resizing needed */}
-    <img
-      src="/icons/icon-192.png"
-      alt=""
-      width={32}
-      height={32}
-      className="size-8 rounded-lg ring-1 ring-border"
-    />
+  <Link href="/" aria-label="Home" className="shrink-0 text-foreground">
+    {/* The letter A from the app icon, drawn in the text colour so it suits light and dark. */}
+    <svg viewBox="0 0 32 32" className="size-8" fill="currentColor" aria-hidden>
+      <path d="M15 4h2.4l7.6 20h-3.6L15.6 7.6 8.9 24H7.6z" />
+      <path d="M10.8 16.6h8.8V18h-8.8zM6 24h5v1.2H6zm13.5 0H27v1.2h-7.5zM9 28h14v1H9z" />
+    </svg>
   </Link>
 );
 
