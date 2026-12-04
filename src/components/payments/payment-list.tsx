@@ -11,18 +11,23 @@ import { searchPayments, type PaymentFilters } from "@/server/payments";
 export async function PaymentList({ filters, limit }: { filters: PaymentFilters; limit?: number }) {
   const { count, total, profit, items } = await searchPayments(filters, limit, { withProfit: true });
   return (
-    <section aria-label="Payments received" className="flex flex-col gap-2">
-      <p className="text-sm text-muted-foreground" aria-live="polite">
-        {count === items.length ? `${count} payment${count === 1 ? "" : "s"}` : `Showing ${items.length} of ${count}`}
-        {count > 0 && <> · received {formatMoney(total)}</>}
-        {count > 0 && profit && (
-          <>
-            {" "}
-            · profit <span className="font-medium text-foreground">{formatMoney(profit.amount)}</span>
-            {profit.untraced > 0 && <> ({formatMoney(profit.untraced)} was for old dues or advance, not counted)</>}
-          </>
-        )}
-      </p>
+    <section aria-label="Payments received" className="flex flex-col gap-3">
+      {/* The totals in one glass box: the count on top, then one figure per column, so each reads
+          at a glance and a lakh-sized total still fits on a phone. */}
+      <div aria-live="polite" className="glass flex flex-col gap-3 rounded-3xl py-4">
+        <span className="px-4 text-xs text-muted-foreground">
+          {count === items.length ? `${count} payment${count === 1 ? "" : "s"}` : `Showing ${items.length} of ${count} payments`}
+        </span>
+        <div className={cn("grid divide-x divide-foreground/[0.07]", profit && count > 0 ? "grid-cols-2" : "grid-cols-1")}>
+          <Figure label="Received">{formatMoney(count > 0 ? total : 0)}</Figure>
+          {count > 0 && profit && <Figure label="Profit">{formatMoney(profit.amount)}</Figure>}
+        </div>
+      </div>
+      {count > 0 && profit && profit.untraced > 0 && (
+        <p className="px-1 text-xs text-muted-foreground">
+          {formatMoney(profit.untraced)} was for old dues or advance, so it is not in the profit.
+        </p>
+      )}
       {items.length === 0 ? (
         <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">
           {filters.query ? `No payments match “${filters.query}”.` : "No payments recorded yet."}
@@ -77,10 +82,20 @@ export async function PaymentList({ filters, limit }: { filters: PaymentFilters;
   );
 }
 
+/** One total in the summary box: a small label over the figure. */
+function Figure({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-1 px-4">
+      <span className="truncate text-xs text-muted-foreground">{label}</span>
+      <span className="truncate text-lg font-semibold tabular-nums sm:text-xl">{children}</span>
+    </div>
+  );
+}
+
 export function PaymentListSkeleton() {
   return (
-    <div className="flex flex-col gap-2">
-      <Skeleton className="h-5 w-40" />
+    <div className="flex flex-col gap-3">
+      <Skeleton className="h-[6.5rem] rounded-3xl" />
       <Skeleton className="h-64 rounded-3xl" />
     </div>
   );
