@@ -11,7 +11,10 @@ export function TopBarTitle() {
   const section = sectionFor(pathname);
   if (!section) return null;
   return (
-    <p className="flex min-w-0 items-center gap-1 text-xl font-semibold">
+    // The same big title as Items; the longest names step down a size so they fit beside the bell.
+    <p
+      className={`flex min-w-0 items-center gap-1 leading-tight font-bold tracking-tight ${section.label.length > 17 ? "text-2xl" : "text-[1.75rem]"}`}
+    >
       <span className="truncate">{section.label}</span>
       {/* The tip explains the section's main screen, so it shows only there. */}
       {pathname === section.href && <SectionTip href={section.href} />}

@@ -27,8 +27,9 @@ const Brand = () => (
 
 /** The phone's top bar: the screen's name and the reminders bell. Pull down to refresh. */
 const MobileHeader = ({ title }: { title?: ReactNode }) => (
-  <header className="glass-bar sticky top-0 z-30 border-b border-foreground/5 md:hidden print:hidden">
-    <div className="flex h-14 items-center gap-3 px-4">
+  // Sits on the page like the Items title: no bar, no shade, no line. It scrolls away with the page.
+  <header className="md:hidden print:hidden">
+    <div className="flex h-14 items-center gap-3 px-5 pt-2">
       <div className="min-w-0 flex-1">{title}</div>
       <div className="flex shrink-0 items-center gap-1">
         <Suspense fallback={<ReminderBellView count={0} />}>
