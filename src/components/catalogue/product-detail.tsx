@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { InfoTip } from "@/components/ui/info-tip";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -54,7 +55,11 @@ function PartTotals({ stats, unit }: { stats: ProductDetail["stats"]; unit: stri
     </div>
   );
   return (
-    <section className="flex flex-col gap-2" aria-label="Totals">
+    <section className="flex flex-col gap-3" aria-label="Totals">
+      <h3 className="flex items-center gap-1 font-medium">
+        Totals
+        {stats.spent != null && <InfoTip label="About the totals">Amounts are before GST. Returns are taken off.</InfoTip>}
+      </h3>
       <dl className="grid grid-cols-3 gap-2">
         {tile("Bought", stats.bought, stats.spent, "Cost")}
         {tile("Sold", stats.sold, stats.earned, "Sales")}
@@ -66,9 +71,6 @@ function PartTotals({ stats, unit }: { stats: ProductDetail["stats"]; unit: stri
           {formatQty(Math.abs(stats.byHand))} {unit} {stats.byHand > 0 ? "added" : "taken off"} by hand (opening stock
           or stock checks).
         </p>
-      )}
-      {stats.spent != null && (
-        <p className="text-xs text-muted-foreground">Amounts are before GST. Returns are taken off.</p>
       )}
     </section>
   );
@@ -151,11 +153,13 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
 
         {p.lots.length > 0 && (
           <section className="flex flex-col gap-3">
-            <h3 className="font-medium">Stock by purchase bill</h3>
-            <p className="-mt-2 text-sm text-muted-foreground">
-              First in, first out: the top row sells first. A sale that runs into the next row is priced at the higher
-              row&apos;s price.
-            </p>
+            <h3 className="flex items-center gap-1 font-medium">
+              Stock by purchase bill
+              <InfoTip label="About stock by purchase bill">
+                First in, first out: the top row sells first. A sale that runs into the next row is priced at the
+                higher row&apos;s price.
+              </InfoTip>
+            </h3>
             <Table>
               <TableHeader>
                 <TableRow>

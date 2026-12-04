@@ -11,6 +11,7 @@ import { ScanBox, ScanWarnings } from "@/components/forms/scan-box";
 import { Button, buttonVariants, PRIMARY_PILL } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { InfoTip } from "@/components/ui/info-tip";
 import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
@@ -689,7 +690,10 @@ export function InvoiceEditor({
             <div className="col-span-2 flex flex-col gap-1.5">
               {nonGst ? (
                 <>
-                  <Label htmlFor="inv-markup">Markup %</Label>
+                  <span className="flex items-center gap-1">
+                    <Label htmlFor="inv-markup">Markup %</Label>
+                    <InfoTip label="About markup">Rate = purchase price + this %. Rates you typed by hand stay.</InfoTip>
+                  </span>
                   <Input
                     id="inv-markup"
                     inputMode="decimal"
@@ -711,9 +715,6 @@ export function InvoiceEditor({
                       }
                     }}
                   />
-                  <p className="text-xs text-muted-foreground">
-                    Rate = purchase price + this %. Rates you typed by hand stay.
-                  </p>
                 </>
               ) : (
                 <>

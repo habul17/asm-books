@@ -49,7 +49,12 @@ export function ShareExpenseForm({ expense, today }: { expense?: ShareExpense; t
       <div className="flex flex-col gap-1.5">
         <div className="grid grid-cols-2 gap-4">
           {PARTNERS.map((p) => (
-            <Field key={p} label={`From ${PARTNER_NAMES[p]} (₹)`} htmlFor={`x-${p}`}>
+            <Field
+              key={p}
+              label={`From ${PARTNER_NAMES[p]} (₹)`}
+              htmlFor={`x-${p}`}
+              hint={`Taken off ${PARTNER_NAMES[p]}'s half of the profit. Leave it empty if the expense is only for the other.`}
+            >
               <Input
                 id={`x-${p}`}
                 name={p}
@@ -62,9 +67,6 @@ export function ShareExpenseForm({ expense, today }: { expense?: ShareExpense; t
             </Field>
           ))}
         </div>
-        <p className="text-xs text-muted-foreground">
-          Taken off each one&apos;s half of the profit. Leave one empty if it is only for the other.
-        </p>
       </div>
 
       <Field label="How often" htmlFor="x-repeat">
