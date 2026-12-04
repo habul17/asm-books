@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cn } from "cn";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { shortName } from "@/lib/catalogue/short-name";
 import { formatMoney, formatQty } from "@/lib/format";
 import { ITEMS_SHOWS, type ItemStatus, type ItemsShow } from "@/lib/stock/item-status";
 import { searchProducts } from "@/server/catalogue";
@@ -113,7 +114,7 @@ export async function ProductResults({
                           !p.active && "text-muted-foreground line-through",
                         )}
                       >
-                        {p.description}
+                        {shortName(p.description, p.category)}
                       </span>
                       <span className="text-sm break-words text-muted-foreground">
                         {!p.active && <span className="font-medium text-destructive">Switched off · </span>}
@@ -154,7 +155,7 @@ export async function ProductResults({
                         !p.active && "text-muted-foreground line-through",
                       )}
                     >
-                      {p.description}
+                      {shortName(p.description, p.category)}
                     </span>
                     <span className="truncate text-xs text-muted-foreground">
                       {!p.active && <span className="font-medium text-destructive">Switched off · </span>}

@@ -6,6 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { shortName } from "@/lib/catalogue/short-name";
 import { formatDate, formatMoney, formatQty } from "@/lib/format";
 import { getProduct, type ProductDetail } from "@/server/catalogue";
 
@@ -98,7 +99,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
         </Link>
         <div className="flex items-start justify-between gap-3">
           <CardTitle className="text-lg">
-            <span className="font-mono">{p.partNo}</span> · {p.description}
+            <span className="font-mono">{p.partNo}</span> · {shortName(p.description, p.category)}
           </CardTitle>
           {p.canEdit && (
             <Link
