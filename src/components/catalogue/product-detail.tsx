@@ -92,18 +92,16 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
 
   return (
     <Card className="lg:sticky lg:top-6">
-      <CardHeader className="gap-2">
-        <Link
-          href={catalogueHref(query)}
-          scroll={false}
-          className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground lg:my-0 lg:py-0 lg:hidden"
-        >
-          <ArrowLeftIcon className="size-4" /> Back to results
-        </Link>
-        <div className="flex items-start justify-between gap-3">
-          <CardTitle className="text-lg">
-            <span className="font-mono">{p.partNo}</span> · {shortName(p.description, p.category)}
-          </CardTitle>
+      <CardHeader className="gap-4">
+        {/* Back on the left, Edit on the right, so the name below gets the full width. */}
+        <div className="flex min-h-8 items-center justify-between gap-3">
+          <Link
+            href={catalogueHref(query)}
+            scroll={false}
+            className="-my-2.5 flex w-fit items-center gap-1 py-2.5 text-sm text-muted-foreground hover:text-foreground lg:invisible"
+          >
+            <ArrowLeftIcon className="size-4" /> Back to results
+          </Link>
           {p.canEdit && (
             <Link
               href={`/catalogue/${p.id}/edit`}
@@ -117,6 +115,21 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
             </Link>
           )}
         </div>
+        {/* Like the search result: the photo, with the part no and name beside it. */}
+        <div className="flex items-center gap-4">
+          {p.photo ? (
+            <a href={`/photos/${p.photo}`} target="_blank" rel="noopener" className="shrink-0" title="Open the photo">
+              <PartPhoto photo={p.photo} className="size-20" />
+              <span className="sr-only">Open the photo of {p.partNo}</span>
+            </a>
+          ) : (
+            <PartPhoto photo={null} className="size-20" />
+          )}
+          <div className="flex min-w-0 flex-col gap-1">
+            <span className="text-sm font-medium text-muted-foreground tabular-nums">{p.partNo}</span>
+            <CardTitle className="text-lg leading-snug break-words">{shortName(p.description, p.category)}</CardTitle>
+          </div>
+        </div>
         {!p.active && (
           <p className="w-fit rounded-md bg-destructive/10 px-2 py-1 text-sm text-destructive">
             Switched off — hidden from bills and staff searches.
@@ -124,13 +137,7 @@ export async function ProductDetailPanel({ id, query }: { id: number; query: str
         )}
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
-        {p.photo && (
-          <a href={`/photos/${p.photo}`} target="_blank" rel="noopener" className="w-fit" title="Open the photo">
-            <PartPhoto photo={p.photo} size="lg" />
-            <span className="sr-only">Open the photo of {p.partNo}</span>
-          </a>
-        )}
-        <dl className="flex flex-col gap-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
+        <dl className="mt-2 flex flex-col gap-3.5 sm:grid sm:grid-cols-3 sm:gap-4">
           <Fact label="Brand">{p.brand ?? "—"}</Fact>
           <Fact label="Category">
             {/* The part's own category first; the long group it sits in goes small underneath. */}
