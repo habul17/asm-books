@@ -31,7 +31,7 @@ export function SidebarLinks({ pathname, isOwner }: { pathname: string | null; i
         const ready = group.modules.filter((m) => m.href != null);
         if (ready.length === 0) return null;
         return (
-          <div key={group.title ?? "top"} className="flex flex-col gap-0.5">
+          <div key={group.title ?? "top"} className="flex flex-col gap-1">
             {group.title && (
               <p className="px-3 pb-1 text-xs font-medium tracking-wide text-muted-foreground uppercase">
                 {group.title}

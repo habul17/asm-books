@@ -29,7 +29,7 @@ export function InvoiceBatches({ inv }: { inv: InvoiceDetail }) {
                 {l.lineNo}. {l.partNo && <span className="font-mono">{l.partNo} </span>}
                 {l.description} · {formatQty(l.qty)} {l.unit}
               </p>
-              <ul className="flex flex-col gap-0.5 pl-4 text-muted-foreground">
+              <ul className="flex flex-col gap-1 pl-4 text-muted-foreground">
                 {rows.map((r, i) => (
                   <li key={i}>
                     {formatQty(r.qty)} {l.unit}{" "}

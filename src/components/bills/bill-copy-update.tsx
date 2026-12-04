@@ -199,7 +199,7 @@ export function BillCopyUpdate({ billId, billNo, ready }: { billId: number; bill
                             setChosen(next);
                           }}
                         />
-                        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="flex min-w-0 flex-1 flex-col gap-1">
                           <span className="truncate">
                             <span className="font-semibold">{c.partNo}</span> <span className="text-muted-foreground">{c.description}</span>
                           </span>

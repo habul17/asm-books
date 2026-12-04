@@ -47,7 +47,7 @@ export function StockList({ items, owner }: { items: StockRow[]; owner: boolean 
   return (
     <div className="flex flex-col gap-3">
       {owner && (
-        <div className="flex flex-col gap-0.5 glass rounded-3xl px-4 py-3">
+        <div className="flex flex-col gap-1 glass rounded-3xl px-4 py-3">
           <p className="text-sm text-muted-foreground">Total cost of {show === "all" ? "all parts" : "this stock"}</p>
           <p className="text-2xl font-semibold tabular-nums">{formatMoney(totalValue)}</p>
           <p className="text-xs text-muted-foreground">

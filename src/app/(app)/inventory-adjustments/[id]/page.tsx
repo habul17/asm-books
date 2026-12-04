@@ -81,7 +81,7 @@ async function Adjustment({ params }: { params: PageProps<"/inventory-adjustment
         </h2>
         <ul className="flex flex-col divide-y divide-foreground/[0.07] glass rounded-3xl overflow-hidden">
           {adj.lines.map((l) => (
-            <li key={l.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 px-4 py-3">
+            <li key={l.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 py-3">
               <span className="truncate font-medium">{l.description}</span>
               <span className={cn("text-right font-medium tabular-nums", l.qty < 0 ? "text-destructive" : "text-emerald-700 dark:text-emerald-400")}>
                 {signed(l.qty)} {l.unit}

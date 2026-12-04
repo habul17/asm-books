@@ -30,7 +30,7 @@ async function List() {
         const due = isDue(r, today);
         return (
           <li key={r.id} className={`glass flex flex-col gap-3 rounded-3xl p-4 sm:p-5 ${r.active ? "" : "opacity-70"}`}>
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1">
               <Link href={`/customers?id=${r.customerId}`} className="truncate font-medium hover:underline">
                 {r.customerName}
               </Link>

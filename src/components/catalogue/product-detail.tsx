@@ -17,7 +17,7 @@ import { SellingPricePicker } from "./selling-price-picker";
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-col gap-0.5">
+    <div className="flex flex-col gap-1">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="text-sm">{children}</dd>
     </div>
@@ -39,7 +39,7 @@ function PriceChange({ change, against = "previous" }: { change: number | null; 
 /** Pieces bought, sold and left, with amounts for the owner. */
 function PartTotals({ stats, unit }: { stats: ProductDetail["stats"]; unit: string }) {
   const tile = (label: string, qty: number, amount: number | null, amountLabel: string) => (
-    <div className="flex flex-col gap-0.5 rounded-2xl border border-foreground/[0.07] px-3 py-2.5">
+    <div className="flex flex-col gap-1 rounded-2xl border border-foreground/[0.07] px-3 py-2.5">
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="flex flex-col">
         <span className="text-lg font-semibold tabular-nums">

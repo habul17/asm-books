@@ -48,7 +48,7 @@ export async function CreditNoteList({
               <Link
                 href={`/credit-notes/${note.id}`}
                 className={cn(
-                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-0.5 hover:bg-foreground/[0.04]",
+                  "grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 hover:bg-foreground/[0.04]",
                   "px-4 py-4 sm:px-5",
                   note.status === "cancelled" && "opacity-60",
                 )}

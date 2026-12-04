@@ -145,7 +145,7 @@ function ChangedRow({
     <Tappable
       line={line}
       onOpen={onOpen}
-      className="flex flex-col gap-0.5 py-2.5"
+      className="flex flex-col gap-1 py-2.5"
     >
       <div className="flex items-baseline gap-3">
         <p className="min-w-0 flex-1 truncate text-sm font-medium">
@@ -320,7 +320,7 @@ function PriceHistory({
                     href={`/bills/${r.billId}`}
                     target="_blank"
                     rel="noopener"
-                    className="-mx-2 flex flex-col gap-0.5 rounded-xl px-2 py-2.5 outline-none hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
+                    className="-mx-2 flex flex-col gap-1 rounded-xl px-2 py-2.5 outline-none hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
                   >
                     <span className="flex items-center gap-2 text-xs text-muted-foreground">
                       <span className="min-w-0 flex-1 truncate">

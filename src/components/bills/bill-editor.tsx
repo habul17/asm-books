@@ -405,7 +405,7 @@ export function BillEditor({
                     </NativeSelect>
                   </label>
                 </div>
-                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <PriceHint change={priced[i]?.change ?? null} />
                   <p className="ml-auto text-right text-sm tabular-nums">
                     <span className="text-muted-foreground">

@@ -155,7 +155,7 @@ export function ShareMany({ rows, what }: { rows: ShareRow[]; what: string }) {
                     disabled={off || busy}
                     onChange={() => toggle(r.id)}
                   />
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="flex items-baseline justify-between gap-3">
                       <span className="truncate font-medium">{r.name}</span>
                       <span className={cn("shrink-0 font-semibold tabular-nums", r.cancelled && "font-normal line-through")}>

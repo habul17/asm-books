@@ -83,7 +83,7 @@ async function Bill({
       </div>
 
       <div className="grid gap-4 glass rounded-3xl p-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-0.5">
+        <div className="flex flex-col gap-1">
           <span className="text-xs text-muted-foreground">Vendor</span>
           <Link href={`/vendors/${b.vendorId}`} className="font-medium hover:underline">
             {b.vendorName}
@@ -95,7 +95,7 @@ async function Bill({
             Now: <VendorBalance amount={b.balanceNow} />
           </span>
         </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-0.5 text-sm">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
           <dt className="text-muted-foreground">Bill date</dt>
           <dd>{formatDate(b.date)}</dd>
           <dt className="text-muted-foreground">Due</dt>

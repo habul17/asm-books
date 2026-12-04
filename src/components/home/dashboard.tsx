@@ -9,7 +9,7 @@ import { formatMoney } from "@/lib/format";
 export function Section({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 px-1">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 px-1">
         <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
         {note && <span className="text-xs text-muted-foreground">{note}</span>}
       </div>
@@ -111,7 +111,7 @@ export function Rows({ rows, header }: { rows: Row[]; header?: ReactNode }) {
               className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-foreground/[0.04] sm:px-6"
             >
               {row.icon}
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className={cn("line-clamp-2 break-words", row.strong && "font-semibold")}>{row.label}</span>
                 {row.note != null && (
                   <span className="line-clamp-2 break-words text-xs text-muted-foreground">{row.note}</span>

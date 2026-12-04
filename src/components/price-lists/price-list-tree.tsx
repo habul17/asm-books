@@ -143,7 +143,7 @@ export function PriceListTree({
   return items.length === 0 ? (
     <p className="p-4 text-sm text-muted-foreground">No price lists yet.</p>
   ) : (
-    <ul role="tree" aria-label="Price lists" className="flex flex-col gap-0.5">
+    <ul role="tree" aria-label="Price lists" className="flex flex-col gap-1">
       {items}
     </ul>
   );

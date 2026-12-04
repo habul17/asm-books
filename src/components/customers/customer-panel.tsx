@@ -40,7 +40,7 @@ const PILL = (variant: "outline" | "default" = "outline") =>
 /** One detail line: label on the left, value on the right; a long value (the address) goes underneath. */
 function Fact({ label, children, stacked }: { label: string; children: ReactNode; stacked?: boolean }) {
   return (
-    <div className={cn("flex gap-x-6 gap-y-0.5 px-4 py-3", stacked ? "flex-col" : "items-baseline justify-between")}>
+    <div className={cn("flex gap-x-6 gap-y-1 px-4 py-3", stacked ? "flex-col" : "items-baseline justify-between")}>
       <dt className="shrink-0 text-sm text-muted-foreground">{label}</dt>
       <dd className={cn("min-w-0 text-sm break-words whitespace-pre-line", !stacked && "text-right")}>{children}</dd>
     </div>
@@ -183,7 +183,7 @@ export async function CustomerPanel({ id, backHref, editHref }: { id: number; ba
       </div>
 
       <div className={cn(GROUP, "flex flex-col gap-4 p-4 sm:p-5")}>
-        <div className="flex flex-col gap-0.5">
+        <div className="flex flex-col gap-1">
           <span className="text-sm text-muted-foreground">{settled ? "Balance" : c.balance > 0 ? "To receive" : "To pay"}</span>
           <span
             className={cn(
@@ -201,11 +201,11 @@ export async function CustomerPanel({ id, backHref, editHref }: { id: number; ba
           </p>
         )}
         <dl className="grid grid-cols-2 gap-3">
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-1">
             <dt className="text-xs text-muted-foreground">Credit limit</dt>
             <dd className="text-sm tabular-nums">{c.creditLimit != null ? formatMoney(c.creditLimit) : "No limit"}</dd>
           </div>
-          <div className="flex flex-col gap-0.5">
+          <div className="flex flex-col gap-1">
             <dt className="text-xs text-muted-foreground">Payment terms</dt>
             <dd className="text-sm">{paymentTerms(c.paymentTermsDays) ?? "Not set"}</dd>
           </div>

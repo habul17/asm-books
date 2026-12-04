@@ -21,7 +21,7 @@ export const metadata: Metadata = { title: "Vendor" };
 
 function Fact({ label, children, wide }: { label: string; children: React.ReactNode; wide?: boolean }) {
   return (
-    <div className={wide ? "flex flex-col gap-0.5 sm:col-span-2" : "flex flex-col gap-0.5"}>
+    <div className={wide ? "flex flex-col gap-1 sm:col-span-2" : "flex flex-col gap-1"}>
       <dt className="text-xs text-muted-foreground">{label}</dt>
       <dd className="text-sm whitespace-pre-line">{children || "—"}</dd>
     </div>

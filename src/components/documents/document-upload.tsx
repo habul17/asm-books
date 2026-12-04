@@ -130,7 +130,7 @@ export function DocumentUpload({
         </span>
       </div>
       {errors.length > 0 && (
-        <ul role="alert" className="flex flex-col gap-0.5 text-sm text-destructive">
+        <ul role="alert" className="flex flex-col gap-1 text-sm text-destructive">
           {errors.map((e) => (
             <li key={e}>{e}</li>
           ))}

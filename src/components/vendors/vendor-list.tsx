@@ -28,7 +28,7 @@ export async function VendorList({ filters }: { filters: VendorFilters }) {
                 href={`/vendors/${v.id}`}
                 className={cn("flex items-start justify-between gap-4 px-4 py-4 sm:px-5 hover:bg-foreground/[0.04]", !v.active && "opacity-60")}
               >
-                <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="flex min-w-0 flex-col gap-1">
                   <span className="flex flex-wrap items-center gap-1.5 font-medium">
                     {v.name}
                     {!v.active && <Badge variant="outline">inactive</Badge>}

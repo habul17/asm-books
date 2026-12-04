@@ -105,7 +105,7 @@ function Expenses({ data, today }: { data: ProfitShareData; today: string }) {
                   href={`${PATH}/${e.id}/edit`}
                   className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-foreground/[0.04] sm:px-6"
                 >
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="font-medium break-words">{e.name}</span>
                     <span className="text-sm tabular-nums">
                       {PARTNERS.map((p) => `${PARTNER_NAMES[p]} ${formatMoney(e[p])}`).join(" · ")}
@@ -156,7 +156,7 @@ function Withdrawals({ data }: { data: ProfitShareData }) {
                 href={`${PATH}/withdrawals/${w.id}/edit`}
                 className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-foreground/[0.04] sm:px-6"
               >
-                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="flex min-w-0 flex-1 flex-col gap-1">
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="font-medium">{PARTNER_NAMES[w.partner]}</span>
                     <span className="font-semibold tabular-nums">{formatMoney(w.amount)}</span>

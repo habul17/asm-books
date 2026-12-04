@@ -187,7 +187,7 @@ function FolderPane({
       <div className="flex items-center justify-between px-4 pt-4 pb-2 md:px-3">
         <h1 className="text-3xl font-bold md:text-lg">Folders</h1>
       </div>
-      <ul className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
+      <ul className="flex flex-1 flex-col gap-1 overflow-y-auto px-2 pb-2">
         <FolderRow phoneHome={phoneHome} href={folderHref("all")} icon={<FolderIcon />} label="All Notes" count={folders.all} active={folderKey === "all"} />
         <FolderRow phoneHome={phoneHome} href={folderHref("notes")} icon={<FolderIcon />} label="Notes" count={folders.notes} active={folderKey === "notes"} />
         {folders.folders.map((f) => (
@@ -410,7 +410,7 @@ function ListPane({
                       href={`${noteHref(folderKey, n.id)}${suffix}`}
                       aria-current={n.id === openId ? "page" : undefined}
                       className={cn(
-                        "flex flex-col gap-0.5 rounded-lg border-b border-border/60 px-3 py-2.5 last:border-b-0",
+                        "flex flex-col gap-1 rounded-lg border-b border-border/60 px-3 py-2.5 last:border-b-0",
                         n.id === openId ? "border-transparent bg-muted" : "hover:bg-muted/50",
                       )}
                     >

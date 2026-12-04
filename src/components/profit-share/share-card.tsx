@@ -39,7 +39,7 @@ function Figure({
       <span className="col-start-1 row-start-2 text-xs text-muted-foreground">{note}</span>
     </>
   );
-  const className = "grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 px-4 py-3.5 sm:flex sm:flex-col sm:gap-1 sm:px-6 sm:py-5";
+  const className = "grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 py-3.5 sm:flex sm:flex-col sm:gap-1 sm:px-6 sm:py-5";
   return href ? (
     <Link href={href} className={cn(className, "transition-colors hover:bg-foreground/[0.04]")}>
       {body}

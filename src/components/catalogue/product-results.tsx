@@ -144,7 +144,7 @@ export async function ProductResults({
                   className={cn(rowClass, "flex min-h-16 items-center gap-4 px-4 py-3 sm:px-5")}
                 >
                   <PartPhoto photo={p.photo} className="size-11" />
-                  <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="flex min-w-0 flex-col gap-1">
                     <span
                       className={cn(
                         "line-clamp-2 text-sm font-medium",
