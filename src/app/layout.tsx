@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   description: "Inventory, billing and accounting for an automobile spare-parts business.",
   robots: { index: false, follow: false },
   // Home-screen shortcut on iPhone: opens full screen with this name.
-  appleWebApp: { capable: true, title: "ASM", statusBarStyle: "black" },
+  appleWebApp: { capable: true, title: "Books", statusBarStyle: "black" },
 };
 
 export const viewport: Viewport = {

@@ -4,7 +4,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "ASM Autoparts",
-    short_name: "ASM",
+    short_name: "Books",
     start_url: "/",
     scope: "/",
     display: "standalone",
