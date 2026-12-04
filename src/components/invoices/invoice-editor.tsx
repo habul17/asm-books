@@ -25,7 +25,6 @@ import { rateForQty, type PriceStep } from "@/lib/stock/fifo";
 import type { OrderScanResult } from "@/server/bill-scan/order";
 import type { EditorOptions, PickedCustomer, PickedItem } from "@/server/invoices";
 
-import { insertByPartNo, sortByPartNo } from "@/lib/invoices/line-order";
 import { cn } from "@/lib/utils";
 
 import { CustomerPicker } from "./customer-picker";
@@ -190,9 +189,9 @@ export function InvoiceEditor({
   })();
   const [notes, setNotes] = useState(initial.notes);
   const [extra, setExtra] = useState(initial.extra);
-  // Items are kept in part-number order; an older document opened here is put in order too.
-  const [lines, setLines] = useState(() => sortByPartNo(initial.lines));
-  // The row just added, shown briefly so it can be found when it lands mid-list.
+  // Parts stay in the order they are added while typing; saving puts them in part-number order.
+  const [lines, setLines] = useState(initial.lines);
+  // The row just added, shown briefly so it is easy to spot.
   const [justAdded, setJustAdded] = useState<string | null>(null);
   useEffect(() => {
     if (!justAdded) return;
@@ -268,7 +267,7 @@ export function InvoiceEditor({
       }
       const line = lineFromItem(item);
       setJustAdded(line.key);
-      return withFifoRates(insertByPartNo(ls, line));
+      return withFifoRates([...ls, line]);
     });
   };
 
@@ -363,7 +362,7 @@ export function InvoiceEditor({
         const same = next.find((l) => l.productId === row.item.id);
         next = same
           ? next.map((l) => (l.key === same.key ? { ...l, qty: formatQty((num(l.qty) ?? 0) + row.qty) } : l))
-          : insertByPartNo(next, { ...lineFromItem(row.item), qty: formatQty(row.qty) });
+          : [...next, { ...lineFromItem(row.item), qty: formatQty(row.qty) }];
       }
       return withFifoRates(next);
     });
