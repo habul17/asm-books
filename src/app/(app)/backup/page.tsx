@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatDateTime, OwnerOnly } from "@/components/users/user-bits";
 import { isOwner, requireUser } from "@/server/auth";
 import { loadBackupInfo } from "@/server/backup";
+import { InfoTip } from "@/components/ui/info-tip";
 
 export const metadata: Metadata = { title: "Backups" };
 
@@ -23,11 +24,13 @@ async function Body() {
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Download a copy</CardTitle>
-          <CardDescription>
-            All your items, prices, customers, invoices, payments, bills, expenses and stock in one file. Keep it on
-            your computer or Google Drive. Passwords are not included.
-          </CardDescription>
+          <CardTitle>
+            Download a copy{" "}
+            <InfoTip label="About downloading a copy">
+              All your items, prices, customers, invoices, payments, bills, expenses and stock in one file. Keep it on
+              your computer or Google Drive. Passwords are not included.
+            </InfoTip>
+          </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-3">
           <p className={stale ? "text-sm text-destructive" : "text-sm text-muted-foreground"}>
@@ -43,10 +46,13 @@ async function Body() {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Automatic nightly backup</CardTitle>
-          <CardDescription>
-            Every night at 2 am a full, password-protected copy is saved to your Google Drive, in the folder ASM Books backups. The newest 7 are kept; older ones are deleted so Drive does not fill up.
-          </CardDescription>
+          <CardTitle>
+            Automatic nightly backup{" "}
+            <InfoTip label="About the nightly backup">
+              Every night at 2 am a full, password-protected copy is saved to your Google Drive, in the folder ASM Books
+              backups. The newest 7 are kept; older ones are deleted so Drive does not fill up.
+            </InfoTip>
+          </CardTitle>
         </CardHeader>
         <CardContent className="text-sm">
           {info.lastAutoAt ? (
@@ -63,15 +69,20 @@ async function Body() {
         <CardHeader>
           <CardTitle>Other safety nets</CardTitle>
         </CardHeader>
-        <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
+        <CardContent className="flex flex-col gap-3 text-sm font-medium">
           <p>
-            <span className="font-medium text-foreground">Full backup on your computer.</span> In the asm-books folder,
-            run <code className="rounded bg-muted px-1 font-mono text-foreground">pnpm backup</code>. It saves a complete
-            copy that can be restored exactly, in Documents › ASM Books backups.
+            Full backup on your computer{" "}
+            <InfoTip label="About the full backup">
+              In the asm-books folder, run <code className="rounded bg-muted px-1 font-mono">pnpm backup</code>. It saves
+              a complete copy that can be restored exactly, in Documents › ASM Books backups.
+            </InfoTip>
           </p>
           <p>
-            <span className="font-medium text-foreground">Database history.</span> The database (Neon) can also roll
-            back to an earlier moment within its short free-plan history window, from the Neon website.
+            Database history{" "}
+            <InfoTip label="About database history">
+              The database (Neon) can also roll back to an earlier moment within its short free-plan history window, from
+              the Neon website.
+            </InfoTip>
           </p>
         </CardContent>
       </Card>

@@ -7,6 +7,7 @@ import { cn } from "cn";
 
 import { PartPhoto } from "@/components/catalogue/part-photo";
 import { Button } from "@/components/ui/button";
+import { InfoTip } from "@/components/ui/info-tip";
 import { Input } from "@/components/ui/input";
 import { formatQty } from "@/lib/format";
 import {
@@ -100,24 +101,29 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
       </div>
 
       {/* The period is a setting, so it stays quiet next to the main switch. */}
-      {/* The sentence under the search says "sold in the last …", so the row needs no label of its own. */}
-      <nav aria-label="Sold in the last" className="flex gap-0.5 text-sm">
-          {MOVEMENT_PERIODS.map((p) => (
-            <Link
-              key={p}
-              href={`/fast-slow?days=${p}`}
-              scroll={false}
-              replace
-              aria-current={p === days ? "page" : undefined}
-              className={cn(
-                "flex h-8 items-center rounded-full px-2.5 whitespace-nowrap transition-colors",
-                p === days ? "bg-foreground/[0.08] font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {periodLabel(p)}
-            </Link>
-          ))}
-      </nav>
+      {/* The (i) after the periods says what this list shows. */}
+      <div className="flex items-center gap-1">
+        <nav aria-label="Sold in the last" className="flex gap-0.5 text-sm">
+            {MOVEMENT_PERIODS.map((p) => (
+              <Link
+                key={p}
+                href={`/fast-slow?days=${p}`}
+                scroll={false}
+                replace
+                aria-current={p === days ? "page" : undefined}
+                className={cn(
+                  "flex h-8 items-center rounded-full px-2.5 whitespace-nowrap transition-colors",
+                  p === days ? "bg-foreground/[0.08] font-semibold text-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {periodLabel(p)}
+              </Link>
+            ))}
+        </nav>
+        <InfoTip label="About this list">
+          {current.help(label)} Arrows compare with the {label} before.
+        </InfoTip>
+      </div>
 
       <div className="relative">
         <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -133,10 +139,6 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
           className="rounded-full pl-10"
         />
       </div>
-
-      <p className="px-1 text-sm text-muted-foreground">
-        {current.help(label)} Arrows compare with the {label} before.
-      </p>
 
       {list.length === 0 ? (
         <p className="rounded-3xl border border-dashed border-foreground/15 p-8 text-center text-sm text-muted-foreground">

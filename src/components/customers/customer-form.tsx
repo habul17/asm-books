@@ -15,6 +15,7 @@ import { CUSTOMER_NAME_MAX } from "@/lib/customers/validation";
 import type { ContactDraft } from "@/lib/contacts/scan";
 import { checkGstin, GST_STATE_OPTIONS } from "@/lib/gst";
 import type { CustomerDetail, CustomerOptions } from "@/server/customers";
+import { InfoTip } from "@/components/ui/info-tip";
 
 type CustomerFormProps = { customer: CustomerDetail | null; options: CustomerOptions; cancelHref: string };
 
@@ -204,10 +205,8 @@ function CustomerFields({ customer, options, cancelHref, prefill = null }: Custo
         <label className="flex items-start gap-2 text-sm">
           <input type="checkbox" name="active" defaultChecked={c.active} className="mt-0.5 size-5 accent-primary md:size-4" />
           <span>
-            Active customer
-            <span className="block text-muted-foreground">
-              Inactive customers are hidden from search but their history is kept.
-            </span>
+            Active customer{" "}
+            <InfoTip label="About active customers">Inactive customers are hidden from search but their history is kept.</InfoTip>
           </span>
         </label>
       )}

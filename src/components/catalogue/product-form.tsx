@@ -167,16 +167,15 @@ export function ProductForm({
         >
           <Input id="p-list" name="listPrice" inputMode="decimal" defaultValue={p?.listPrice ?? ""} placeholder="0.00" />
         </Field>
-        <Field label="Min stock" htmlFor="p-min" hint="When stock falls to this number, the part shows on the Low stock report. Leave it empty for no warning.">
+        <Field label="Min stock" htmlFor="p-min" hint={
+            <>
+              When stock falls to this number, the part shows on the Low stock report. Leave it empty for no warning.
+              {!p && " A new part starts with 0 in stock; stock goes up when you enter a purchase bill."}
+            </>
+          }>
           <Input id="p-min" name="minStock" inputMode="decimal" defaultValue={p?.minStock ?? ""} placeholder="e.g. 2" />
         </Field>
       </fieldset>
-
-      {!p && (
-        <p className="text-sm text-muted-foreground">
-          A new part starts with 0 in stock. Stock goes up when you enter a purchase bill.
-        </p>
-      )}
 
       {p && (
         <label className="flex items-start gap-2 text-sm">

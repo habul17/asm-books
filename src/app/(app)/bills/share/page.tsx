@@ -8,6 +8,7 @@ import { PeriodCaption } from "@/components/reports/period-caption";
 import { PeriodPicker, periodParams, ReportSkeleton } from "@/components/reports/report-parts";
 import { readPeriod } from "@/server/reports";
 import { billsToShare } from "@/server/share-many";
+import { InfoTip } from "@/components/ui/info-tip";
 
 export const metadata: Metadata = { title: "Share bills" };
 
@@ -48,8 +49,10 @@ export default function ShareBillsPage({ searchParams }: PageProps<"/bills/share
       >
         <ArrowLeftIcon className="size-4" /> Bills
       </Link>
-      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">Share bills</h1>
-      <p className="-mt-2 text-sm text-muted-foreground">Pick the dates, tick the bills, then share them all at once on WhatsApp.</p>
+      <h1 className="text-[1.75rem] leading-tight font-bold tracking-tight md:text-[2.125rem]">
+        Share bills{" "}
+        <InfoTip label="About sharing bills">Pick the dates, tick the bills, then share them all at once on WhatsApp.</InfoTip>
+      </h1>
       <Suspense fallback={<ReportSkeleton />}>
         <Body searchParams={searchParams} />
       </Suspense>

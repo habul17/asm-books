@@ -113,16 +113,12 @@ export function EditUserForm({ user }: { user: { id: number; name: string; role:
   );
 }
 
-export function ResetPasswordForm({ userId, name }: { userId: number; name: string }) {
+export function ResetPasswordForm({ userId }: { userId: number }) {
   const { state, pending, onSubmit, onChange, dirty, formRef } = useSaveForm(setUserPassword.bind(null, userId), {
     resetOnSuccess: true,
   });
   return (
     <form ref={formRef} onSubmit={onSubmit} onChange={onChange} className="flex flex-col gap-4">
-      <p className="text-sm text-muted-foreground">
-        For when {name} forgets their password. They are signed out on all devices and any lock from wrong tries is
-        removed.
-      </p>
       <NewPasswordFields prefix="r" label="New password" />
       <SaveRow state={state} pending={pending} dirty={dirty} label="Set new password" />
     </form>

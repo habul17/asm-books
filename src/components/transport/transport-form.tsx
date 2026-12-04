@@ -39,10 +39,6 @@ export function TransportForm({
         ) : null}
       </summary>
       <form onSubmit={onSubmit} onChange={onChange} className="mt-3 flex flex-col gap-4">
-        <p className="text-muted-foreground">
-          Make the e-way bill on the government e-way bill website, then type its number here. It prints on the{" "}
-          {target === "invoice" ? "invoice" : "challan"}.
-        </p>
         <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-4">
           <Field label="Transporter" htmlFor="tr-name" className="md:col-span-2">
             <Input id="tr-name" name="transporter" defaultValue={t.transporter ?? ""} maxLength={120} />
@@ -81,7 +77,7 @@ export function TransportForm({
           <Field label="Distance (km)" htmlFor="tr-km">
             <Input id="tr-km" name="distanceKm" inputMode="numeric" defaultValue={t.distanceKm ?? ""} maxLength={4} />
           </Field>
-          <Field label="E-way bill number" htmlFor="tr-ewb" hint="The 12-digit number from the e-way bill website.">
+          <Field label="E-way bill number" htmlFor="tr-ewb" hint={`Make the e-way bill on the government e-way bill website, then type its 12-digit number here. It prints on the ${target === "invoice" ? "invoice" : "challan"}.`}>
             <Input id="tr-ewb" name="ewayBillNo" inputMode="numeric" defaultValue={t.ewayBillNo ?? ""} maxLength={14} />
           </Field>
           <Field label="E-way bill date" htmlFor="tr-ewb-date">

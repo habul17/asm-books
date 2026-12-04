@@ -10,6 +10,7 @@ import { EditUserForm, ResetPasswordForm } from "@/components/users/user-forms";
 import { ROLE_LABELS } from "@/lib/auth/user-validation";
 import { getUser } from "@/server/users";
 import { dataKey } from "@/lib/data-key";
+import { InfoTip } from "@/components/ui/info-tip";
 
 export const metadata: Metadata = { title: "User" };
 
@@ -49,10 +50,16 @@ async function User({ params }: { params: PageProps<"/users/[id]">["params"] }) 
       {!user.isMe && (
         <Card>
           <CardHeader>
-            <CardTitle>Set a new password</CardTitle>
+            <CardTitle>
+              Set a new password{" "}
+              <InfoTip label="About setting a new password">
+                For when {user.name} forgets their password. They are signed out on all devices and any lock from wrong
+                tries is removed.
+              </InfoTip>
+            </CardTitle>
           </CardHeader>
           <CardContent>
-            <ResetPasswordForm userId={user.id} name={user.name} />
+            <ResetPasswordForm userId={user.id} />
           </CardContent>
         </Card>
       )}

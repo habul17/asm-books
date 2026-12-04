@@ -5,6 +5,7 @@ import { MovementList } from "@/components/stock/movement-list";
 import { Skeleton } from "@/components/ui/skeleton";
 import { readPeriod } from "@/lib/stock/movement";
 import { stockMovement } from "@/server/movement";
+import { SectionTip } from "@/components/layout/section-tips";
 
 export const metadata: Metadata = { title: "Fast & Slow" };
 
@@ -17,10 +18,9 @@ async function Body({ searchParams }: { searchParams: PageProps<"/fast-slow">["s
 export default function FastSlowPage({ searchParams }: PageProps<"/fast-slow">) {
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-6 md:gap-8">
-      <div className="flex flex-col gap-1">
-        <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">Fast &amp; Slow</h1>
-        <p className="text-sm text-muted-foreground">Which parts sell fast and which sit on the shelf, to decide what to buy.</p>
-      </div>
+      <h1 className="px-1 text-[2.125rem] leading-tight font-bold tracking-tight max-md:sr-only">
+        Fast &amp; Slow <SectionTip href="/fast-slow" />
+      </h1>
       <Suspense fallback={<Skeleton className="h-96 rounded-3xl" />}>
         <Body searchParams={searchParams} />
       </Suspense>

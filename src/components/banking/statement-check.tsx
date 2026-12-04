@@ -171,10 +171,6 @@ export function StatementCheck({ scanReady }: { scanReady: boolean }) {
               );
             })}
           </section>
-          <p className="text-xs text-muted-foreground">
-            The statement is kept only in this browser tab until you press Clear or close the tab. Nothing is saved until you
-            save a form.
-          </p>
         </>
       )}
     </div>

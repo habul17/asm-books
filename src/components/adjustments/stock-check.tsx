@@ -102,11 +102,6 @@ export function StockCheck({ parts }: { parts: StockListItem[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted-foreground">
-        Compare each part with the shelf. Type the shelf count only where it is different, then save. Parts you leave empty are not
-        changed. Stock found for a part never bought or sold in the app is saved as opening stock.
-      </p>
-
       <div className="flex flex-col gap-3">
         <div className="relative">
           <SearchIcon className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground" />

@@ -34,7 +34,11 @@ export function WithdrawalForm({ withdrawal, partner, today }: { withdrawal?: Wi
       </fieldset>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Amount (₹)" htmlFor="w-amount">
+        <Field
+          label="Amount (₹)"
+          htmlFor="w-amount"
+          hint="This only keeps the record. It does not change any bank or cash balance in the app."
+        >
           <Input
             id="w-amount"
             name="amount"
@@ -71,10 +75,6 @@ export function WithdrawalForm({ withdrawal, partner, today }: { withdrawal?: Wi
           placeholder="e.g. For house rent, cheque no. 123456"
         />
       </Field>
-
-      <p className="text-xs text-muted-foreground">
-        This only keeps the record. It does not change any bank or cash balance in the app.
-      </p>
 
       <SaveRow state={state} pending={pending} dirty={dirty} label="Save withdrawal">
         <Link href="/profit-share#withdrawals" className={buttonVariants({ variant: "ghost" })}>

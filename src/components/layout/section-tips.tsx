@@ -48,6 +48,10 @@ const TIPS: Record<string, { label: string; body: ReactNode }> = {
       </>
     ),
   },
+  "/fast-slow": {
+    label: "About fast and slow parts",
+    body: "Which parts sell fast and which sit on the shelf, to decide what to buy.",
+  },
   "/purchase-returns": { label: "About purchase returns", body: "Damaged or wrong parts you send back to a vendor." },
   "/business": {
     label: "About business details",

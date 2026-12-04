@@ -23,6 +23,7 @@ import {
   type PriceSummary,
 } from "@/lib/bills/price-check";
 import { formatDate, formatMoney } from "@/lib/format";
+import { InfoTip } from "@/components/ui/info-tip";
 
 /** One bill row with how its rate compares with the last bill. */
 export interface PricedLine {
@@ -436,8 +437,9 @@ export function PriceCheckDialog({
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/30 transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <Dialog.Popup className="fixed top-1/2 left-1/2 z-50 flex max-h-[85dvh] w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto rounded-2xl border bg-popover p-4 text-popover-foreground shadow-xl outline-none transition-all data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0">
           <div className="flex items-center gap-2">
-            <Dialog.Title className="min-w-0 flex-1 truncate text-base font-semibold">
+            <Dialog.Title className="flex min-w-0 flex-1 items-center gap-1 text-base font-semibold">
               Price check
+              <InfoTip label="About price check">The owner can tap a part to see every earlier bill it was bought on.</InfoTip>
             </Dialog.Title>
             <Dialog.Close
               className={buttonVariants({ variant: "ghost", size: "icon-sm" })}
@@ -508,10 +510,6 @@ export function PriceCheckDialog({
                   </Group>
                 )}
               </div>
-
-              <p className="text-xs text-muted-foreground">
-                Tap a part to see every earlier bill it was bought on.
-              </p>
             </>
           )}
 
