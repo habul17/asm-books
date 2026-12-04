@@ -19,13 +19,15 @@ function href(query: string, id?: number, show: ItemsShow = "all") {
 
 export { href as catalogueHref };
 
-const STATUS_TEXT: Record<ItemStatus, string | null> = { out: "out", buy: "buy soon", slow: "slow", ok: null };
+/** The stock count's colour says it all, with no words: red is out, yellow is buy soon. */
 const STATUS_COLOR: Record<ItemStatus, string> = {
   out: "text-destructive",
-  buy: "text-destructive",
-  slow: "text-amber-700 dark:text-amber-400",
+  buy: "text-yellow-600 dark:text-yellow-400",
+  slow: "",
   ok: "",
 };
+/** Read out by screen readers, which cannot see the colour. */
+const STATUS_SR: Record<ItemStatus, string> = { out: ", out of stock", buy: ", buy soon", slow: "", ok: "" };
 
 const EMPTY: Record<ItemsShow, string> = {
   all: "No parts match",
@@ -88,7 +90,6 @@ export async function ProductResults({
         <ul className={cn(ROW, "glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl")}>
           {items.map((p) => {
             const selected = p.id === selectedId;
-            const tag = STATUS_TEXT[p.status];
             const rowClass = cn(
               "transition-colors outline-none hover:bg-foreground/[0.04] focus-visible:bg-foreground/[0.06]",
               selected && "bg-white/80 hover:bg-white/80 dark:bg-white/10 dark:hover:bg-white/10 plain:bg-tint/10 plain:hover:bg-tint/10",
@@ -121,8 +122,9 @@ export async function ProductResults({
                         {p.category}
                       </span>
                       <span className="mt-1 flex items-end justify-between gap-3 tabular-nums">
-                        <span className={cn("text-sm font-medium", tag ? STATUS_COLOR[p.status] : "text-muted-foreground")}>
-                          {formatQty(p.stockQty)} in stock{tag && tag !== "out" ? ` · ${tag}` : ""}
+                        <span className={cn("text-sm font-semibold", STATUS_COLOR[p.status])}>
+                          {formatQty(p.stockQty)} in stock
+                          <span className="sr-only">{STATUS_SR[p.status]}</span>
                         </span>
                         <span className="flex flex-col items-end whitespace-nowrap">
                           <span className="text-base font-semibold">{formatMoney(p.price)}</span>
@@ -159,12 +161,9 @@ export async function ProductResults({
                       {[p.partNo, p.category].filter(Boolean).join(" · ")}
                     </span>
                   </span>
-                  <span className="flex flex-col items-end whitespace-nowrap tabular-nums">
-                    <span className={cn("text-sm", tag ? "font-semibold" : "font-medium", STATUS_COLOR[p.status])}>
-                      {formatQty(p.stockQty)}
-                    </span>
-                    {/* Only a warning goes under the count; the unit (Nos) is left out to keep rows calm. */}
-                    {tag && <span className={cn("text-xs font-medium", STATUS_COLOR[p.status])}>{tag}</span>}
+                  <span className={cn("text-sm font-semibold whitespace-nowrap tabular-nums", STATUS_COLOR[p.status])}>
+                    {formatQty(p.stockQty)}
+                    <span className="sr-only">{STATUS_SR[p.status]}</span>
                   </span>
                   <span className="flex flex-col items-end whitespace-nowrap tabular-nums">
                     <span className="text-sm font-medium">{formatMoney(p.price)}</span>
