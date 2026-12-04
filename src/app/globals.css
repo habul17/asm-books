@@ -272,6 +272,8 @@
   }
   html {
     @apply font-sans;
+    /* No double-tap zoom, and taps respond at once. */
+    touch-action: manipulation;
   }
   /* Browser-drawn controls (checkboxes, radios, sliders) use the ink colour, never the default blue. */
   :root {

@@ -37,9 +37,15 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f3f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#050507" },
+    { media: "(prefers-color-scheme: light)", color: "#ececee" },
+    { media: "(prefers-color-scheme: dark)", color: "#050506" },
   ],
+  // Like an installed app, the page does not zoom: a stray pinch or double-tap zoomed it
+  // in and pushed the tab bar off the screen. Settings › Text size makes text bigger instead.
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
