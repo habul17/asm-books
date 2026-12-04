@@ -7,6 +7,7 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { PartPhoto } from "@/components/catalogue/part-photo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { formatMoney, formatQty } from "@/lib/format";
 import { filterStock, type StockRow, type StockShow, type StockSort } from "@/lib/stock/filter";
 
@@ -88,18 +89,14 @@ export function StockList({ items, owner }: { items: StockRow[]; owner: boolean 
             {s.label}
           </Button>
         ))}
-        <label className="ml-auto flex items-center gap-2 text-sm text-muted-foreground">
-          Sort
-          <select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as StockSort)}
-            className="h-10 rounded-md border bg-background px-2 text-base text-foreground md:h-8 md:text-sm"
-          >
-            {owner && <option value="value">Highest cost</option>}
-            <option value="qty">Most stock</option>
-            <option value="partNo">Part no</option>
-          </select>
-        </label>
+        <div className="ml-auto flex items-center gap-2 text-sm text-muted-foreground">
+          <span aria-hidden>Sort</span>
+          <NativeSelect size="sm" aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value as StockSort)} className="text-foreground">
+            {owner && <NativeSelectOption value="value">Highest cost</NativeSelectOption>}
+            <NativeSelectOption value="qty">Most stock</NativeSelectOption>
+            <NativeSelectOption value="partNo">Part no</NativeSelectOption>
+          </NativeSelect>
+        </div>
       </div>
 
       {!owner && (
