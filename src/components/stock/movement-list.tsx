@@ -49,11 +49,11 @@ function Change({ row }: { row: MovementRow }) {
 }
 
 function stockText(r: MovementRow) {
-  const stock = `Stock ${formatQty(r.stockQty)} ${r.unit}`;
-  if (r.stockQty <= 0) return r.sold > 0 ? `${stock} · out of stock` : stock;
+  if (r.stockQty <= 0) return r.sold > 0 ? "Out of stock" : "None in stock";
+  const stock = `${formatQty(r.stockQty)} in stock`;
   if (r.daysLeft == null) return stock;
-  if (r.daysLeft > 365) return `${stock} · lasts over a year`;
-  return `${stock} · lasts about ${r.daysLeft} day${r.daysLeft === 1 ? "" : "s"}`;
+  if (r.daysLeft > 365) return `${stock} · over a year left`;
+  return `${stock} · ${r.daysLeft} day${r.daysLeft === 1 ? "" : "s"} left`;
 }
 
 /** Which parts sell fast and which sit, compared with the period before, to decide what to buy. */
@@ -145,11 +145,7 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
           {query ? `No parts match “${query}”.` : view === "buy" ? "Nothing is about to run out." : "No parts here."}
         </p>
       ) : (
-        <div className="flex flex-col gap-1.5">
-          <div className="flex justify-between px-4 text-xs font-medium text-muted-foreground sm:px-5">
-            <span>Part</span>
-            <span>Sold</span>
-          </div>
+        <div className="flex flex-col">
           <ul className="glass divide-y divide-foreground/[0.07] overflow-hidden rounded-3xl">
             {shown.map((r, i) => {
               const short = r.sold > 0 && r.daysLeft != null && r.daysLeft < BUY_SOON_DAYS;
@@ -157,27 +153,28 @@ export function MovementList({ rows: input, days }: { rows: MovementInput[]; day
                 <li key={r.id}>
                   <Link
                     href={`/catalogue?id=${r.id}`}
-                    className="grid min-h-16 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 text-sm transition-colors hover:bg-foreground/[0.04] sm:px-5"
+                    className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-start gap-4 px-4 py-4 text-sm transition-colors hover:bg-foreground/[0.04] sm:px-5"
                   >
-                    <PartPhoto photo={r.photo} />
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="truncate">
-                        {view === "fast" && <span className="mr-1 text-muted-foreground tabular-nums">{i + 1}.</span>}
-                        <span className="font-semibold">{r.partNo}</span> {r.description}
+                    <PartPhoto photo={r.photo} size="md" />
+                    {/* Each fact on its own line, nothing cut off: part no, name, sales, stock. */}
+                    <span className="flex min-w-0 flex-col gap-1">
+                      <span className="text-[0.9375rem] font-semibold tabular-nums">
+                        {view === "fast" && <span className="mr-1 font-normal text-muted-foreground">{i + 1}.</span>}
+                        {r.partNo}
                       </span>
-                      <span className="truncate text-xs text-muted-foreground tabular-nums">
+                      <span className="line-clamp-2 leading-snug">{r.description}</span>
+                      <span className="text-[0.8125rem] text-muted-foreground tabular-nums">
                         {r.sold > 0
                           ? `${formatQty(r.perMonth >= 10 ? Math.round(r.perMonth) : r.perMonth)} a month · ${r.customers} customer${r.customers === 1 ? "" : "s"}`
                           : `Not sold in the last ${label}`}
                       </span>
-                      <span className={cn("truncate text-xs tabular-nums", short ? "font-medium text-destructive" : "text-muted-foreground")}>
+                      <span className={cn("text-[0.8125rem] tabular-nums", short ? "font-medium text-destructive" : "text-muted-foreground")}>
                         {stockText(r)}
                       </span>
                     </span>
-                    <span className="flex flex-col items-end gap-0.5 text-right tabular-nums">
-                      <span className="font-semibold">
-                        {formatQty(Math.max(0, r.sold))} <span className="text-xs font-normal text-muted-foreground">{r.unit}</span>
-                      </span>
+                    <span className="flex flex-col items-end gap-1 text-right tabular-nums">
+                      <span className="text-lg leading-tight font-semibold">{formatQty(Math.max(0, r.sold))}</span>
+                      <span className="text-xs text-muted-foreground">sold</span>
                       <Change row={r} />
                     </span>
                   </Link>
