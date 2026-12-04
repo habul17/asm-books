@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
  * Runs `fetcher` a moment after the user stops typing and keeps only the
  * newest answer, so slow replies never overwrite newer ones.
  */
-export function useLookup<T>(query: string, fetcher: (q: string) => Promise<T[]>, { minLength = 1, delay = 200 } = {}) {
+export function useLookup<T>(query: string, fetcher: (q: string) => Promise<T[]>, { minLength = 1, delay = 150 } = {}) {
   const [results, setResults] = useState<T[]>([]);
   const [loading, setLoading] = useState(false);
   const latest = useRef(0);

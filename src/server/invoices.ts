@@ -386,17 +386,27 @@ export interface PickedItem {
 
 /** Products matching the search, priced for the chosen price list. */
 export async function pickItems(query: string, priceListId: number | null, estimate = false) {
-  const owner = (await requireUser()).role === "owner";
   const db = getDb();
-  const [list, business] = await Promise.all([loadList(priceListId), loadBusiness(db)]);
   const { where, rank } = productSearch(query);
-  const rows = await db
-    .select(itemColumns(list?.id ?? 0))
-    .from(products)
-    .leftJoin(categories, eq(categories.id, products.categoryId))
-    .where(where)
-    .orderBy(rank, asc(products.sort), asc(products.id))
-    .limit(PICK_LIMIT);
+  const search = (listId: number) =>
+    db
+      .select(itemColumns(listId))
+      .from(products)
+      .leftJoin(categories, eq(categories.id, products.categoryId))
+      .where(where)
+      .orderBy(rank, asc(products.sort), asc(products.id))
+      .limit(PICK_LIMIT);
+  // One round trip instead of three: none of these needs another's answer. Nothing is
+  // returned until the sign-in check has passed.
+  const [user, list, business, found] = await Promise.all([
+    requireUser(),
+    loadList(priceListId),
+    loadBusiness(db),
+    search(priceListId ?? 0),
+  ]);
+  const owner = user.role === "owner";
+  // A deleted price list must not lend its prices; search again without it (rare).
+  const rows = priceListId != null && !list ? await search(0) : found;
   const stock = await loadStockLots(db, rows.map((r) => r.id));
   return rows.map((r) => toPickedItem(r, list, business.defaultGstRate, stock.get(r.id), owner, estimate));
 }

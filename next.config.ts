@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
   experimental: {
     // Bill scans upload one photo or PDF (up to 4 MB) through a server action.
     serverActions: { bodySizeLimit: "5mb" },
+    // A page opened in the last 30 seconds shows again at once instead of waiting on the
+    // server. Saving anything refreshes it; another phone's changes show within 30 seconds.
+    staleTimes: { dynamic: 30 },
   },
   async redirects() {
     // Tasks became Notes.
