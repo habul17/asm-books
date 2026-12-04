@@ -150,6 +150,7 @@ export function BillEditor({
       key: l.key,
       description: l.description,
       partNo: l.partNo,
+      productId: l.productId ?? null,
       net,
       change: l.productId == null ? null : comparePrice(net, lastBills[l.productId]),
     };
@@ -418,7 +419,7 @@ export function BillEditor({
           </ul>
         )}
         <ItemPicker search={findBillItems} onPick={addItem} inputRef={pickerRef} />
-        <PriceCheckDialog open={checkOpen} onOpenChange={setCheckOpen} lines={priced} vendorName={vendor?.name ?? null} />
+        <PriceCheckDialog open={checkOpen} onOpenChange={setCheckOpen} lines={priced} vendorName={vendor?.name ?? null} exceptBillId={exceptBillId} />
       </section>
 
       {!isOrder && (

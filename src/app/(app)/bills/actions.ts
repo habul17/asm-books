@@ -18,7 +18,7 @@ import { applyBillCopy, compareBillCopy, type CopyComparison } from "@/server/bi
 import { BillScanError, scanBill, type BillScanResult } from "@/server/bill-scan";
 import { scanUpload, type ScanAnswer } from "@/server/bill-scan/upload";
 import { BillInputError, cancelBill, createBill, updateBill, deleteBill } from "@/server/bill-writes";
-import { lastBillPrices, pickBillItems, PRICE_CHECK_MAX } from "@/server/bills";
+import { billPriceHistory, type BillPriceHistoryRow, lastBillPrices, pickBillItems, PRICE_CHECK_MAX } from "@/server/bills";
 import { createProduct, ProductInputError } from "@/server/product-writes";
 import { pickVendorById, pickVendors, type PickedVendor } from "@/server/vendors";
 
@@ -192,6 +192,25 @@ export async function lastBillPricesAction(productIds: number[], exceptBillId: n
     unstable_rethrow(err);
     console.error("[bills] price check failed:", err instanceof Error ? err.message : err);
     return {};
+  }
+}
+
+const priceHistorySchema = z.object({ productId: idSchema, exceptBillId: idSchema.nullable() });
+
+/** Every earlier bill a part was bought on. Owner only (purchase prices); null for staff. */
+export async function billPriceHistoryAction(
+  productId: number,
+  exceptBillId: number | null,
+): Promise<BillPriceHistoryRow[] | null> {
+  try {
+    if (!isOwner(await requireUser())) return null;
+    const parsed = priceHistorySchema.safeParse({ productId, exceptBillId });
+    if (!parsed.success) return [];
+    return await billPriceHistory(parsed.data.productId, parsed.data.exceptBillId);
+  } catch (err) {
+    unstable_rethrow(err);
+    console.error("[bills] price history failed:", err instanceof Error ? err.message : err);
+    return [];
   }
 }
 

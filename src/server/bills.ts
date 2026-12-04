@@ -191,6 +191,44 @@ export async function lastBillPrices(productIds: number[], exceptBillId: number 
   return out;
 }
 
+/** A part's rate on one earlier saved bill, for its price history. */
+export interface BillPriceHistoryRow extends LastBillPrice {
+  billId: number;
+}
+
+/** Most earlier bills one part's price history lists. */
+export const PRICE_HISTORY_MAX = 100;
+
+/**
+ * Every saved bill a part was on, newest first, leaving out `exceptBillId` (the bill being
+ * edited). Purchase prices: callers must check the viewer is the owner.
+ */
+export async function billPriceHistory(productId: number, exceptBillId: number | null): Promise<BillPriceHistoryRow[]> {
+  await requireUser();
+  const rows = await getDb()
+    .select({
+      billId: bills.id,
+      rate: billLines.rate,
+      discountPct: billLines.discountPct,
+      date: bills.date,
+      billNo: bills.billNo,
+      vendor: vendors.name,
+    })
+    .from(billLines)
+    .innerJoin(bills, eq(bills.id, billLines.billId))
+    .innerJoin(vendors, eq(vendors.id, bills.vendorId))
+    .where(
+      and(
+        eq(billLines.productId, productId),
+        eq(bills.status, "final"),
+        exceptBillId != null ? ne(bills.id, exceptBillId) : undefined,
+      ),
+    )
+    .orderBy(desc(bills.date), desc(bills.id), asc(billLines.lineNo))
+    .limit(PRICE_HISTORY_MAX);
+  return rows.map((r) => ({ billId: r.billId, net: netRate(r.rate, r.discountPct), date: r.date, billNo: r.billNo, vendor: r.vendor }));
+}
+
 /** What the bill editor needs besides the bill itself. */
 export async function getBillEditorOptions() {
   await connection(); // Always read live data; never prerender at build time.
